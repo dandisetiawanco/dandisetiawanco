@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at_utc": "2026-11-30 01:20 UTC",
+  "generated_at_utc": "2026-11-30 11:32 UTC",
   "updated_date_utc": "2026-11-30",
   "token_source": "env",
   "scope": "public_owned_non_fork",
@@ -8,18 +8,18 @@
     "login": "dandisetiawanco",
     "name": "Dandi Setiawan",
     "location": "Indonesia",
-    "public_repos": 14,
+    "public_repos": 15,
     "followers": 0
   },
   "stats": {
-    "public_repos": 14,
+    "public_repos": 15,
     "total_stars": 5,
     "total_forks": 0,
-    "total_contributions": 154,
-    "public_commits": 85,
-    "active_days": 20,
-    "current_streak": 7,
-    "longest_streak": 7,
+    "total_contributions": 157,
+    "public_commits": 87,
+    "active_days": 21,
+    "current_streak": 8,
+    "longest_streak": 8,
     "peak_day": 45,
     "peak_week": 115,
     "releases_count": 0
@@ -28,37 +28,37 @@
     {
       "name": "TypeScript",
       "bytes": 1641086,
-      "pct": 32.1
+      "pct": 29.0
     },
     {
       "name": "Python",
-      "bytes": 1228026,
-      "pct": 24.0
+      "bytes": 1331514,
+      "pct": 23.6
     },
     {
       "name": "Java",
       "bytes": 659356,
-      "pct": 12.9
+      "pct": 11.7
+    },
+    {
+      "name": "Dart",
+      "bytes": 422439,
+      "pct": 7.5
     },
     {
       "name": "PHP",
       "bytes": 375728,
-      "pct": 7.3
+      "pct": 6.6
     },
     {
       "name": "Go",
       "bytes": 364306,
-      "pct": 7.1
+      "pct": 6.4
     },
     {
       "name": "JavaScript",
       "bytes": 326800,
-      "pct": 6.4
-    },
-    {
-      "name": "Blade",
-      "bytes": 271841,
-      "pct": 5.3
+      "pct": 5.8
     }
   ],
   "repo_commits": [
@@ -298,7 +298,7 @@
     },
     {
       "first_day": "2026-11-29",
-      "count": 4
+      "count": 7
     }
   ],
   "calendar_days": [
@@ -1764,10 +1764,66 @@
     },
     {
       "date": "2026-11-30",
-      "count": 0
+      "count": 3
     }
   ],
   "repos": [
+    {
+      "name": "aurel-app",
+      "full_name": "dandisetiawanco/aurel-app",
+      "url": "https://github.com/dandisetiawanco/aurel-app",
+      "description": "A premium cross-platform social communication platform built with Flutter and FastAPI, featuring real-time messaging, social networking, Liquid Glass interfaces, and an evolving intelligent ecosystem.",
+      "homepage": "https://www.ngoprekdigital.site/",
+      "language": "Dart",
+      "languages": {
+        "Dart": 422439,
+        "Python": 103488,
+        "Shell": 7521,
+        "Swift": 2296,
+        "HTML": 1174,
+        "Mako": 504,
+        "Kotlin": 140,
+        "Objective-C": 38
+      },
+      "topics": [
+        "cross-platform",
+        "dart",
+        "early-access",
+        "fastapi",
+        "flutter",
+        "full-stack",
+        "liquid-glass",
+        "messaging-app",
+        "mobile-app",
+        "ngoprek-digital",
+        "python",
+        "real-time",
+        "social-network",
+        "sqlite",
+        "websocket"
+      ],
+      "stars": 0,
+      "forks": 0,
+      "license": "NOASSERTION",
+      "created_at": "2026-11-30T02:56:19Z",
+      "updated_at": "2026-11-30T02:59:02Z",
+      "pushed_at": "2026-11-30T02:56:32Z",
+      "latest_release": null,
+      "recent_commits": [
+        {
+          "sha": "40178d5",
+          "message": "docs: add premium product showcase and application architecture",
+          "date": "2026-11-30T02:54:01Z",
+          "url": "https://github.com/dandisetiawanco/aurel-app/commit/40178d588b51f7dbb63ae1d371b853db6139895d"
+        },
+        {
+          "sha": "e13f867",
+          "message": "feat: release AUREL Early Access social communication platform",
+          "date": "2026-11-30T02:54:00Z",
+          "url": "https://github.com/dandisetiawanco/aurel-app/commit/e13f867e075fec785e9d02b6a64a6a1a451b1597"
+        }
+      ]
+    },
     {
       "name": "dandisetiawanco",
       "full_name": "dandisetiawanco/dandisetiawanco",
@@ -1784,7 +1840,7 @@
       "license": "",
       "created_at": "2026-02-19T14:59:35Z",
       "updated_at": "2026-11-23T23:53:59Z",
-      "pushed_at": "2026-11-29T19:13:34Z",
+      "pushed_at": "2026-11-30T01:20:42Z",
       "latest_release": null,
       "recent_commits": []
     },
@@ -2351,6 +2407,62 @@
   ],
   "recent_feed": [
     {
+      "name": "aurel-app",
+      "full_name": "dandisetiawanco/aurel-app",
+      "url": "https://github.com/dandisetiawanco/aurel-app",
+      "description": "A premium cross-platform social communication platform built with Flutter and FastAPI, featuring real-time messaging, social networking, Liquid Glass interfaces, and an evolving intelligent ecosystem.",
+      "homepage": "https://www.ngoprekdigital.site/",
+      "language": "Dart",
+      "languages": {
+        "Dart": 422439,
+        "Python": 103488,
+        "Shell": 7521,
+        "Swift": 2296,
+        "HTML": 1174,
+        "Mako": 504,
+        "Kotlin": 140,
+        "Objective-C": 38
+      },
+      "topics": [
+        "cross-platform",
+        "dart",
+        "early-access",
+        "fastapi",
+        "flutter",
+        "full-stack",
+        "liquid-glass",
+        "messaging-app",
+        "mobile-app",
+        "ngoprek-digital",
+        "python",
+        "real-time",
+        "social-network",
+        "sqlite",
+        "websocket"
+      ],
+      "stars": 0,
+      "forks": 0,
+      "license": "NOASSERTION",
+      "created_at": "2026-11-30T02:56:19Z",
+      "updated_at": "2026-11-30T02:59:02Z",
+      "pushed_at": "2026-11-30T02:56:32Z",
+      "latest_release": null,
+      "recent_commits": [
+        {
+          "sha": "40178d5",
+          "message": "docs: add premium product showcase and application architecture",
+          "date": "2026-11-30T02:54:01Z",
+          "url": "https://github.com/dandisetiawanco/aurel-app/commit/40178d588b51f7dbb63ae1d371b853db6139895d"
+        },
+        {
+          "sha": "e13f867",
+          "message": "feat: release AUREL Early Access social communication platform",
+          "date": "2026-11-30T02:54:00Z",
+          "url": "https://github.com/dandisetiawanco/aurel-app/commit/e13f867e075fec785e9d02b6a64a6a1a451b1597"
+        }
+      ]
+    },
+    {
       "name": "aurel-social",
       "full_name": "dandisetiawanco/aurel-social",
       "url": "https://github.com/dandisetiawanco/aurel-social",
@@ -2605,65 +2717,6 @@
           "message": "feat(web): add Liquid Glass Next.js workspace, public site, and contracts",
           "date": "2026-11-25T20:38:52Z",
           "url": "https://github.com/dandisetiawanco/InfraOS/commit/ad9934fe377cacc24f8c12bf407a133a741f1f00"
-        }
-      ]
-    },
-    {
-      "name": "TalentOS",
-      "full_name": "dandisetiawanco/TalentOS",
-      "url": "https://github.com/dandisetiawanco/TalentOS",
-      "description": "A modern recruitment operating system featuring Liquid Glass interfaces, intelligent resume analysis, human-led hiring workflows, and full-stack recruitment management.",
-      "homepage": "",
-      "language": "TypeScript",
-      "languages": {
-        "TypeScript": 481656,
-        "Python": 370172,
-        "CSS": 16001,
-        "Dockerfile": 1702,
-        "Shell": 583,
-        "Mako": 504,
-        "JavaScript": 94
-      },
-      "topics": [
-        "applicant-tracking-system",
-        "artificial-intelligence",
-        "devops",
-        "fastapi",
-        "full-stack",
-        "human-resources",
-        "liquid-glass",
-        "nextjs",
-        "portfolio-project",
-        "postgresql",
-        "python",
-        "recruitment",
-        "typescript"
-      ],
-      "stars": 0,
-      "forks": 0,
-      "license": "",
-      "created_at": "2026-11-25T14:03:37Z",
-      "updated_at": "2026-11-25T14:13:04Z",
-      "pushed_at": "2026-11-25T14:12:49Z",
-      "latest_release": null,
-      "recent_commits": [
-        {
-          "sha": "6021f22",
-          "message": "docs: finalize portfolio README, branding icons, and repository links",
-          "date": "2026-11-25T14:11:38Z",
-          "url": "https://github.com/dandisetiawanco/TalentOS/commit/6021f22238f3553aa6c0ec3e1653ca84b5f98d19"
-        },
-        {
-          "sha": "27276a5",
-          "message": "chore(ci): run pytest against PostgreSQL 16 and align pnpm version",
-          "date": "2026-11-25T14:11:38Z",
-          "url": "https://github.com/dandisetiawanco/TalentOS/commit/27276a56c7d35b0b3015f799b2a883be739fcb4d"
-        },
-        {
-          "sha": "c7c4270",
-          "message": "fix(ui,api): refine tablet navbar breakpoint and complete extracted resume summary",
-          "date": "2026-11-25T13:53:18Z",
-          "url": "https://github.com/dandisetiawanco/TalentOS/commit/c7c42707e7876dd74928c2cb2f95bde5a134746a"
         }
       ]
     }
