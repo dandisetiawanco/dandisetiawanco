@@ -1,13 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 210" width="920" height="210" role="img" aria-labelledby="p-inf-t-dark p-inf-d-dark">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 276" width="448" height="276" role="img" aria-labelledby="p-inf-t-dark p-inf-d-dark">
   <title id="p-inf-t-dark">InfraOS: Infrastructure Operations &amp; Observability Platform</title>
-  <desc id="p-inf-d-dark">Infrastructure operations control plane combining Go telemetry collectors, Prometheus metrics, Terraform provisioning modules, and controlled deployment workflows.</desc>
+  <desc id="p-inf-d-dark">Consolidates fleet telemetry and controlled release rollouts into one operational control plane. Pairs Go metric collectors and Prometheus monitoring with Terraform provisioning modules and PostgreSQL state tracking.</desc>
   <defs>
-    <linearGradient id="inf-bg-dark" x1="0" y1="0" x2="920" y2="210" gradientUnits="userSpaceOnUse">
+    <linearGradient id="inf-bg-dark" x1="0" y1="0" x2="448" y2="276" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="#101820" />
       <stop offset="100%" stop-color="#0C131A" />
     </linearGradient>
     <clipPath id="inf-clip-dark">
-      <rect x="0.75" y="0.75" width="918.5" height="208.5" rx="14" />
+      <rect x="0.75" y="0.75" width="446.5" height="274.5" rx="14" />
     </clipPath>
   </defs>
   <style>
@@ -15,53 +15,51 @@
     .mono { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
     .wave-hi { opacity: 0; }
     @media (prefers-reduced-motion: no-preference) {
-      .wave-hi { opacity: 1; stroke-dasharray: 84 520; animation: waveTrace 4.8s linear infinite; }
-      .roll-line { stroke-dasharray: 8 6; animation: rollMove 2.0s linear infinite; }
+      .wave-hi { opacity: 1; stroke-dasharray: 72 428; animation: waveTrace 4.6s linear infinite; }
+      .roll-line { stroke-dasharray: 6 5; animation: rollMove 2.0s linear infinite; }
     }
     @keyframes waveTrace {
-      0%   { stroke-dashoffset: 604; }
+      0%   { stroke-dashoffset: 500; }
       100% { stroke-dashoffset: 0; }
     }
     @keyframes rollMove {
-      from { stroke-dashoffset: 28; }
+      from { stroke-dashoffset: 22; }
       to   { stroke-dashoffset: 0; }
     }
   </style>
   <g clip-path="url(#inf-clip-dark)">
-    <rect x="0" y="0" width="920" height="210" fill="url(#inf-bg-dark)" />
-    <rect x="0" y="0" width="4" height="210" fill="#22D3EE" />
+    <rect x="0" y="0" width="448" height="276" fill="url(#inf-bg-dark)" />
+    <rect x="0" y="0" width="448" height="3.5" fill="#22D3EE" />
 
-    <!-- Left compact horizontal editorial info -->
-    <text x="32" y="38" class="mono" font-size="10" font-weight="600" fill="#22D3EE">05 / INFRASTRUCTURE &amp; OBSERVABILITY</text>
-    <text x="32" y="72" class="sans" font-size="26" font-weight="700" fill="#F8FAFC" letter-spacing="-0.02em">InfraOS</text>
-    <text x="32" y="100" class="sans" font-size="12.5" fill="#CBD5E1">Go control plane unifying host telemetry, Prometheus</text>
-    <text x="32" y="118" class="sans" font-size="12.5" fill="#CBD5E1">observability, Terraform modules, and rollout control.</text>
-    <line x1="32" y1="140" x2="360" y2="140" stroke="#1E2C3A" stroke-width="1" />
-    <text x="32" y="162" class="mono" font-size="10.5" font-weight="600" fill="#22D3EE">Go · Next.js · Prometheus · Terraform · Docker</text>
-    <text x="32" y="184" class="mono" font-size="9.8" fill="#94A3B8">dandisetiawanco/InfraOS  ·  2026-11-25</text>
+    <rect x="18" y="16" width="412" height="140" rx="10" fill="#16212C" stroke="#263646" stroke-width="1.1" />
+    <text x="30" y="34" class="mono" font-size="9.2" font-weight="700" fill="#22D3EE">SERVICE TELEMETRY WAVEFORM</text>
+    <text x="418" y="34" text-anchor="end" class="mono" font-size="9" font-weight="600" fill="#34D399">GO · PROMETHEUS</text>
+    <line x1="30" y1="42" x2="418" y2="42" stroke="#1E2C3A" stroke-width="1" />
 
-    <!-- Right telemetry & deployment panel -->
-    <rect x="392" y="20" width="502" height="170" rx="10" fill="#16212C" stroke="#263646" stroke-width="1.1" />
-    <text x="412" y="42" class="mono" font-size="9.5" font-weight="700" fill="#94A3B8">SERVICE TELEMETRY WAVEFORM</text>
-    <text x="874" y="42" text-anchor="end" class="mono" font-size="9.5" font-weight="600" fill="#34D399">GO WORKER · PROMETHEUS</text>
+    <line x1="30" y1="76" x2="418" y2="76" stroke="#1E2C3A" stroke-width="1" />
+    <path d="M 30 76 L 62 76 L 76 54 L 90 86 L 104 65 L 124 76 L 158 76 L 172 49 L 186 84 L 202 64 L 224 76 L 262 76 L 278 55 L 292 82 L 308 66 L 332 76 L 372 76 L 386 52 L 400 84 L 418 76" fill="none" stroke="#22D3EE" stroke-opacity="0.32" stroke-width="1.7" stroke-linejoin="round" />
+    <path class="wave-hi" pathLength="500" d="M 30 76 L 62 76 L 76 54 L 90 86 L 104 65 L 124 76 L 158 76 L 172 49 L 186 84 L 202 64 L 224 76 L 262 76 L 278 55 L 292 82 L 308 66 L 332 76 L 372 76 L 386 52 L 400 84 L 418 76" fill="none" stroke="#22D3EE" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
 
-    <!-- Waveform baseline + animated pulse -->
-    <line x1="412" y1="88" x2="874" y2="88" stroke="#1E2C3A" stroke-width="1" />
-    <path d="M 412 88 L 448 88 L 464 62 L 480 96 L 496 74 L 520 88 L 562 88 L 578 56 L 594 94 L 612 72 L 636 88 L 684 88 L 702 64 L 718 92 L 736 76 L 764 88 L 812 88 L 828 60 L 844 92 L 866 88" fill="none" stroke="#22D3EE" stroke-opacity="0.32" stroke-width="1.8" stroke-linejoin="round" />
-    <path class="wave-hi" pathLength="604" d="M 412 88 L 448 88 L 464 62 L 480 96 L 496 74 L 520 88 L 562 88 L 578 56 L 594 94 L 612 72 L 636 88 L 684 88 L 702 64 L 718 92 L 736 76 L 764 88 L 812 88 L 828 60 L 844 92 L 866 88" fill="none" stroke="#22D3EE" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+    <line x1="30" y1="102" x2="418" y2="102" stroke="#1E2C3A" stroke-width="1" />
+    <line class="roll-line" x1="146" y1="129" x2="166" y2="129" stroke="#10B981" stroke-width="1.6" />
+    <line class="roll-line" x1="282" y1="129" x2="302" y2="129" stroke="#10B981" stroke-width="1.6" />
 
-    <!-- Deployment rollout pipeline -->
-    <line x1="412" y1="116" x2="874" y2="116" stroke="#1E2C3A" stroke-width="1" />
-    <line class="roll-line" x1="470" y1="152" x2="816" y2="152" stroke="#10B981" stroke-width="1.7" />
+    <rect x="30" y="114" width="116" height="30" rx="6.5" fill="#102731" stroke="#22D3EE" stroke-width="1.15" />
+    <text x="88" y="132.5" text-anchor="middle" class="mono" font-size="9.4" font-weight="600" fill="#F8FAFC">Go Telemetry</text>
 
-    <rect x="412" y="134" width="128" height="36" rx="7" fill="#102731" stroke="#22D3EE" stroke-width="1.15" />
-    <text x="476" y="156" text-anchor="middle" class="mono" font-size="10.2" font-weight="600" fill="#F8FAFC">Go Telemetry</text>
+    <rect x="166" y="114" width="116" height="30" rx="6.5" fill="#1B2836" stroke="#F59E0B" stroke-width="1.15" />
+    <text x="224" y="132.5" text-anchor="middle" class="mono" font-size="9.4" font-weight="600" fill="#FBBF24">Terraform HCL</text>
 
-    <rect x="578" y="134" width="130" height="36" rx="7" fill="#1B2836" stroke="#F59E0B" stroke-width="1.15" />
-    <text x="643" y="156" text-anchor="middle" class="mono" font-size="10.2" font-weight="600" fill="#FBBF24">Terraform HCL</text>
+    <rect x="302" y="114" width="116" height="30" rx="6.5" fill="#112924" stroke="#10B981" stroke-width="1.15" />
+    <text x="360" y="132.5" text-anchor="middle" class="mono" font-size="9.4" font-weight="600" fill="#34D399">Safe Rollout</text>
 
-    <rect x="746" y="134" width="128" height="36" rx="7" fill="#112924" stroke="#10B981" stroke-width="1.15" />
-    <text x="810" y="156" text-anchor="middle" class="mono" font-size="10.2" font-weight="600" fill="#34D399">Safe Rollout</text>
+    <text x="20" y="178" class="mono" font-size="9.4" font-weight="600" fill="#22D3EE">05 / INFRASTRUCTURE &amp; OBSERVABILITY</text>
+    <text x="428" y="178" text-anchor="end" class="mono" font-size="9.4" fill="#94A3B8">2026-11-25</text>
+    <text x="20" y="204" class="sans" font-size="21" font-weight="700" fill="#F8FAFC" letter-spacing="-0.02em">InfraOS</text>
+    <text x="20" y="224" class="sans" font-size="11.8" fill="#CBD5E1">Control plane unifying Go telemetry collectors,</text>
+    <text x="20" y="239" class="sans" font-size="11.8" fill="#CBD5E1">Prometheus metrics, and Terraform rollouts.</text>
+    <line x1="20" y1="250" x2="428" y2="250" stroke="#1E2C3A" stroke-width="1" />
+    <text x="20" y="264" class="mono" font-size="9.6" font-weight="600" fill="#22D3EE">Go · TypeScript · Next.js · PostgreSQL · Prometheus</text>
   </g>
-  <rect x="0.75" y="0.75" width="918.5" height="208.5" rx="14" fill="none" stroke="#263646" stroke-width="1.2" />
+  <rect x="0.75" y="0.75" width="446.5" height="274.5" rx="14" fill="none" stroke="#263646" stroke-width="1.2" />
 </svg>

@@ -7,6 +7,8 @@ import re
 from pathlib import Path
 from typing import Any
 
+from theme_tokens import resolve_stack_label
+
 
 def _replace_managed_block(content: str, marker_key: str, replacement: str) -> str:
     start_tag = f"<!-- DYNAMIC:{marker_key}:START -->"
@@ -34,18 +36,60 @@ def _clean_text(text: str) -> str:
     return " ".join(clean.split())
 
 
-def _truncate_words(text: str, max_len: int) -> str:
+def _clean_sentence(text: str, max_len: int = 104) -> str:
+    """Return a complete, non-ellipsized summary sentence within max_len."""
+    clean = _clean_text(text)
+    if not clean:
+        return ""
+    if len(clean) <= max_len:
+        return clean if clean.endswith((".", "!", "?")) else f"{clean}."
+
+    # Prefer the first complete sentence when it fits comfortably.
+    first_sent = re.split(r"(?<=[.!?])\s+", clean, maxsplit=1)[0]
+    if len(first_sent) <= max_len:
+        return first_sent
+
+    # Otherwise trim cleanly at the last clause/word boundary without dangling words.
+    clipped = clean[: max_len - 1]
+    if "," in clipped and clipped.rfind(",") >= max_len // 2:
+        clipped = clipped[: clipped.rfind(",")]
+    elif " " in clipped:
+        clipped = clipped.rsplit(" ", 1)[0]
+    dangling = {"a", "an", "and", "as", "at", "by", "for", "from", "in", "into", "of", "on", "or", "the", "to", "with"}
+    words = clipped.rstrip(" ,;:-").split()
+    while len(words) > 3 and words[-1].lower() in dangling:
+        words.pop()
+    result = " ".join(words).rstrip(" ,;:-")
+    return result if result.endswith((".", "!", "?")) else f"{result}."
+
+
+def _clean_commit_msg(text: str, max_len: int = 108) -> str:
+    """Keep commit titles complete when concise; avoid mid-word ellipsis cuts."""
     clean = _clean_text(text)
     if len(clean) <= max_len:
         return clean
-    clipped = clean[: max_len - 3]
-    if " " in clipped:
+    clipped = clean[:max_len]
+    if "," in clipped and clipped.rfind(",") >= max_len // 2:
+        clipped = clipped[: clipped.rfind(",")]
+    elif " " in clipped:
         clipped = clipped.rsplit(" ", 1)[0]
-    return clipped.rstrip(" ,;:-") + "..."
+    dangling = {"a", "an", "and", "as", "at", "by", "for", "from", "in", "into", "of", "on", "or", "the", "to", "with"}
+    words = clipped.rstrip(" ,;:-").split()
+    while len(words) > 3 and words[-1].lower() in dangling:
+        words.pop()
+    return " ".join(words).rstrip(" ,;:-")
 
 
 def _esc_html(text: str) -> str:
     return html.escape(_clean_text(text), quote=True)
+
+
+def _domain_display(item: dict[str, Any]) -> str:
+    if item.get("domain_display"):
+        return str(item["domain_display"])
+    raw = str(item.get("domain_label") or "")
+    words = [w.upper() if w.lower() == "ai" else w.title() for w in raw.split()]
+    return " ".join(words)
 
 
 def _build_featured_block(config: dict[str, Any], data: dict[str, Any]) -> str:
@@ -55,16 +99,16 @@ def _build_featured_block(config: dict[str, Any], data: dict[str, Any]) -> str:
     def repo_meta_html(item: dict[str, Any]) -> str:
         live = repo_map.get(item["repo"].lower(), {})
         url = live.get("url") or f"https://github.com/{config['username']}/{item['repo']}"
-        stars = int(live.get("stars") or 0)
         pushed = _fmt_date(live.get("pushed_at", ""))
         lic = live.get("license") or ""
+        domain = _domain_display(item)
         parts = [f'<a href="{url}"><strong>{_esc_html(item["display_name"])}</strong></a>']
         if item.get("status"):
             parts.append(_esc_html(item["status"]))
         if lic and lic != "NOASSERTION":
             parts.append(_esc_html(lic))
-        if stars > 0:
-            parts.append(f"{stars} {'star' if stars == 1 else 'stars'}")
+        if domain:
+            parts.append(_esc_html(domain))
         if live.get("homepage"):
             parts.append(f'<a href="{live["homepage"]}">Live Demo</a>')
         if pushed != "n/a":
@@ -72,8 +116,8 @@ def _build_featured_block(config: dict[str, Any], data: dict[str, Any]) -> str:
         stack_inline = " ".join(f"<code>{_esc_html(s)}</code>" for s in item["stack"])
         return (
             f"{' · '.join(parts)}<br />\n"
-            f"  {_esc_html(item['summary'])}<br />\n"
-            f"  {stack_inline}"
+            f"        {_esc_html(item['summary'])}<br />\n"
+            f"        {stack_inline}"
         )
 
     def picture_link(item: dict[str, Any], width: str, height: str) -> str:
@@ -96,36 +140,60 @@ def _build_featured_block(config: dict[str, Any], data: dict[str, Any]) -> str:
 
     if "agentos" in by_slug:
         item = by_slug["agentos"]
-        lines.append(f'<div align="center">\n  {picture_link(item, "920", "310")}\n</div>\n')
-        lines.append(f"<p>\n  {repo_meta_html(item)}\n</p>\n")
-
-    if "omnidesk" in by_slug:
-        item = by_slug["omnidesk"]
-        lines.append(f'<div align="center">\n  {picture_link(item, "920", "296")}\n</div>\n')
-        lines.append(f"<p>\n  {repo_meta_html(item)}\n</p>\n")
-
-    if "ledger" in by_slug and "talentos" in by_slug:
-        left = by_slug["ledger"]
-        right = by_slug["talentos"]
+        live = repo_map.get(item["repo"].lower(), {})
+        url = live.get("url") or f"https://github.com/{config['username']}/{item['repo']}"
+        pushed = _fmt_date(live.get("pushed_at", ""))
+        lic = live.get("license") or ""
+        domain = _domain_display(item)
+        parts = [f'<a href="{url}"><strong>{_esc_html(item["display_name"])}</strong></a>']
+        if item.get("status"):
+            parts.append(_esc_html(item["status"]))
+        if lic and lic != "NOASSERTION":
+            parts.append(_esc_html(lic))
+        if domain:
+            parts.append(_esc_html(domain))
+        if live.get("homepage"):
+            parts.append(f'<a href="{live["homepage"]}">Live Demo</a>')
+        if pushed != "n/a":
+            parts.append(f"Updated {pushed}")
+        stack_inline = " ".join(f"<code>{_esc_html(s)}</code>" for s in item["stack"])
+        lines.append(f'<div align="center">\n  {picture_link(item, "920", "268")}\n</div>\n')
         lines.append(
-            "<table>\n"
-            "  <tr>\n"
-            f'    <td valign="top" width="50%">\n'
-            f'      {picture_link(left, "448", "320")}<br /><br />\n'
-            f"      {repo_meta_html(left)}\n"
-            "    </td>\n"
-            f'    <td valign="top" width="50%">\n'
-            f'      {picture_link(right, "448", "320")}<br /><br />\n'
-            f"      {repo_meta_html(right)}\n"
-            "    </td>\n"
-            "  </tr>\n"
-            "</table>\n"
+            "<p>\n"
+            f"  {' · '.join(parts)}<br />\n"
+            f"  {_esc_html(item['summary'])}<br />\n"
+            f"  {stack_inline}\n"
+            "</p>\n"
         )
 
-    if "infraos" in by_slug:
-        item = by_slug["infraos"]
-        lines.append(f'<div align="center">\n  {picture_link(item, "920", "210")}\n</div>\n')
-        lines.append(f"<p>\n  {repo_meta_html(item)}\n</p>\n")
+    secondary_pairs = [
+        ("omnidesk", "ledger"),
+        ("talentos", "infraos"),
+    ]
+    rows_html: list[str] = []
+    for left_slug, right_slug in secondary_pairs:
+        if left_slug in by_slug and right_slug in by_slug:
+            left = by_slug[left_slug]
+            right = by_slug[right_slug]
+            rows_html.append(
+                "  <tr>\n"
+                '    <td valign="top" width="50%">\n'
+                f'      {picture_link(left, "448", "276")}\n'
+                "      <p>\n"
+                f"        {repo_meta_html(left)}\n"
+                "      </p>\n"
+                "    </td>\n"
+                '    <td valign="top" width="50%">\n'
+                f'      {picture_link(right, "448", "276")}\n'
+                "      <p>\n"
+                f"        {repo_meta_html(right)}\n"
+                "      </p>\n"
+                "    </td>\n"
+                "  </tr>"
+            )
+
+    if rows_html:
+        lines.append("<table>\n" + "\n".join(rows_html) + "\n</table>\n")
 
     supporting_rows: list[str] = []
     for sp in config.get("supporting_projects", []):
@@ -133,20 +201,21 @@ def _build_featured_block(config: dict[str, Any], data: dict[str, Any]) -> str:
         if not live:
             continue
         url = live["url"]
-        live_demo = f' · <a href="{live["homepage"]}">Live</a>' if live.get("homepage") else ""
+        live_demo = f' (<a href="{live["homepage"]}">Live</a>)' if live.get("homepage") else ""
         stack_tags = " ".join(f"<code>{_esc_html(t)}</code>" for t in sp["stack"])
+        summary_text = _clean_sentence(sp["summary"], max_len=140)
         supporting_rows.append(
-            f'    <a href="{url}"><strong>{_esc_html(sp["display_name"])}</strong></a>{live_demo}: '
-            f'{_esc_html(sp["summary"])} · {stack_tags}'
+            f'    <li><a href="{url}"><strong>{_esc_html(sp["display_name"])}</strong></a>{live_demo}: '
+            f"{_esc_html(summary_text)} {stack_tags}</li>"
         )
 
     if supporting_rows:
         lines.append(
             "<details>\n"
-            "  <summary><strong>Additional Verified Public Repositories</strong></summary>\n\n"
-            "  <p>\n"
-            + "<br />\n".join(supporting_rows)
-            + "\n  </p>\n"
+            "  <summary><strong>Additional Verified Public Repositories</strong></summary>\n"
+            "  <ul>\n"
+            + "\n".join(supporting_rows)
+            + "\n  </ul>\n"
             "</details>"
         )
 
@@ -162,7 +231,7 @@ def _build_recently_shipped_block(config: dict[str, Any], data: dict[str, Any]) 
         "  <picture>",
         '    <source media="(prefers-color-scheme: dark)" srcset="./assets/analytics/recent-pulse-dark.svg" />',
         '    <source media="(prefers-color-scheme: light)" srcset="./assets/analytics/recent-pulse-light.svg" />',
-        '    <img alt="Live public repository activity timeline across recently updated repositories" src="./assets/analytics/recent-pulse-dark.svg" width="920" height="138" />',
+        '    <img alt="Live public repository activity timeline across recently updated repositories" src="./assets/analytics/recent-pulse-dark.svg" width="920" height="118" />',
         "  </picture>",
         "</div>",
         "",
@@ -175,33 +244,40 @@ def _build_recently_shipped_block(config: dict[str, Any], data: dict[str, Any]) 
     parts.append("| Repository | Summary | Language | Latest Activity | Updated |")
     parts.append("| :--- | :--- | :--- | :--- | :--- |")
 
-    curated_desc = {
-        p["repo"].lower(): p["summary"]
-        for p in config.get("featured_projects", []) + config.get("supporting_projects", [])
-    }
+    curated_recent: dict[str, str] = {}
+    for entry in config.get("featured_projects", []) + config.get("supporting_projects", []):
+        key = str(entry.get("repo") or "").lower()
+        curated_recent[key] = str(entry.get("recent_summary") or entry.get("summary") or "")
+    for r_name, override in config.get("repo_overrides", {}).items():
+        if override.get("recent_summary"):
+            curated_recent[str(r_name).lower()] = str(override["recent_summary"])
 
     for repo in recent:
         name = repo["name"]
         url = repo["url"]
+        curated = curated_recent.get(name.lower(), "")
         raw_desc = (repo.get("description") or "").strip()
-        if not raw_desc or raw_desc.isupper():
-            raw_desc = curated_desc.get(name.lower()) or raw_desc.title() or "Public engineering repository."
-        desc = _truncate_words(raw_desc, 96)
-        lang = repo.get("language") or "Multi"
+        if curated:
+            desc = _clean_sentence(curated, max_len=110)
+        elif not raw_desc or raw_desc.isupper():
+            desc = _clean_sentence(raw_desc.title() if raw_desc else "Public engineering repository.", max_len=110)
+        else:
+            desc = _clean_sentence(raw_desc, max_len=110)
+
+        lang = resolve_stack_label(repo, config)
 
         commit = (repo.get("recent_commits") or [None])[0]
         release = repo.get("latest_release")
         if release and release.get("tag"):
             activity = f'[Release `{release["tag"]}`]({release["url"]})'
         elif commit:
-            msg = _truncate_words(commit["message"], 52)
+            msg = _clean_commit_msg(commit["message"], max_len=108)
             activity = f'[`{commit["sha"]}`]({commit["url"]}) {msg}'
         else:
             activity = "Public repository update"
 
         updated = _fmt_date(repo.get("pushed_at") or repo.get("updated_at") or "")
-        star_note = f" ({repo['stars']} {'star' if repo['stars'] == 1 else 'stars'})" if repo.get("stars", 0) > 0 else ""
-        parts.append(f"| [**{name}**]({url}){star_note} | {desc} | `{lang}` | {activity} | `{updated}` |")
+        parts.append(f"| [**{name}**]({url}) | {desc} | `{lang}` | {activity} | `{updated}` |")
 
     if releases:
         rel_items = [

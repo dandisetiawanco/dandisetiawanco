@@ -136,5 +136,48 @@ def lang_color(lang: str, theme: dict[str, Any], fallback_idx: int = 0) -> str:
     return palette[fallback_idx % len(palette)]
 
 
+def resolve_stack_label(repo: dict[str, Any], config: dict[str, Any]) -> str:
+    """Return a concrete primary stack indicator (never generic 'Multi')."""
+    name_low = str(repo.get("name") or "").lower()
+    for entry in config.get("featured_projects", []) + config.get("supporting_projects", []):
+        if str(entry.get("repo") or "").lower() == name_low and entry.get("recent_stack"):
+            return str(entry["recent_stack"])
+    for r_name, override in config.get("repo_overrides", {}).items():
+        if str(r_name).lower() == name_low and override.get("recent_stack"):
+            return str(override["recent_stack"])
+
+    topics = {str(t).lower() for t in (repo.get("topics") or [])}
+    if "flutter" in topics and "fastapi" in topics:
+        return "Flutter · FastAPI"
+
+    langs = repo.get("languages") or {}
+    if isinstance(langs, dict) and langs:
+        ordered = sorted(((k, int(v)) for k, v in langs.items() if int(v) > 0), key=lambda kv: -kv[1])
+        total = sum(v for _, v in ordered) or 1
+        minor = {"Makefile", "Shell", "Dockerfile", "Mako"}
+        substantive = [
+            (k, v)
+            for k, v in ordered
+            if k not in minor and (k not in {"CSS", "HTML"} or (v / total) >= 0.25)
+        ]
+        pool = substantive or ordered
+        primary, p_bytes = pool[0]
+        if len(pool) > 1 and (pool[1][1] / total) >= 0.12:
+            return f"{primary} · {pool[1][0]}"
+        if p_bytes > 0:
+            return primary
+
+    raw_lang = str(repo.get("language") or "").strip()
+    if raw_lang and raw_lang.lower() != "multi":
+        return raw_lang
+    if "figcraft" in topics and "astryx" in topics:
+        return "FigCraft · Astryx"
+    if "figcraft" in topics:
+        return "FigCraft · Design"
+    if "design-system" in topics or "product-design" in topics:
+        return "Product Design"
+    return "Architecture"
+
+
 def validate_svg(svg_text: str) -> None:
     ET.fromstring(svg_text)

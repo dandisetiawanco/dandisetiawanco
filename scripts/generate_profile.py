@@ -5,7 +5,9 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
+import xml.etree.ElementTree as ET
 from pathlib import Path
 from typing import Any
 
@@ -21,6 +23,31 @@ README_PATH = REPO_ROOT / "README.md"
 
 def _load_json(path: Path) -> dict[str, Any]:
     return json.loads(path.read_text(encoding="utf-8"))
+
+
+def validate_outputs(repo_root: Path, svg_paths: list[Path], readme_path: Path) -> None:
+    """Verify SVG CSP/dimension integrity and README link/marker hygiene."""
+    for svg in svg_paths:
+        text = svg.read_text(encoding="utf-8")
+        root = ET.fromstring(text)
+        w = root.attrib.get("width")
+        h = root.attrib.get("height")
+        vb = root.attrib.get("viewBox")
+        if not (w and h and vb == f"0 0 {w} {h}"):
+            raise ValueError(f"Invalid SVG dimensions/viewBox in {svg}: {vb} vs {w}x{h}")
+        if re.search(r"<script|@import|<image|<foreignObject|onload=", text, re.I):
+            raise ValueError(f"Disallowed CSP element or directive in {svg}")
+
+    readme = readme_path.read_text(encoding="utf-8")
+    for marker in ("FEATURED_PROJECTS", "RECENTLY_SHIPPED", "ANALYTICS_FOOTER"):
+        if readme.count(f"<!-- DYNAMIC:{marker}:START -->") != 1 or readme.count(f"<!-- DYNAMIC:{marker}:END -->") != 1:
+            raise ValueError(f"Invalid dynamic marker boundaries for {marker}")
+    if "fetchpriority=" in readme:
+        raise ValueError("Unsupported fetchpriority attribute found in README.md")
+    for rel in re.findall(r"\./assets/[A-Za-z0-9_./-]+\.svg", readme):
+        target = repo_root / rel
+        if not target.exists() or target.name not in [p.name for p in target.parent.iterdir()]:
+            raise ValueError(f"Missing or case-mismatched SVG asset referenced in README.md: {rel}")
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -66,6 +93,9 @@ def main(argv: list[str] | None = None) -> int:
 
     changed = update_readme(README_PATH, config, dataset)
     print(f"README.md {'updated' if changed else 'already up to date'}.")
+
+    validate_outputs(REPO_ROOT, written_svgs, README_PATH)
+    print("Verified SVG CSP/dimensions and README asset links cleanly.")
     return 0
 
 

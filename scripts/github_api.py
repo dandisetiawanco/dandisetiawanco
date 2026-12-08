@@ -282,7 +282,7 @@ def fetch_profile_dataset(config: dict[str, Any]) -> dict[str, Any]:
                 "url": repo["html_url"],
                 "description": (repo.get("description") or "").strip(),
                 "homepage": homepage,
-                "language": repo.get("language") or (next(iter(langs.keys()), "Multi")),
+                "language": repo.get("language") or next(iter(langs.keys()), ""),
                 "languages": langs,
                 "topics": list(repo.get("topics") or []),
                 "stars": stars,
