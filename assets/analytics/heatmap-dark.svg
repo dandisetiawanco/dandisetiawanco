@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 204" width="920" height="204" role="img" aria-labelledby="hm-t-dark hm-d-dark">
   <title id="hm-t-dark">Annual Public Contribution Heatmap</title>
-  <desc id="hm-d-dark">52-week public GitHub contribution calendar showing 181 public contributions across 26 active days, peaking at 50 in a single day.</desc>
+  <desc id="hm-d-dark">52-week public GitHub contribution calendar showing 182 public contributions across 27 active days, peaking at 50 in a single day.</desc>
   <defs>
     <linearGradient id="hm-bg-dark" x1="0" y1="0" x2="920" y2="204" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="#101820" />
@@ -38,6 +38,7 @@
       <rect x="818.8" y="125.2" width="11.8" height="11.8" rx="2.4" />
       <rect x="818.8" y="154.8" width="11.8" height="11.8" rx="2.4" />
       <rect x="833.6" y="66.0" width="11.8" height="11.8" rx="2.4" />
+      <rect x="833.6" y="95.6" width="11.8" height="11.8" rx="2.4" />
     </clipPath>
   </defs>
   <style>
@@ -56,7 +57,7 @@
   <rect x="0.75" y="0.75" width="918.5" height="202.5" rx="14" fill="url(#hm-bg-dark)" stroke="#263646" stroke-width="1.2" />
 
   <text x="28" y="30" class="sans" font-size="14" font-weight="700" fill="#F8FAFC">Annual Contribution Heatmap</text>
-  <text x="892" y="30" text-anchor="end" class="mono" font-size="9.5" fill="#34D399">181 PUBLIC CONTRIBUTIONS  ·  PEAK 50/DAY  ·  26 ACTIVE DAYS</text>
+  <text x="892" y="30" text-anchor="end" class="mono" font-size="9.5" fill="#34D399">182 PUBLIC CONTRIBUTIONS  ·  PEAK 50/DAY  ·  27 ACTIVE DAYS</text>
   <line x1="28" y1="41" x2="892" y2="41" stroke="#1E2C3A" stroke-width="1" />
 
   <text x="64.0" y="56" class="mono" font-size="9.2" fill="#94A3B8">Dec</text>
@@ -443,7 +444,7 @@
     <rect x="818.8" y="154.8" width="11.8" height="11.8" rx="2.4" fill="#0E4A3A" />
     <rect x="833.6" y="66.0" width="11.8" height="11.8" rx="2.4" fill="#0E4A3A" />
     <rect x="833.6" y="80.8" width="11.8" height="11.8" rx="2.4" fill="#17232F" />
-    <rect x="833.6" y="95.6" width="11.8" height="11.8" rx="2.4" fill="#17232F" />
+    <rect x="833.6" y="95.6" width="11.8" height="11.8" rx="2.4" fill="#0E4A3A" />
   </g>
   <g clip-path="url(#hm-active-dark)" aria-hidden="true">
     <rect class="hm-wave" x="64" y="64" width="140" height="106" fill="url(#hm-scan-dark)" />

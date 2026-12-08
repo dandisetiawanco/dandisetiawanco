@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 244" width="448" height="244" role="img" aria-labelledby="ov-t-dark ov-d-dark">
   <title id="ov-t-dark">Public Engineering Overview and Language Distribution</title>
-  <desc id="ov-d-dark">Verified public GitHub statistics (181 public contributions across 15 public repositories) and byte-weighted language distribution.</desc>
+  <desc id="ov-d-dark">Verified public GitHub statistics (182 public contributions across 15 public repositories) and byte-weighted language distribution.</desc>
   <defs>
     <linearGradient id="ov-bg-dark" x1="0" y1="0" x2="448" y2="244" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="#101820" />
@@ -40,7 +40,7 @@
   <line x1="20" y1="38" x2="428" y2="38" stroke="#1E2C3A" stroke-width="1" />
 
   <rect x="20" y="48" width="96" height="50" rx="8" fill="#16212C" stroke="#263646" stroke-width="1" />
-  <text x="30" y="73" class="mono" font-size="21" font-weight="700" fill="#34D399">181</text>
+  <text x="30" y="73" class="mono" font-size="21" font-weight="700" fill="#34D399">182</text>
   <text x="30" y="89" class="sans" font-size="10" fill="#94A3B8">Contributions</text>
 
   <rect x="124" y="48" width="96" height="50" rx="8" fill="#16212C" stroke="#263646" stroke-width="1" />
@@ -48,11 +48,11 @@
   <text x="134" y="89" class="sans" font-size="10" fill="#94A3B8">Public Repos</text>
 
   <rect x="228" y="48" width="96" height="50" rx="8" fill="#16212C" stroke="#263646" stroke-width="1" />
-  <text x="238" y="73" class="mono" font-size="21" font-weight="700" fill="#22D3EE">87</text>
+  <text x="238" y="73" class="mono" font-size="21" font-weight="700" fill="#22D3EE">88</text>
   <text x="238" y="89" class="sans" font-size="10" fill="#94A3B8">Commits</text>
 
   <rect x="332" y="48" width="96" height="50" rx="8" fill="#16212C" stroke="#263646" stroke-width="1" />
-  <text x="341" y="73" class="mono" font-size="21" font-weight="700" fill="#C4B5FD">26d</text>
+  <text x="341" y="73" class="mono" font-size="21" font-weight="700" fill="#C4B5FD">27d</text>
   <text x="341" y="89" class="sans" font-size="9.5" fill="#94A3B8">Active (11d max)</text>
 
   <line x1="20" y1="108" x2="428" y2="108" stroke="#1E2C3A" stroke-width="1" />
