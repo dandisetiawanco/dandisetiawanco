@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at_utc": "2026-12-23 08:44 UTC",
+  "generated_at_utc": "2026-12-23 16:35 UTC",
   "updated_date_utc": "2026-12-23",
   "token_source": "env",
   "scope": "public_owned_non_fork",
@@ -8,57 +8,57 @@
     "login": "dandisetiawanco",
     "name": "Dandi Setiawan",
     "location": "Indonesia",
-    "public_repos": 15,
+    "public_repos": 16,
     "followers": 0
   },
   "stats": {
-    "public_repos": 15,
+    "public_repos": 16,
     "total_stars": 6,
     "total_forks": 0,
-    "total_contributions": 182,
-    "public_commits": 88,
-    "active_days": 27,
-    "current_streak": 0,
+    "total_contributions": 183,
+    "public_commits": 90,
+    "active_days": 28,
+    "current_streak": 1,
     "longest_streak": 11,
     "peak_day": 50,
     "peak_week": 120,
-    "releases_count": 0
+    "releases_count": 1
   },
   "languages": [
     {
       "name": "TypeScript",
-      "bytes": 1641086,
-      "pct": 29.0
+      "bytes": 2200316,
+      "pct": 35.2
     },
     {
       "name": "Python",
       "bytes": 1334301,
-      "pct": 23.6
+      "pct": 21.4
     },
     {
       "name": "Java",
       "bytes": 659356,
-      "pct": 11.7
+      "pct": 10.6
     },
     {
       "name": "Dart",
       "bytes": 422439,
-      "pct": 7.5
+      "pct": 6.8
     },
     {
       "name": "PHP",
       "bytes": 375728,
-      "pct": 6.6
+      "pct": 6.0
     },
     {
       "name": "Go",
       "bytes": 364306,
-      "pct": 6.4
+      "pct": 5.8
     },
     {
       "name": "JavaScript",
       "bytes": 326800,
-      "pct": 5.8
+      "pct": 5.2
     }
   ],
   "repo_commits": [
@@ -298,7 +298,7 @@
     },
     {
       "first_day": "2026-12-20",
-      "count": 0
+      "count": 1
     }
   ],
   "calendar_days": [
@@ -1772,7 +1772,7 @@
     },
     {
       "date": "2026-12-23",
-      "count": 0
+      "count": 1
     }
   ],
   "repos": [
@@ -1792,9 +1792,68 @@
       "license": "",
       "created_at": "2026-02-19T14:59:35Z",
       "updated_at": "2026-11-23T23:53:59Z",
-      "pushed_at": "2026-12-23T01:22:34Z",
+      "pushed_at": "2026-12-23T08:44:57Z",
       "latest_release": null,
       "recent_commits": []
+    },
+    {
+      "name": "velora-finance",
+      "full_name": "dandisetiawanco/velora-finance",
+      "url": "https://github.com/dandisetiawanco/velora-finance",
+      "description": "A premium financial management platform featuring interactive analytics, transaction management, budgeting, savings goals, business finance, invoicing, and intelligent financial insights. Engineered by NGOPREK DIGITAL.",
+      "homepage": "https://www.ngoprekdigital.site/",
+      "language": "TypeScript",
+      "languages": {
+        "TypeScript": 559230,
+        "CSS": 28993
+      },
+      "topics": [
+        "budgeting",
+        "business-finance",
+        "commercial-software",
+        "dashboard",
+        "data-visualization",
+        "drizzle-orm",
+        "expense-tracker",
+        "financial-analytics",
+        "financial-management",
+        "fintech",
+        "invoicing",
+        "nextjs",
+        "ngoprek-digital",
+        "personal-finance",
+        "react",
+        "recharts",
+        "sqlite",
+        "typescript"
+      ],
+      "stars": 0,
+      "forks": 0,
+      "license": "NOASSERTION",
+      "created_at": "2026-12-01T00:13:06Z",
+      "updated_at": "2026-12-23T12:46:18Z",
+      "pushed_at": "2026-12-01T00:15:28Z",
+      "latest_release": {
+        "repo": "velora-finance",
+        "tag": "v0.1.0",
+        "name": "VELORA Financial Intelligence: Commercial Preview",
+        "published_at": "2026-12-01T00:16:31Z",
+        "url": "https://github.com/dandisetiawanco/velora-finance/releases/tag/v0.1.0"
+      },
+      "recent_commits": [
+        {
+          "sha": "313b73e",
+          "message": "docs: add proprietary product documentation and premium showcase",
+          "date": "2026-12-01T00:09:18Z",
+          "url": "https://github.com/dandisetiawanco/velora-finance/commit/313b73e48e077a4c6ace543af23751cde0a359ab"
+        },
+        {
+          "sha": "f39a45c",
+          "message": "feat: release VELORA commercial financial management platform",
+          "date": "2026-12-01T00:09:18Z",
+          "url": "https://github.com/dandisetiawanco/velora-finance/commit/f39a45cd837c61ed4c0d641c7ebc5a6029c361c2"
+        }
+      ]
     },
     {
       "name": "aurel-app",
@@ -2415,6 +2474,65 @@
   ],
   "recent_feed": [
     {
+      "name": "velora-finance",
+      "full_name": "dandisetiawanco/velora-finance",
+      "url": "https://github.com/dandisetiawanco/velora-finance",
+      "description": "A premium financial management platform featuring interactive analytics, transaction management, budgeting, savings goals, business finance, invoicing, and intelligent financial insights. Engineered by NGOPREK DIGITAL.",
+      "homepage": "https://www.ngoprekdigital.site/",
+      "language": "TypeScript",
+      "languages": {
+        "TypeScript": 559230,
+        "CSS": 28993
+      },
+      "topics": [
+        "budgeting",
+        "business-finance",
+        "commercial-software",
+        "dashboard",
+        "data-visualization",
+        "drizzle-orm",
+        "expense-tracker",
+        "financial-analytics",
+        "financial-management",
+        "fintech",
+        "invoicing",
+        "nextjs",
+        "ngoprek-digital",
+        "personal-finance",
+        "react",
+        "recharts",
+        "sqlite",
+        "typescript"
+      ],
+      "stars": 0,
+      "forks": 0,
+      "license": "NOASSERTION",
+      "created_at": "2026-12-01T00:13:06Z",
+      "updated_at": "2026-12-23T12:46:18Z",
+      "pushed_at": "2026-12-01T00:15:28Z",
+      "latest_release": {
+        "repo": "velora-finance",
+        "tag": "v0.1.0",
+        "name": "VELORA Financial Intelligence: Commercial Preview",
+        "published_at": "2026-12-01T00:16:31Z",
+        "url": "https://github.com/dandisetiawanco/velora-finance/releases/tag/v0.1.0"
+      },
+      "recent_commits": [
+        {
+          "sha": "313b73e",
+          "message": "docs: add proprietary product documentation and premium showcase",
+          "date": "2026-12-01T00:09:18Z",
+          "url": "https://github.com/dandisetiawanco/velora-finance/commit/313b73e48e077a4c6ace543af23751cde0a359ab"
+        },
+        {
+          "sha": "f39a45c",
+          "message": "feat: release VELORA commercial financial management platform",
+          "date": "2026-12-01T00:09:18Z",
+          "url": "https://github.com/dandisetiawanco/velora-finance/commit/f39a45cd837c61ed4c0d641c7ebc5a6029c361c2"
+        }
+      ]
+    },
+    {
       "name": "aurel-app",
       "full_name": "dandisetiawanco/aurel-app",
       "url": "https://github.com/dandisetiawanco/aurel-app",
@@ -2666,68 +2784,15 @@
           "url": "https://github.com/dandisetiawanco/Ledger/commit/690346b99c6cc1008f6e6caef22962659cbc6885"
         }
       ]
-    },
-    {
-      "name": "InfraOS",
-      "full_name": "dandisetiawanco/InfraOS",
-      "url": "https://github.com/dandisetiawanco/InfraOS",
-      "description": "An infrastructure operations platform built with Go and Next.js, featuring real-time system monitoring, service observability, controlled deployment workflows, and a refined Liquid Glass workspace.",
-      "homepage": "",
-      "language": "Go",
-      "languages": {
-        "Go": 364306,
-        "TypeScript": 284455,
-        "CSS": 8246,
-        "Shell": 7030,
-        "HCL": 6586,
-        "Dockerfile": 3263,
-        "Makefile": 1339,
-        "JavaScript": 70
-      },
-      "topics": [
-        "cicd",
-        "devops",
-        "docker",
-        "golang",
-        "infrastructure",
-        "liquid-glass",
-        "monitoring",
-        "nextjs",
-        "observability",
-        "portfolio-project",
-        "postgresql",
-        "prometheus",
-        "sre",
-        "terraform"
-      ],
-      "stars": 0,
-      "forks": 0,
-      "license": "",
-      "created_at": "2026-11-25T20:17:56Z",
-      "updated_at": "2026-11-25T20:39:57Z",
-      "pushed_at": "2026-11-25T20:51:34Z",
-      "latest_release": null,
-      "recent_commits": [
-        {
-          "sha": "7640c26",
-          "message": "fix(ci): declare hcloud provider in compute module and upgrade Go 1.27 and vulnerable deps",
-          "date": "2026-11-25T20:51:32Z",
-          "url": "https://github.com/dandisetiawanco/InfraOS/commit/7640c2629e871ce4dfecde5508faf6ab269f0a78"
-        },
-        {
-          "sha": "f5421f8",
-          "message": "docs: add README, screenshots, branding, architecture diagrams, and guides",
-          "date": "2026-11-25T20:38:52Z",
-          "url": "https://github.com/dandisetiawanco/InfraOS/commit/f5421f8ab92f62abe0d54860875e8552fd4c9874"
-        },
-        {
-          "sha": "ad9934f",
-          "message": "feat(web): add Liquid Glass Next.js workspace, public site, and contracts",
-          "date": "2026-11-25T20:38:52Z",
-          "url": "https://github.com/dandisetiawanco/InfraOS/commit/ad9934fe377cacc24f8c12bf407a133a741f1f00"
-        }
-      ]
     }
   ],
-  "latest_releases": []
+  "latest_releases": [
+    {
+      "repo": "velora-finance",
+      "tag": "v0.1.0",
+      "name": "VELORA Financial Intelligence: Commercial Preview",
+      "published_at": "2026-12-01T00:16:31Z",
+      "url": "https://github.com/dandisetiawanco/velora-finance/releases/tag/v0.1.0"
+    }
+  ]
 }
