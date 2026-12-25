@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at_utc": "2026-12-25 17:42 UTC",
+  "generated_at_utc": "2026-12-25 22:50 UTC",
   "updated_date_utc": "2026-12-25",
   "token_source": "env",
   "scope": "public_owned_non_fork",
@@ -27,38 +27,38 @@
   "languages": [
     {
       "name": "Kotlin",
-      "bytes": 12030659,
+      "bytes": 12073518,
       "pct": 55.6
     },
     {
       "name": "TypeScript",
-      "bytes": 4166558,
+      "bytes": 4167413,
       "pct": 19.2
     },
     {
       "name": "Python",
-      "bytes": 1395782,
+      "bytes": 1395831,
       "pct": 6.4
     },
     {
       "name": "JavaScript",
-      "bytes": 772825,
+      "bytes": 772845,
       "pct": 3.6
     },
     {
       "name": "Java",
-      "bytes": 718257,
+      "bytes": 718756,
       "pct": 3.3
     },
     {
       "name": "Swift",
-      "bytes": 470943,
+      "bytes": 471372,
       "pct": 2.2
     },
     {
       "name": "Dart",
       "bytes": 422439,
-      "pct": 2.0
+      "pct": 1.9
     }
   ],
   "repo_commits": [
@@ -1792,19 +1792,19 @@
       "homepage": "",
       "language": "Kotlin",
       "languages": {
-        "Kotlin": 12030519,
-        "TypeScript": 1966242,
-        "Swift": 468647,
-        "JavaScript": 446025,
+        "Kotlin": 12073378,
+        "TypeScript": 1967097,
+        "Swift": 469076,
+        "JavaScript": 446045,
         "CSS": 157868,
         "HTML": 142280,
-        "Python": 61481,
-        "Java": 58901,
-        "C": 27263,
+        "Python": 61530,
+        "Java": 59400,
+        "C": 27267,
         "Shell": 21097,
-        "C++": 19891,
+        "C++": 19955,
         "Objective-C": 5949,
-        "CMake": 630
+        "CMake": 606
       },
       "topics": [],
       "stars": 0,
@@ -1812,7 +1812,7 @@
       "license": "GPL-3.0",
       "created_at": "2026-12-24T01:36:40Z",
       "updated_at": "2026-12-25T16:59:52Z",
-      "pushed_at": "2026-12-25T17:13:21Z",
+      "pushed_at": "2026-12-25T22:00:36Z",
       "latest_release": {
         "repo": "zura",
         "tag": "v4.0.0",
@@ -1822,22 +1822,22 @@
       },
       "recent_commits": [
         {
-          "sha": "70dd487",
-          "message": "docs: add verified Windows x64/arm64 release links and CI release attachment workflow",
-          "date": "2026-12-25T17:13:17Z",
-          "url": "https://github.com/dandisetiawanco/zura/commit/70dd48785de94d8722a14b8b408d336c126cde98"
+          "sha": "95d581a",
+          "message": "Fix: update remaining com/ngoprek/zura paths in SettingsLayoutTest and baseline profile",
+          "date": "2026-12-25T22:00:34Z",
+          "url": "https://github.com/dandisetiawanco/zura/commit/95d581a3c60a767eb5c0c41ce9e44150e88665cc"
         },
         {
-          "sha": "9b3e130",
-          "message": "docs: polish ZURA 4.0.0 README and remove obsolete pre-V4 tracked deliverables",
-          "date": "2026-12-25T16:52:43Z",
-          "url": "https://github.com/dandisetiawanco/zura/commit/9b3e1304a0b80d86a03f1a9da431c5dcb6238565"
+          "sha": "138bec5",
+          "message": "Refactor: complete source-level technical rebranding to ZURA",
+          "date": "2026-12-25T21:33:51Z",
+          "url": "https://github.com/dandisetiawanco/zura/commit/138bec59c1e56a23c6e3c336b790ebf82cc18491"
         },
         {
-          "sha": "0391d86",
-          "message": "chore: ignore local release-staging directory",
-          "date": "2026-12-25T16:44:46Z",
-          "url": "https://github.com/dandisetiawanco/zura/commit/0391d86915685599bc12ebe4c1f2b7d6bf79ec21"
+          "sha": "ad64743",
+          "message": "fix(core,ci): add Media3 UnstableApi lint opt-ins and pin macOS CI to macos-15-intel",
+          "date": "2026-12-25T19:40:46Z",
+          "url": "https://github.com/dandisetiawanco/zura/commit/ad64743811025362bb05b6630587ae4fb0e26ab0"
         }
       ]
     },
@@ -1857,7 +1857,7 @@
       "license": "",
       "created_at": "2026-02-19T14:59:35Z",
       "updated_at": "2026-11-23T23:53:59Z",
-      "pushed_at": "2026-12-25T10:25:30Z",
+      "pushed_at": "2026-12-25T17:42:58Z",
       "latest_release": null,
       "recent_commits": []
     },
@@ -2546,19 +2546,19 @@
       "homepage": "",
       "language": "Kotlin",
       "languages": {
-        "Kotlin": 12030519,
-        "TypeScript": 1966242,
-        "Swift": 468647,
-        "JavaScript": 446025,
+        "Kotlin": 12073378,
+        "TypeScript": 1967097,
+        "Swift": 469076,
+        "JavaScript": 446045,
         "CSS": 157868,
         "HTML": 142280,
-        "Python": 61481,
-        "Java": 58901,
-        "C": 27263,
+        "Python": 61530,
+        "Java": 59400,
+        "C": 27267,
         "Shell": 21097,
-        "C++": 19891,
+        "C++": 19955,
         "Objective-C": 5949,
-        "CMake": 630
+        "CMake": 606
       },
       "topics": [],
       "stars": 0,
@@ -2566,7 +2566,7 @@
       "license": "GPL-3.0",
       "created_at": "2026-12-24T01:36:40Z",
       "updated_at": "2026-12-25T16:59:52Z",
-      "pushed_at": "2026-12-25T17:13:21Z",
+      "pushed_at": "2026-12-25T22:00:36Z",
       "latest_release": {
         "repo": "zura",
         "tag": "v4.0.0",
@@ -2576,22 +2576,22 @@
       },
       "recent_commits": [
         {
-          "sha": "70dd487",
-          "message": "docs: add verified Windows x64/arm64 release links and CI release attachment workflow",
-          "date": "2026-12-25T17:13:17Z",
-          "url": "https://github.com/dandisetiawanco/zura/commit/70dd48785de94d8722a14b8b408d336c126cde98"
+          "sha": "95d581a",
+          "message": "Fix: update remaining com/ngoprek/zura paths in SettingsLayoutTest and baseline profile",
+          "date": "2026-12-25T22:00:34Z",
+          "url": "https://github.com/dandisetiawanco/zura/commit/95d581a3c60a767eb5c0c41ce9e44150e88665cc"
         },
         {
-          "sha": "9b3e130",
-          "message": "docs: polish ZURA 4.0.0 README and remove obsolete pre-V4 tracked deliverables",
-          "date": "2026-12-25T16:52:43Z",
-          "url": "https://github.com/dandisetiawanco/zura/commit/9b3e1304a0b80d86a03f1a9da431c5dcb6238565"
+          "sha": "138bec5",
+          "message": "Refactor: complete source-level technical rebranding to ZURA",
+          "date": "2026-12-25T21:33:51Z",
+          "url": "https://github.com/dandisetiawanco/zura/commit/138bec59c1e56a23c6e3c336b790ebf82cc18491"
         },
         {
-          "sha": "0391d86",
-          "message": "chore: ignore local release-staging directory",
-          "date": "2026-12-25T16:44:46Z",
-          "url": "https://github.com/dandisetiawanco/zura/commit/0391d86915685599bc12ebe4c1f2b7d6bf79ec21"
+          "sha": "ad64743",
+          "message": "fix(core,ci): add Media3 UnstableApi lint opt-ins and pin macOS CI to macos-15-intel",
+          "date": "2026-12-25T19:40:46Z",
+          "url": "https://github.com/dandisetiawanco/zura/commit/ad64743811025362bb05b6630587ae4fb0e26ab0"
         }
       ]
     },
