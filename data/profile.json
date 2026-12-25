@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at_utc": "2026-12-25 10:25 UTC",
+  "generated_at_utc": "2026-12-25 17:42 UTC",
   "updated_date_utc": "2026-12-25",
   "token_source": "env",
   "scope": "public_owned_non_fork",
@@ -8,60 +8,64 @@
     "login": "dandisetiawanco",
     "name": "Dandi Setiawan",
     "location": "Indonesia",
-    "public_repos": 16,
+    "public_repos": 17,
     "followers": 0
   },
   "stats": {
-    "public_repos": 16,
+    "public_repos": 17,
     "total_stars": 6,
     "total_forks": 0,
-    "total_contributions": 184,
-    "public_commits": 90,
-    "active_days": 29,
-    "current_streak": 2,
+    "total_contributions": 205,
+    "public_commits": 111,
+    "active_days": 30,
+    "current_streak": 3,
     "longest_streak": 11,
     "peak_day": 50,
     "peak_week": 120,
-    "releases_count": 1
+    "releases_count": 2
   },
   "languages": [
     {
+      "name": "Kotlin",
+      "bytes": 12030659,
+      "pct": 55.6
+    },
+    {
       "name": "TypeScript",
-      "bytes": 2200316,
-      "pct": 35.2
+      "bytes": 4166558,
+      "pct": 19.2
     },
     {
       "name": "Python",
-      "bytes": 1334301,
-      "pct": 21.4
+      "bytes": 1395782,
+      "pct": 6.4
+    },
+    {
+      "name": "JavaScript",
+      "bytes": 772825,
+      "pct": 3.6
     },
     {
       "name": "Java",
-      "bytes": 659356,
-      "pct": 10.6
+      "bytes": 718257,
+      "pct": 3.3
+    },
+    {
+      "name": "Swift",
+      "bytes": 470943,
+      "pct": 2.2
     },
     {
       "name": "Dart",
       "bytes": 422439,
-      "pct": 6.8
-    },
-    {
-      "name": "PHP",
-      "bytes": 375728,
-      "pct": 6.0
-    },
-    {
-      "name": "Go",
-      "bytes": 364306,
-      "pct": 5.8
-    },
-    {
-      "name": "JavaScript",
-      "bytes": 326800,
-      "pct": 5.2
+      "pct": 2.0
     }
   ],
   "repo_commits": [
+    {
+      "repo": "zura",
+      "commits": 21
+    },
     {
       "repo": "TalentOS",
       "commits": 18
@@ -81,10 +85,6 @@
     {
       "repo": "Omnidesk",
       "commits": 7
-    },
-    {
-      "repo": "aurel-social",
-      "commits": 3
     }
   ],
   "weekly_totals": [
@@ -298,7 +298,7 @@
     },
     {
       "first_day": "2026-12-20",
-      "count": 2
+      "count": 23
     }
   ],
   "calendar_days": [
@@ -1776,14 +1776,71 @@
     },
     {
       "date": "2026-12-24",
-      "count": 1
+      "count": 14
     },
     {
       "date": "2026-12-25",
-      "count": 0
+      "count": 8
     }
   ],
   "repos": [
+    {
+      "name": "zura",
+      "full_name": "dandisetiawanco/zura",
+      "url": "https://github.com/dandisetiawanco/zura",
+      "description": "Zura \u2014 A modern music app designed around immersive listening, refined aesthetics, and seamless user experiences.",
+      "homepage": "",
+      "language": "Kotlin",
+      "languages": {
+        "Kotlin": 12030519,
+        "TypeScript": 1966242,
+        "Swift": 468647,
+        "JavaScript": 446025,
+        "CSS": 157868,
+        "HTML": 142280,
+        "Python": 61481,
+        "Java": 58901,
+        "C": 27263,
+        "Shell": 21097,
+        "C++": 19891,
+        "Objective-C": 5949,
+        "CMake": 630
+      },
+      "topics": [],
+      "stars": 0,
+      "forks": 0,
+      "license": "GPL-3.0",
+      "created_at": "2026-12-24T01:36:40Z",
+      "updated_at": "2026-12-25T16:59:52Z",
+      "pushed_at": "2026-12-25T17:13:21Z",
+      "latest_release": {
+        "repo": "zura",
+        "tag": "v4.0.0",
+        "name": "ZURA 4.0.0 \u2014 ZURA Flow",
+        "published_at": "2026-12-25T17:14:18Z",
+        "url": "https://github.com/dandisetiawanco/zura/releases/tag/v4.0.0"
+      },
+      "recent_commits": [
+        {
+          "sha": "70dd487",
+          "message": "docs: add verified Windows x64/arm64 release links and CI release attachment workflow",
+          "date": "2026-12-25T17:13:17Z",
+          "url": "https://github.com/dandisetiawanco/zura/commit/70dd48785de94d8722a14b8b408d336c126cde98"
+        },
+        {
+          "sha": "9b3e130",
+          "message": "docs: polish ZURA 4.0.0 README and remove obsolete pre-V4 tracked deliverables",
+          "date": "2026-12-25T16:52:43Z",
+          "url": "https://github.com/dandisetiawanco/zura/commit/9b3e1304a0b80d86a03f1a9da431c5dcb6238565"
+        },
+        {
+          "sha": "0391d86",
+          "message": "chore: ignore local release-staging directory",
+          "date": "2026-12-25T16:44:46Z",
+          "url": "https://github.com/dandisetiawanco/zura/commit/0391d86915685599bc12ebe4c1f2b7d6bf79ec21"
+        }
+      ]
+    },
     {
       "name": "dandisetiawanco",
       "full_name": "dandisetiawanco/dandisetiawanco",
@@ -1800,7 +1857,7 @@
       "license": "",
       "created_at": "2026-02-19T14:59:35Z",
       "updated_at": "2026-11-23T23:53:59Z",
-      "pushed_at": "2026-12-25T03:03:31Z",
+      "pushed_at": "2026-12-25T10:25:30Z",
       "latest_release": null,
       "recent_commits": []
     },
@@ -2482,6 +2539,63 @@
   ],
   "recent_feed": [
     {
+      "name": "zura",
+      "full_name": "dandisetiawanco/zura",
+      "url": "https://github.com/dandisetiawanco/zura",
+      "description": "Zura \u2014 A modern music app designed around immersive listening, refined aesthetics, and seamless user experiences.",
+      "homepage": "",
+      "language": "Kotlin",
+      "languages": {
+        "Kotlin": 12030519,
+        "TypeScript": 1966242,
+        "Swift": 468647,
+        "JavaScript": 446025,
+        "CSS": 157868,
+        "HTML": 142280,
+        "Python": 61481,
+        "Java": 58901,
+        "C": 27263,
+        "Shell": 21097,
+        "C++": 19891,
+        "Objective-C": 5949,
+        "CMake": 630
+      },
+      "topics": [],
+      "stars": 0,
+      "forks": 0,
+      "license": "GPL-3.0",
+      "created_at": "2026-12-24T01:36:40Z",
+      "updated_at": "2026-12-25T16:59:52Z",
+      "pushed_at": "2026-12-25T17:13:21Z",
+      "latest_release": {
+        "repo": "zura",
+        "tag": "v4.0.0",
+        "name": "ZURA 4.0.0 \u2014 ZURA Flow",
+        "published_at": "2026-12-25T17:14:18Z",
+        "url": "https://github.com/dandisetiawanco/zura/releases/tag/v4.0.0"
+      },
+      "recent_commits": [
+        {
+          "sha": "70dd487",
+          "message": "docs: add verified Windows x64/arm64 release links and CI release attachment workflow",
+          "date": "2026-12-25T17:13:17Z",
+          "url": "https://github.com/dandisetiawanco/zura/commit/70dd48785de94d8722a14b8b408d336c126cde98"
+        },
+        {
+          "sha": "9b3e130",
+          "message": "docs: polish ZURA 4.0.0 README and remove obsolete pre-V4 tracked deliverables",
+          "date": "2026-12-25T16:52:43Z",
+          "url": "https://github.com/dandisetiawanco/zura/commit/9b3e1304a0b80d86a03f1a9da431c5dcb6238565"
+        },
+        {
+          "sha": "0391d86",
+          "message": "chore: ignore local release-staging directory",
+          "date": "2026-12-25T16:44:46Z",
+          "url": "https://github.com/dandisetiawanco/zura/commit/0391d86915685599bc12ebe4c1f2b7d6bf79ec21"
+        }
+      ]
+    },
+    {
       "name": "velora-finance",
       "full_name": "dandisetiawanco/velora-finance",
       "url": "https://github.com/dandisetiawanco/velora-finance",
@@ -2732,69 +2846,16 @@
           "url": "https://github.com/dandisetiawanco/nova-finance/commit/20762f119e2c276c3151e8995acd9d612e2ca428"
         }
       ]
-    },
-    {
-      "name": "Ledger",
-      "full_name": "dandisetiawanco/Ledger",
-      "url": "https://github.com/dandisetiawanco/Ledger",
-      "description": "A financial management and accounting platform built with Java, Spring Boot, and Next.js, featuring double-entry bookkeeping, invoicing, bank reconciliation, financial reporting, and enterprise transaction management.",
-      "homepage": "",
-      "language": "Java",
-      "languages": {
-        "Java": 659356,
-        "TypeScript": 388239,
-        "CSS": 5840,
-        "Shell": 2760,
-        "Makefile": 471,
-        "JavaScript": 94
-      },
-      "topics": [
-        "accounting",
-        "bank-reconciliation",
-        "cicd",
-        "docker",
-        "domain-driven-design",
-        "double-entry-bookkeeping",
-        "enterprise-software",
-        "fintech",
-        "javascript",
-        "nextjs",
-        "portfolio-project",
-        "postgresql",
-        "software-engineering",
-        "spring-boot",
-        "typescript"
-      ],
-      "stars": 0,
-      "forks": 0,
-      "license": "",
-      "created_at": "2026-11-25T20:58:35Z",
-      "updated_at": "2026-11-26T10:20:15Z",
-      "pushed_at": "2026-11-26T10:10:46Z",
-      "latest_release": null,
-      "recent_commits": [
-        {
-          "sha": "229134d",
-          "message": "docs: record verified CI pass in implementation status",
-          "date": "2026-11-26T10:09:58Z",
-          "url": "https://github.com/dandisetiawanco/Ledger/commit/229134df402c6b66149b60f1828be2082747b245"
-        },
-        {
-          "sha": "d21fc0f",
-          "message": "fix(ci): upgrade Testcontainers to 1.21.4 for Docker API 1.44 compatibility",
-          "date": "2026-11-26T10:02:02Z",
-          "url": "https://github.com/dandisetiawanco/Ledger/commit/d21fc0f9070ac4b809c6004302e480b5196e477d"
-        },
-        {
-          "sha": "690346b",
-          "message": "fix(ci): run Failsafe PostgreSQL IT cleanly and harden Dockerfiles",
-          "date": "2026-11-26T09:51:23Z",
-          "url": "https://github.com/dandisetiawanco/Ledger/commit/690346b99c6cc1008f6e6caef22962659cbc6885"
-        }
-      ]
     }
   ],
   "latest_releases": [
+    {
+      "repo": "zura",
+      "tag": "v4.0.0",
+      "name": "ZURA 4.0.0 \u2014 ZURA Flow",
+      "published_at": "2026-12-25T17:14:18Z",
+      "url": "https://github.com/dandisetiawanco/zura/releases/tag/v4.0.0"
+    },
     {
       "repo": "velora-finance",
       "tag": "v0.1.0",

@@ -39,7 +39,7 @@
   </style>
   <rect x="0.75" y="0.75" width="918.5" height="116.5" rx="12" fill="url(#rp-bg-dark)" stroke="#263646" stroke-width="1.15" />
   <text x="24" y="23" class="mono" font-size="9.6" font-weight="700" fill="#34D399">LIVE DELIVERY TIMELINE  ·  NEWEST TO EARLIER</text>
-  <text x="896" y="23" text-anchor="end" class="mono" font-size="9.4" fill="#94A3B8">AUTO-SYNCED 2026-12-25 10:25 UTC</text>
+  <text x="896" y="23" text-anchor="end" class="mono" font-size="9.4" fill="#94A3B8">AUTO-SYNCED 2026-12-25 17:42 UTC</text>
 
   <line x1="64" y1="63" x2="856" y2="63" stroke="#263646" stroke-width="2" stroke-linecap="round" />
   <g clip-path="url(#rp-rail-dark)">
@@ -49,35 +49,35 @@
   <g>
     <circle class="nd-0" cx="84.0" cy="63" r="6.5" fill="#16212C" stroke="#22D3EE" stroke-width="2.1" />
     <circle cx="84.0" cy="63" r="2.6" fill="#22D3EE" />
-    <text x="84.0" y="45" text-anchor="middle" class="sans" font-size="12" font-weight="700" fill="#F8FAFC">velora-finance</text>
-    <text x="84.0" y="88" text-anchor="middle" class="mono" font-size="9.5" font-weight="600" fill="#CBD5E1">TypeScript</text>
-    <text x="84.0" y="102" text-anchor="middle" class="mono" font-size="9" fill="#94A3B8">12-01</text>
+    <text x="84.0" y="45" text-anchor="middle" class="sans" font-size="12" font-weight="700" fill="#F8FAFC">zura</text>
+    <text x="84.0" y="88" text-anchor="middle" class="mono" font-size="9.5" font-weight="600" fill="#CBD5E1">Kotlin · TypeScript</text>
+    <text x="84.0" y="102" text-anchor="middle" class="mono" font-size="9" fill="#94A3B8">12-25</text>
   </g>
   <g>
-    <circle class="nd-1" cx="272.0" cy="63" r="6.5" fill="#16212C" stroke="#8B5CF6" stroke-width="2.1" />
-    <circle cx="272.0" cy="63" r="2.6" fill="#8B5CF6" />
-    <text x="272.0" y="45" text-anchor="middle" class="sans" font-size="12" font-weight="700" fill="#F8FAFC">aurel-app</text>
-    <text x="272.0" y="88" text-anchor="middle" class="mono" font-size="9.5" font-weight="600" fill="#CBD5E1">Flutter · FastAPI</text>
-    <text x="272.0" y="102" text-anchor="middle" class="mono" font-size="9" fill="#94A3B8">11-30</text>
+    <circle class="nd-1" cx="272.0" cy="63" r="6.5" fill="#16212C" stroke="#22D3EE" stroke-width="2.1" />
+    <circle cx="272.0" cy="63" r="2.6" fill="#22D3EE" />
+    <text x="272.0" y="45" text-anchor="middle" class="sans" font-size="12" font-weight="700" fill="#F8FAFC">velora-finance</text>
+    <text x="272.0" y="88" text-anchor="middle" class="mono" font-size="9.5" font-weight="600" fill="#CBD5E1">TypeScript</text>
+    <text x="272.0" y="102" text-anchor="middle" class="mono" font-size="9" fill="#94A3B8">12-01</text>
   </g>
   <g>
     <circle class="nd-2" cx="460.0" cy="63" r="6.5" fill="#16212C" stroke="#F59E0B" stroke-width="2.1" />
     <circle cx="460.0" cy="63" r="2.6" fill="#F59E0B" />
-    <text x="460.0" y="45" text-anchor="middle" class="sans" font-size="12" font-weight="700" fill="#F8FAFC">aurel-social</text>
-    <text x="460.0" y="88" text-anchor="middle" class="mono" font-size="9.5" font-weight="600" fill="#CBD5E1">FigCraft · Astryx</text>
-    <text x="460.0" y="102" text-anchor="middle" class="mono" font-size="9" fill="#94A3B8">11-27</text>
+    <text x="460.0" y="45" text-anchor="middle" class="sans" font-size="12" font-weight="700" fill="#F8FAFC">aurel-app</text>
+    <text x="460.0" y="88" text-anchor="middle" class="mono" font-size="9.5" font-weight="600" fill="#CBD5E1">Flutter · FastAPI</text>
+    <text x="460.0" y="102" text-anchor="middle" class="mono" font-size="9" fill="#94A3B8">11-30</text>
   </g>
   <g>
     <circle class="nd-3" cx="648.0" cy="63" r="6.5" fill="#16212C" stroke="#10B981" stroke-width="2.1" />
     <circle cx="648.0" cy="63" r="2.6" fill="#10B981" />
-    <text x="648.0" y="45" text-anchor="middle" class="sans" font-size="11" font-weight="700" fill="#F8FAFC">nexus-workflow-studio</text>
+    <text x="648.0" y="45" text-anchor="middle" class="sans" font-size="12" font-weight="700" fill="#F8FAFC">aurel-social</text>
     <text x="648.0" y="88" text-anchor="middle" class="mono" font-size="9.5" font-weight="600" fill="#CBD5E1">FigCraft · Astryx</text>
     <text x="648.0" y="102" text-anchor="middle" class="mono" font-size="9" fill="#94A3B8">11-27</text>
   </g>
   <g>
     <circle class="nd-4" cx="836.0" cy="63" r="6.5" fill="#16212C" stroke="#38BDF8" stroke-width="2.1" />
     <circle cx="836.0" cy="63" r="2.6" fill="#38BDF8" />
-    <text x="836.0" y="45" text-anchor="middle" class="sans" font-size="12" font-weight="700" fill="#F8FAFC">nova-finance</text>
+    <text x="836.0" y="45" text-anchor="middle" class="sans" font-size="11" font-weight="700" fill="#F8FAFC">nexus-workflow-studio</text>
     <text x="836.0" y="88" text-anchor="middle" class="mono" font-size="9.5" font-weight="600" fill="#CBD5E1">FigCraft · Astryx</text>
     <text x="836.0" y="102" text-anchor="middle" class="mono" font-size="9" fill="#94A3B8">11-27</text>
   </g>
