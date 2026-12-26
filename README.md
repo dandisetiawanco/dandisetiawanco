@@ -105,14 +105,14 @@ Across [AgentOS](https://github.com/dandisetiawanco/AgentOs), [OmniDesk](https:/
 
 | Repository | Summary | Language | Latest Activity | Updated |
 | :--- | :--- | :--- | :--- | :--- |
-| [**zura**](https://github.com/dandisetiawanco/zura) | Zura: A modern music app designed around immersive listening, refined aesthetics. | `Kotlin · TypeScript` | [Release `v4.0.0`](https://github.com/dandisetiawanco/zura/releases/tag/v4.0.0) | `2026-12-25` |
+| [**zura**](https://github.com/dandisetiawanco/zura) | Zura: A modern music app designed around immersive listening, refined aesthetics. | `Kotlin · TypeScript` | [Release `v4.0.1`](https://github.com/dandisetiawanco/zura/releases/tag/v4.0.1) | `2026-12-26` |
 | [**velora-finance**](https://github.com/dandisetiawanco/velora-finance) | A premium financial management platform featuring interactive analytics, transaction management, budgeting. | `TypeScript` | [Release `v0.1.0`](https://github.com/dandisetiawanco/velora-finance/releases/tag/v0.1.0) | `2026-12-01` |
 | [**aurel-app**](https://github.com/dandisetiawanco/aurel-app) | Cross-platform social communication platform built with Flutter, FastAPI, WebSockets, and SQLite. | `Flutter · FastAPI` | [`40178d5`](https://github.com/dandisetiawanco/aurel-app/commit/40178d588b51f7dbb63ae1d371b853db6139895d) docs: add premium product showcase and application architecture | `2026-11-30` |
 | [**aurel-social**](https://github.com/dandisetiawanco/aurel-social) | Social super-app product architecture and design system built with FigCraft and Astryx. | `FigCraft · Astryx` | [`b825079`](https://github.com/dandisetiawanco/aurel-social/commit/b825079d117b53f905b5ad0794ab2109cc837f4f) docs: add product architecture and design system documentation | `2026-11-27` |
 | [**nexus-workflow-studio**](https://github.com/dandisetiawanco/nexus-workflow-studio) | Visual workflow studio architecture for AI agent orchestration built with FigCraft and Astryx. | `FigCraft · Astryx` | [`192be94`](https://github.com/dandisetiawanco/nexus-workflow-studio/commit/192be9480b6ce926a69036e8bd8753aca98b2221) feat: publish NEXUS workflow studio design and architecture | `2026-11-27` |
 | [**nova-finance**](https://github.com/dandisetiawanco/nova-finance) | Personal finance mobile product design system and interactive prototype in FigCraft. | `FigCraft · Astryx` | [`20762f1`](https://github.com/dandisetiawanco/nova-finance/commit/20762f119e2c276c3151e8995acd9d612e2ca428) feat: publish NOVA Finance product design and interactive prototype | `2026-11-27` |
 
-Latest public releases: [**zura v4.0.0**](https://github.com/dandisetiawanco/zura/releases/tag/v4.0.0) (`2026-12-25`) · [**velora-finance v0.1.0**](https://github.com/dandisetiawanco/velora-finance/releases/tag/v0.1.0) (`2026-12-01`)
+Latest public releases: [**zura v4.0.1**](https://github.com/dandisetiawanco/zura/releases/tag/v4.0.1) (`2026-12-26`) · [**zura v4.0.0**](https://github.com/dandisetiawanco/zura/releases/tag/v4.0.0) (`2026-12-25`) · [**velora-finance v0.1.0**](https://github.com/dandisetiawanco/velora-finance/releases/tag/v0.1.0) (`2026-12-01`)
 <!-- DYNAMIC:RECENTLY_SHIPPED:END -->
 
 ## Engineering Activity & Analytics
@@ -146,7 +146,7 @@ Latest public releases: [**zura v4.0.0**](https://github.com/dandisetiawanco/zur
 
 <p align="center">
 <!-- DYNAMIC:ANALYTICS_FOOTER:START -->
-<sub>Scope: public GitHub data across 17 owned non-fork repositories (205 trailing 52-week public contributions, 111 public commits, 6 stars). Private repository data is excluded. Last verified sync: <code>2026-12-25 22:50 UTC</code>.</sub>
+<sub>Scope: public GitHub data across 17 owned non-fork repositories (213 trailing 52-week public contributions, 118 public commits, 6 stars). Private repository data is excluded. Last verified sync: <code>2026-12-26 02:57 UTC</code>.</sub>
 <!-- DYNAMIC:ANALYTICS_FOOTER:END -->
 </p>
 
