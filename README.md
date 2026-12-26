@@ -146,7 +146,7 @@ Latest public releases: [**zura v4.0.1**](https://github.com/dandisetiawanco/zur
 
 <p align="center">
 <!-- DYNAMIC:ANALYTICS_FOOTER:START -->
-<sub>Scope: public GitHub data across 17 owned non-fork repositories (213 trailing 52-week public contributions, 118 public commits, 6 stars). Private repository data is excluded. Last verified sync: <code>2026-12-26 02:57 UTC</code>.</sub>
+<sub>Scope: public GitHub data across 17 owned non-fork repositories (213 trailing 52-week public contributions, 118 public commits, 6 stars). Private repository data is excluded. Last verified sync: <code>2026-12-26 09:52 UTC</code>.</sub>
 <!-- DYNAMIC:ANALYTICS_FOOTER:END -->
 </p>
 
