@@ -10,102 +10,58 @@
 </picture>
 
 <p align="center">
-  <a href="https://github.com/dandisetiawanco"><img width="42" src="assets/social/github.svg" alt="GitHub" title="GitHub"></a>
-  <a href="https://www.linkedin.com/in/dandisetiawan-co/"><img width="42" src="assets/social/linkedin.svg" alt="LinkedIn" title="LinkedIn"></a>
-  <a href="https://dandisetiawan.id"><img width="42" src="assets/social/portfolio.svg" alt="Portfolio" title="Portfolio"></a>
-  <a href="https://ngoprekdigital.site"><img width="42" src="assets/social/studio.svg" alt="Ngoprek Digital" title="Ngoprek Digital"></a>
-  <a href="mailto:dandisetiawan.co@gmail.com"><img width="42" src="assets/social/email.svg" alt="Email Dandi" title="Email Dandi"></a>
+  <a href="https://github.com/dandisetiawanco"><img width="40" src="assets/social/github.svg" alt="GitHub" title="GitHub"></a>
+  <a href="https://www.linkedin.com/in/dandisetiawan-co/"><img width="40" src="assets/social/linkedin.svg" alt="LinkedIn" title="LinkedIn"></a>
+  <a href="https://dandisetiawan.id"><img width="40" src="assets/social/portfolio.svg" alt="Portfolio" title="Portfolio"></a>
+  <a href="https://ngoprekdigital.site"><img width="40" src="assets/social/studio.svg" alt="Ngoprek Digital" title="Ngoprek Digital"></a>
+  <a href="mailto:dandisetiawan.co@gmail.com"><img width="40" src="assets/social/email.svg" alt="Email Dandi" title="Email Dandi"></a>
 </p>
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/systems/passport-dark.svg">
-  <img width="510" src="assets/systems/passport-light.svg" alt="Dandi Setiawan · Ngoprek Digital · Bandar Lampung, Indonesia. ASCII portrait of Surveyor.">
-</picture>
+I build full-stack applications and AI systems in Bandar Lampung, Indonesia. I care about keeping messages in sync across devices and giving people control over the actions an agent takes.
 
-I’m **Dandi Setiawan**, a Full-Stack Engineer & AI Engineer in Bandar Lampung, Indonesia. I build applications and agents. I’m especially interested in what happens between a model proposing an action and a person trusting it to run.
-
-## The City I Build
+## Engineering Activity
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/analytics/city-dark.svg">
-  <img width="100%" src="assets/analytics/city-light.svg" alt="Isometric public contribution calendar over 52 weeks. Empty days stay flat.">
+  <img width="100%" src="assets/analytics/city-light.svg" alt="Public contributions over 52 complete weeks. Each day has one tile, with height proportional to the square root of its contribution count.">
 </picture>
 
 <!-- counts:start -->
 
-**118 public contributions** · 118 commit contributions · 17 active days
+17 public repositories · 2 stable releases · Flat tiles mark quiet days. Taller towers mean more contributions.
 
-GitHub API · 2025-12-29 through 2026-12-27 UTC. Each tile is one day. Tower height follows the square root of the count. Includes public commits, issues, pull requests and reviews. Excludes private activity and repository creation.
+<sub>[Public GitHub snapshot](data/profile.json) · 2025-12-29 to 2026-12-27 · Saved 2026-12-29 13:39 UTC</sub>
 
 <!-- counts:end -->
+
+**Repository language distribution by bytes**
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/analytics/languages-dark.svg">
+  <img width="100%" src="assets/analytics/languages-light.svg" alt="Language shares across owned public repositories excluding forks, in descending order followed by other languages.">
+</picture>
+
+<!-- languages:start -->
+
+Kotlin 55.6% · TypeScript 19.2% · Python 6.4% · JavaScript 3.6% · Other 15.1%
+
+<!-- languages:end -->
+
+## Engineering Ecosystem
+
+<picture>
+  <source media="(max-width: 940px) and (prefers-color-scheme: dark)" srcset="assets/systems/stacked-dark.svg">
+  <source media="(max-width: 940px)" srcset="assets/systems/stacked-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/systems/columns-dark.svg">
+  <img src="assets/systems/columns-light.svg" alt="Full-stack engineering across languages, interfaces, services, databases and infrastructure. AI engineering across models, coding tools, LangGraph, MCP, agent controls and verification. Exploring Hermes Agent.">
+</picture>
+
+[Technology guide](design/README.md) · [Agent execution and permissions](https://github.com/dandisetiawanco/AgentOs/blob/HEAD/backend/agentos/agents/orchestrator.py)
 
 ### Engineering Signal
 
 <!-- signal:start -->
 
-> Latest stable release · [zura v4.0.1](https://github.com/dandisetiawanco/zura/releases/tag/v4.0.1) · 2026-12-26
->
-> 28 contributions in the week ending 2026-12-27
->
-> [Public snapshot](data/profile.json) saved 2026-12-29 13:39 UTC
+Latest stable release · [Zura v4.0.1](https://github.com/dandisetiawanco/zura/releases/tag/v4.0.1) · 2026-12-26
 
 <!-- signal:end -->
-
-## AI Engineering
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/systems/agent-dark.svg">
-  <img width="100%" src="assets/systems/agent-light.svg" alt="Context and memory feed a LangGraph plan. Policy can block a tool or require approval. The runtime verifies results and records an audit trail.">
-</picture>
-
-I use Ollama and cloud models for inference. In my [agent orchestration code](https://github.com/dandisetiawanco/AgentOs/blob/HEAD/backend/agentos/agents/orchestrator.py), LangGraph gathers context and builds a plan. Application code checks each tool’s permissions again before it runs. A successful call still needs a separate result check.
-
-**Exploring** · [Hermes Agent](https://github.com/NousResearch/hermes-agent) by Nous Research.
-
-## Full-Stack Engineering
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/systems/stack-dark.svg">
-  <img width="580" src="assets/systems/stack-light.svg" alt="Flutter client, FastAPI service and SQLite persistence.">
-</picture>
-
-For live messaging, I use an authenticated WebSocket to deliver events. The service saves messages before notifying clients. A [two-user integration test](https://github.com/dandisetiawanco/aurel-app/blob/HEAD/backend/tests/test_api.py) checks both sides of the conversation.
-
-### Technology Constellation
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/systems/constellation-dark.svg">
-  <img width="580" src="assets/systems/constellation-light.svg" alt="Interfaces — React, Next.js, TypeScript. Services — Python, Pydantic, Go, PostgreSQL. Devices — Kotlin, Dart, Rust, Tauri, Electron. Delivery — Git, Docker, GitHub Actions.">
-</picture>
-
-**Development tools** · I use Codex to implement changes, Git to review diffs and GitHub Actions to check the build.
-
-### Repository language distribution by bytes
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/analytics/languages-dark.svg">
-  <img width="680" src="assets/analytics/languages-light.svg" alt="GitHub language bytes across owned public non-fork repositories. Silver represents the remaining languages.">
-</picture>
-
-<!-- languages:start -->
-
-17 owned public repositories, excluding forks · 2 stable releases · Other languages 15.1%
-
-<!-- languages:end -->
-
----
-
-<p align="center">
-  <img width="64" src="assets/robot/surveyor.svg" alt="Surveyor, the observatory robot"><br>
-  <strong>Dandi Setiawan</strong><br>
-  Full-Stack Engineer &amp; AI Engineer<br>
-  Building software. Engineering AI.
-</p>
-
-<p align="center">
-  <a href="https://github.com/dandisetiawanco"><img width="36" src="assets/social/github.svg" alt="GitHub" title="GitHub"></a>
-  <a href="https://www.linkedin.com/in/dandisetiawan-co/"><img width="36" src="assets/social/linkedin.svg" alt="LinkedIn" title="LinkedIn"></a>
-  <a href="https://dandisetiawan.id"><img width="36" src="assets/social/portfolio.svg" alt="Portfolio" title="Portfolio"></a>
-  <a href="https://ngoprekdigital.site"><img width="36" src="assets/social/studio.svg" alt="Ngoprek Digital" title="Ngoprek Digital"></a>
-  <a href="mailto:dandisetiawan.co@gmail.com"><img width="36" src="assets/social/email.svg" alt="Email Dandi" title="Email Dandi"></a>
-</p>

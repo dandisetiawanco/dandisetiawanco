@@ -13,17 +13,12 @@ def replace(content, key, body):
 
 def render(content, data, config):
     stamp, name, tag, url = data["latest"]
-    signal = (f"> Latest stable release · [{name} {tag}]({url}) · {stamp[:10]}\n"
-              f">\n> {data['weeks'][-1]} contributions in the week ending {data['end']}\n"
-              f">\n> [Public snapshot](data/profile.json) saved {data['refreshed']}")
-    content = replace(content,"signal",signal)
-    counts = (f"**{sum(data['days'])} public contributions** · {sum(data['commits'].values())} commit contributions · "
-              f"{data['active_days']} active days\n\n"
-              f"GitHub API · {data['start']} through {data['end']} UTC. "
-              "Each tile is one day. Tower height follows the square root of the count. "
-              "Includes public commits, issues, pull requests and reviews. Excludes private activity and repository creation.")
+    display = "Zura" if name == "zura" else name
+    content = replace(content,"signal",f"Latest stable release · [{display} {tag}]({url}) · {stamp[:10]}")
+    counts = (f"{len(data['repositories'])} public repositories · {sum(data['release_counts'].values())} stable releases "
+              "· Flat tiles mark quiet days. Taller towers mean more contributions.\n\n"
+              f"<sub>[Public GitHub snapshot](data/profile.json) · {data['start']} to {data['end']} "
+              f"· Saved {data['refreshed']}</sub>")
     content = replace(content,"counts",counts)
-    languages = (f"{len(data['repositories'])} owned public repositories, excluding forks · "
-                 f"{sum(data['release_counts'].values())} stable releases · "
-                 f"Other languages {distribution(data)[-1][1]:.1%}")
-    return replace(content,"languages",languages)
+    legend = " · ".join(f"{name} {fraction:.1%}" for name,fraction in distribution(data))
+    return replace(content,"languages",legend)

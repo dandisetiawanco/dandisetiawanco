@@ -77,15 +77,15 @@ class ProfileTests(unittest.TestCase):
             self.assertEqual(root.get("viewBox"), f'0 0 {root.get("width")} {root.get("height")}')
             ids = [e.get("id") for e in root.iter() if e.get("id")]
             self.assertEqual(len(ids), len(set(ids)))
-            self.assertNotRegex(path.read_text(), r"<script|href=|url\((?!#)|onload=")
+            self.assertNotRegex(path.read_text(), r"<script|href=(?!\x22data:image/jpeg;base64,)|url\((?!#)|onload=")
             if "-light" in path.name:
                 peer = path.with_name(path.name.replace("-light", "-dark"))
                 self.assertEqual(root.get("viewBox"), ET.parse(peer).getroot().get("viewBox"))
 
     def test_links(self):
         self.assertEqual(self.readme.count("<picture>"), self.readme.count("</picture>"))
-        self.assertEqual(self.readme.count("linkedin.com"), 2)
-        self.assertEqual(self.readme.count("https://www.linkedin.com/in/dandisetiawan-co/"), 2)
+        self.assertEqual(self.readme.count("linkedin.com"), 1)
+        self.assertEqual(self.readme.count("https://www.linkedin.com/in/dandisetiawan-co/"), 1)
         for link in re.findall(r"\]\(([^)]+)\)", self.readme):
             if link.startswith("https://github.com/dandisetiawanco/"):
                 self.assertIn(link.split("/")[4], self.data["repositories"])
@@ -111,10 +111,29 @@ class ProfileTests(unittest.TestCase):
 
     def test_connections(self):
         links = re.findall(r'<a href="([^"]+)"><img width="\d+" src="assets/social/',self.readme)
-        self.assertEqual(len(links), 10)
+        self.assertEqual(len(links), 5)
         self.assertEqual(len(set(links)), 5)
         self.assertNotIn("assets/projects/", self.readme)
         self.assertEqual(self.readme.count("prefers-reduced-motion: no-preference"), 4)
+
+    def test_single_identity(self):
+        self.assertEqual(self.readme.count("Dandi Setiawan"), 1)
+        self.assertNotRegex(self.readme, "passport|assets/robot|assets/identity")
+        self.assertNotIn("active days", (ROOT/"assets/hero/hero-light.svg").read_text())
+        self.assertEqual(self.readme.count("assets/social/"), 5)
+
+    def test_registry(self):
+        items = json.loads((ROOT/"design/technology.json").read_text())
+        icons = {i["icon"] for i in items}
+        self.assertEqual(len(items), len(icons))
+        self.assertEqual(icons - {"sql"}, {p.stem for p in (ROOT/"design/brands").glob("*.svg")})
+        for i in items:
+            self.assertTrue(i["url"].startswith("https://") and i["evidence"] and i["source"])
+        hermes = next(i for i in items if i["icon"]=="hermes")
+        self.assertEqual(hermes["usage"], "exploring")
+        self.assertEqual(hermes["url"], "https://github.com/NousResearch/hermes-agent")
+        for path in (ROOT/"assets/systems").glob("*.svg"):
+            self.assertIn("Hermes Agent", path.read_text())
 
     def test_timestamp_only(self):
         changed = dict(self.data, refreshed="2027-01-01 10:00 UTC")

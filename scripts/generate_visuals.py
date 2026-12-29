@@ -1,8 +1,8 @@
 """Public-data instruments and reproducible static observatory artwork."""
 from collections import Counter
 from math import sqrt
-from instruments import SOCIAL, agent, constellation, finishes, optic, passport, social, stack
-from robot import cover, probe
+from instruments import SOCIAL, ecosystem, social
+from robot import cover
 from theme_tokens import THEMES, gradient, svg, text
 
 
@@ -12,12 +12,12 @@ def height(n):
 
 def city(c,d):
     days = d["days"]
-    roof = max(152,height(max(days))+12)
-    art = '<defs>'+gradient("west","80ECFF 0866FF 003ABA", 'x2="0" y2="1"')
-    art += gradient("east","1279FF 002BA6 459DFF",'x2=".2" y2="1"')
+    roof = max(102, max(height(n)+22-11*(25-(i//7)%26+i%7+7*(i//182)) for i,n in enumerate(days)))
+    art = '<defs>'+gradient("west","E4FFFF 63BCFF 0866FF 95E4FF", 'x2="0" y2="1"')
+    art += gradient("east","38C7FF 0060D0 00398E 459DFF",'x2=".2" y2="1"')
     art += gradient("top","FFFFFF 81FAFF 267EFF")
     art += gradient("bed",f"{c.pool[1:]} {c.ground[1:]} {c.pool[1:]}")
-    art += '</defs>'
+    art += '</defs><g transform="scale(1 .70)">'
     # Two adjoining 26-week districts. Painter order follows projected depth.
     cells = []
     for i,n in enumerate(days):
@@ -33,14 +33,16 @@ def city(c,d):
         h = height(n)
         art += f'''<g transform="translate({x} {y})">
 <path d="M-20 0l20 10 20-10 28-14-40-1Z" fill="#0054D1" opacity=".19"/>
-<path d="M-20 0l20 10v-{h}l-20-10Z" fill="url(#west)" fill-opacity=".86" stroke="#67C8FF"/>
-<path d="M20 0L0 10v-{h}l20-10Z" fill="url(#east)" fill-opacity=".9" stroke="#348AFF"/>
+<path d="M-20 0l20 10v-{h}l-20-10Z" fill="url(#west)" fill-opacity=".69" stroke="#67C8FF"/>
+<path d="M20 0L0 10v-{h}l20-10Z" fill="url(#east)" fill-opacity=".8" stroke="#348AFF"/>
 <path d="M-20 -{h}l20-10 20 10-20 10Z" fill="url(#top)" stroke="#DEFFFF" stroke-width="2"/>
-<path d="M0 10v-{h}M-16 -{h-3}v{h//2}" stroke="white" opacity=".84" stroke-width="2"/>
+<path d="M0 10v-{h}M-16 -{h-3}v{h//2}M15 -{h-4}v{h*2//3}" stroke="white" opacity=".76" stroke-width="2"/>
 <path d="M-19 -{h//2}l19 10 19-10" stroke="#ABEFFF" fill="none" opacity=".68"/></g>'''
-    for x,y,k,v in [(22,92,"contributions",sum(days)),(720,roof+305,"active days",d["active_days"])]:
-        art += text(x,y,76,str(v),c.accent,650,-3)+text(x,y+38,31,k,c.ink,500)
-    return svg(962,roof+454,"The City I Build","364 daily cells. Tower height scales with the square root of the daily public count.",art)
+    art += '</g>'
+    bottom = round((roof+448)*.70)
+    for x,y,k,v in [(16,55,"contributions",sum(days)),(718,bottom-65,"active days",d["active_days"])]:
+        art += text(x,y,49,str(v),c.accent,600,-1,True)+text(x,y+35,29,k,c.ink,500)
+    return svg(962,bottom,"Public activity","364 daily cells. Taller towers represent more contributions.",art)
 
 
 def distribution(d):
@@ -53,36 +55,29 @@ def distribution(d):
 
 
 def ribbon(c,d):
-    colors = ("#834CEC","#2178D9","#1999A7","#D8A327","#8497B0")
-    art = finishes()
-    left = 12
-    for i,(name,fraction) in enumerate(distribution(d)):
-        length = 730*fraction
-        art += f'<rect x="{left:.2f}" y="10" width="{length:.2f}" height="35" fill="{colors[i]}"/>'
+    colors = {"Kotlin":"#A97BFF","TypeScript":"#3178C6","Python":"#3572A5",
+              "JavaScript":"#F1E05A","Java":"#B07219","Go":"#00ADD8","PHP":"#4F5D95"}
+    art = ""
+    left = 0
+    for name,fraction in distribution(d):
+        length = 860*fraction
+        color = colors.get(name,"#97A8BD")
+        art += f'<rect x="{left:.2f}" y="2" width="{length:.2f}" height="13" fill="{color}"/>'
         left += length
-        if i<4:
-            x,y = 46+370*(i%2),106+80*(i//2)
-            key = name.lower()
-            if key in ("kotlin","typescript","python","javascript","go","dart","rust"):
-                art += optic(x,y,32,key)
-            art += f'<circle cx="{x+48}" cy="{y}" r="7" fill="{colors[i]}"/>'
-            art += text(x+65,y+10,28,f"{name} {fraction:.1%}",c.ink,500,-.4)
-    art += '<path d="M12 15H742" stroke="white" stroke-width="4" opacity=".48"/>'
-    return svg(754,234,"Repository languages by bytes","The four largest languages and a silver remainder.",art)
+    art += '<path d="M0 4H860" stroke="white" stroke-width="2" opacity=".38"/>'
+    return svg(860,17,"Repository language distribution by bytes","Descending byte shares with other languages in silver.",art)
 
 
-def visuals(data, static=False, update_cover=False):
+def visuals(data, static=False):
     for theme,c in THEMES.items():
         yield f"assets/analytics/city-{theme}.svg",city(c,data)
         yield f"assets/analytics/languages-{theme}.svg",ribbon(c,data)
-        if static or update_cover:
+        if static:
             for small, stem in [(False,"hero"),(True,"compact")]:
                 for motion, path in [(True,"motion"),(False,"hero")]:
-                    yield f"assets/{path}/{stem}-{theme}.svg",cover(c,small,motion,data)
-        if static:
-            for key,fn in [("passport",passport),("agent",agent),("stack",stack),("constellation",constellation)]:
-                yield f"assets/systems/{key}-{theme}.svg",fn(c)
+                    yield f"assets/{path}/{stem}-{theme}.svg",cover(c,small,motion)
+                layout = "stacked" if small else "columns"
+                yield f"assets/systems/{layout}-{theme}.svg",ecosystem(c,small)
     if static:
-        yield "assets/robot/surveyor.svg", svg(460,480,"Surveyor","Optical probe",probe(False))
         for name in SOCIAL:
             yield f"assets/social/{name}.svg",social(name)

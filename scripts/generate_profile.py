@@ -92,12 +92,22 @@ def write(path, value):
 
 def build(data, static=False):
     validate(data)
-    previous = json.loads((ROOT / "data/profile.json").read_text())
-    changed = (len(previous["repositories"]), previous["active_days"]) != (
-        len(data["repositories"]), data["active_days"])
-    files = dict(visuals(data, static, changed))
+    files = dict(visuals(data, static))
     for content in files.values():
         ET.fromstring(content)
+    if static:
+        registry = json.loads((ROOT/"design/technology.json").read_text())
+        guide = ["# Engineering technology guide", "",
+                 "Each entry links to its documentation or project. Context identifies how it was used or explored.", ""]
+        category = None
+        for index, item in enumerate(registry):
+            if category != item["category"]:
+                category = item["category"]
+                guide.extend([f"## {category}", ""])
+            guide.append(f"- [{item['name']}]({item['url']}) · {item['usage'].capitalize()} · {item['evidence']}")
+            if item == registry[-1] or registry[index+1]["category"] != category:
+                guide.append("")
+        files["design/README.md"] = "\n".join(guide)
     files["README.md"] = render((ROOT / "README.md").read_text(), data, json.loads((ROOT / "config/profile.json").read_text()))
     files["data/profile.json"] = json.dumps(data, indent=2, sort_keys=True, ensure_ascii=False) + "\n"
     return files

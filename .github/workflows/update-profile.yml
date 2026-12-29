@@ -44,7 +44,7 @@ jobs:
         run: python3 -m unittest discover -s tests -v
       - name: Publish changed data
         run: |
-          git add data/profile.json assets/analytics/*.svg assets/hero/*.svg assets/motion/*.svg README.md
+          git add data/profile.json assets/analytics/*.svg README.md
           git diff --cached --check
           if ! git diff --cached --quiet; then
             git config user.name "github-actions[bot]"
