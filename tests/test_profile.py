@@ -1,0 +1,89 @@
+import datetime as dt
+from pathlib import Path
+import re
+import sys
+import unittest
+from unittest.mock import patch
+from urllib.error import HTTPError
+import xml.etree.ElementTree as ET
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+import generate_profile as profile
+import github_api as api
+from update_readme import render
+
+
+class ProfileTests(unittest.TestCase):
+    def setUp(self):
+        self.data = profile.snapshot(True, False)
+        self.readme = (ROOT / "README.md").read_text()
+
+    def test_reproducible(self):
+        for path, value in profile.build(self.data, True).items():
+            self.assertEqual((ROOT / path).read_text(), value, path)
+        self.assertFalse(any("hero" in path for path in profile.build(self.data)))
+
+    def test_fallback(self):
+        with patch("sys.stderr"), patch.object(profile, "fetch_profile_dataset", side_effect=TimeoutError("offline")):
+            self.assertEqual(profile.snapshot(False, True), self.data)
+            with self.assertRaises(TimeoutError):
+                profile.snapshot(False, False)
+
+    def test_invalid_snapshot(self):
+        for key, value in [("weeks", []), ("journal", []), ("active_days", 400)]:
+            with self.assertRaises(ValueError):
+                profile.validate(dict(self.data, **{key: value}))
+        with self.assertRaises(ValueError):
+            render("missing markers", self.data)
+
+    def test_private_activity_excluded(self):
+        groups = {k+"ContributionsByRepository": [] for k in api.KINDS}
+        groups["commitContributionsByRepository"] = [
+            {"repository": {"isPrivate": True}},
+            {"repository": {"isPrivate": False, "nameWithOwner": "a/b"},
+             "contributions": {"pageInfo": {"hasNextPage": False}, "nodes": [
+                 {"occurredAt": "2026-12-28T00:00:00Z", "commitCount": 3}]}}]
+        result = {"data": {"user": {"contributionsCollection": groups}}}
+        with patch.object(api, "api_graphql", return_value=result):
+            data = api.activity("a", "test", dt.date(2026, 12, 28))
+            self.assertEqual(data["commits"], {"a/b": 3})
+            self.assertEqual(data["weeks"][-1], 3)
+            self.assertEqual(data["active_days"], 1)
+
+    def test_retry_bounds(self):
+        with patch.object(api.time, "sleep"), patch.object(api.urllib.request, "urlopen") as fetch:
+            url = "https://api.github.com/"
+            fetch.side_effect = TimeoutError()
+            with self.assertRaises(TimeoutError):
+                api._request_with_retry(url, {})
+            self.assertEqual(fetch.call_count, 3)
+            fetch.side_effect = HTTPError(url, 403, "", {"X-RateLimit-Remaining": "0"}, None)
+            with self.assertRaisesRegex(RuntimeError, "rate limit"):
+                api._request_with_retry(url, {})
+            self.assertEqual(fetch.call_count, 4)
+
+    def test_assets(self):
+        refs = set(re.findall(r'(?:srcset|src)="([^"]+)"|!\[[^\]]+\]\((assets/[^)]+)\)', self.readme))
+        self.assertEqual({a or b for a, b in refs},
+                         {str(p.relative_to(ROOT)) for p in (ROOT/"assets").rglob("*") if p.is_file()})
+        for path in (ROOT/"assets").rglob("*.svg"):
+            root = ET.parse(path).getroot()
+            self.assertTrue(root.findtext("{*}title") and root.findtext("{*}desc"))
+            self.assertEqual(root.get("viewBox"), f'0 0 {root.get("width")} {root.get("height")}')
+            ids = [e.get("id") for e in root.iter() if e.get("id")]
+            self.assertEqual(len(ids), len(set(ids)))
+            self.assertNotRegex(path.read_text(), r"script|href=|url\(|onload=")
+            if "-light" in path.name:
+                peer = path.with_name(path.name.replace("-light", "-dark"))
+                self.assertEqual(root.get("viewBox"), ET.parse(peer).getroot().get("viewBox"))
+
+    def test_links(self):
+        self.assertEqual(self.readme.count("<picture>"), self.readme.count("</picture>"))
+        self.assertEqual(self.readme.count("linkedin.com"), 2)
+        self.assertEqual(self.readme.count("https://www.linkedin.com/in/dandisetiawan-co/"), 2)
+        for link in re.findall(r"\]\(([^)]+)\)", self.readme):
+            if link.startswith("https://github.com/dandisetiawanco/"):
+                self.assertIn(link.split("/")[4], self.data["repositories"])
+            elif not link.startswith(("https://", "mailto:", "#")):
+                self.assertTrue((ROOT/link).is_file(), link)

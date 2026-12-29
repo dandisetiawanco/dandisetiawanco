@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 385" width="720" height="385" role="img" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica Neue,Arial,sans-serif" fill="#F0F6FC">
+<title>Dandi Setiawan</title>
+<desc>Building software. Engineering AI. A blue section through a series of arches.</desc>
+<rect width="720" height="385" fill="#0D1117"/>
+<g transform="translate(485 110) scale(.43)">
+<path transform="translate(0 0)" fill="#0D1117" stroke="#5895FF" stroke-width="2" d="M0 320V130a130 130 0 0 1 260 0v190l-65 32V130a65 65 0 0 0-130 0v158Z"/>
+<path transform="translate(12 -6)" fill="#0D1117" stroke="#5895FF" stroke-width="2" d="M0 320V130a130 130 0 0 1 260 0v190l-65 32V130a65 65 0 0 0-130 0v158Z"/>
+<path transform="translate(24 -12)" fill="#0D1117" stroke="#5895FF" stroke-width="2" d="M0 320V130a130 130 0 0 1 260 0v190l-65 32V130a65 65 0 0 0-130 0v158Z"/>
+<path transform="translate(36 -18)" fill="#0D1117" stroke="#5895FF" stroke-width="2" d="M0 320V130a130 130 0 0 1 260 0v190l-65 32V130a65 65 0 0 0-130 0v158Z"/>
+<path transform="translate(48 -24)" fill="#0D1117" stroke="#5895FF" stroke-width="2" d="M0 320V130a130 130 0 0 1 260 0v190l-65 32V130a65 65 0 0 0-130 0v158Z"/>
+<path transform="translate(60 -30)" fill="#0D1117" stroke="#5895FF" stroke-width="2" d="M0 320V130a130 130 0 0 1 260 0v190l-65 32V130a65 65 0 0 0-130 0v158Z"/>
+<path transform="translate(72 -36)" fill="#0D1117" stroke="#5895FF" stroke-width="2" d="M0 320V130a130 130 0 0 1 260 0v190l-65 32V130a65 65 0 0 0-130 0v158Z"/>
+<path transform="translate(84 -42)" fill="#0D1117" stroke="#5895FF" stroke-width="2" d="M0 320V130a130 130 0 0 1 260 0v190l-65 32V130a65 65 0 0 0-130 0v158Z"/>
+<path transform="translate(96 -48)" fill="#5895FF" stroke="#5895FF" stroke-width="2" d="M0 320V130a130 130 0 0 1 260 0v190l-65 32V130a65 65 0 0 0-130 0v158Z"/>
+<path transform="translate(108 -54)" fill="#0D1117" stroke="#5895FF" stroke-width="2" d="M0 320V130a130 130 0 0 1 260 0v190l-65 32V130a65 65 0 0 0-130 0v158Z"/>
+<path transform="translate(120 -60)" fill="#0D1117" stroke="#5895FF" stroke-width="2" d="M0 320V130a130 130 0 0 1 260 0v190l-65 32V130a65 65 0 0 0-130 0v158Z"/>
+<path transform="translate(132 -66)" fill="#0D1117" stroke="#5895FF" stroke-width="2" d="M0 320V130a130 130 0 0 1 260 0v190l-65 32V130a65 65 0 0 0-130 0v158Z"/>
+<path transform="translate(144 -72)" fill="#0D1117" stroke="#5895FF" stroke-width="2" d="M0 320V130a130 130 0 0 1 260 0v190l-65 32V130a65 65 0 0 0-130 0v158Z"/>
+<path transform="translate(156 -78)" fill="#0D1117" stroke="#5895FF" stroke-width="2" d="M0 320V130a130 130 0 0 1 260 0v190l-65 32V130a65 65 0 0 0-130 0v158Z"/>
+<path transform="translate(168 -84)" fill="#0D1117" stroke="#5895FF" stroke-width="2" d="M0 320V130a130 130 0 0 1 260 0v190l-65 32V130a65 65 0 0 0-130 0v158Z"/>
+<path transform="translate(180 -90)" fill="#0D1117" stroke="#5895FF" stroke-width="2" d="M0 320V130a130 130 0 0 1 260 0v190l-65 32V130a65 65 0 0 0-130 0v158Z"/></g>
+<text x="24" y="46" font-size="22" font-weight="600" letter-spacing="1" fill="#5895FF">INDEPENDENT ENGINEERING   /   INDONESIA</text>
+<text x="24" y="140" font-size="59" font-weight="700" letter-spacing="-1.5" fill="#F0F6FC">Dandi Setiawan</text>
+<text x="24" y="191" font-size="29" font-weight="500" letter-spacing="-0.6" fill="#F0F6FC">Full-Stack Engineer &amp; AI Engineer</text>
+<text x="24" y="293" font-size="49" font-weight="600" letter-spacing="-1.6" fill="#F0F6FC">Building software.</text>
+<text x="24" y="349" font-size="49" font-weight="600" letter-spacing="-1.6" fill="#5895FF">Engineering AI.</text>
+
+</svg>

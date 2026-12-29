@@ -1,169 +1,128 @@
-<div align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/hero/hero-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="./assets/hero/hero-light.svg" />
-    <img alt="Dandi Setiawan: Full-Stack Developer and AI Engineer. Building deterministic AI systems, full-stack applications, and desktop runtimes that solve real problems." src="./assets/hero/hero-dark.svg" width="920" height="308" />
-  </picture>
-</div>
+<picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/hero/compact-dark.svg">
+  <source media="(max-width: 600px)" srcset="assets/hero/compact-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/hero/hero-dark.svg">
+  <img width="100%" src="assets/hero/hero-light.svg" alt="Dandi Setiawan — Building software. Engineering AI.">
+</picture>
 
-## Engineering Identity
+**Engineering Index / 2027**
 
-Full-stack developer and AI systems engineer based in Bandar Lampung, Indonesia (S.Kom. in Informatics, Universitas Teknokrat Indonesia, researching decision-support systems and language model information retrieval). I build local-first desktop agent runtimes, transactional financial backends, and observability control planes, and collaborate on client web platforms and applied AI systems through [NGOPREK DIGITAL](https://www.ngoprekdigital.site/).
+I’m Dandi Setiawan, a Full-Stack Engineer and AI Engineer based in Bandar Lampung, Indonesia. I build web, desktop and mobile applications. I’m especially interested in the moments when software needs to hand control back to a person, from approving an agent’s next step to changing what plays next.
 
-| Practice Area | Engineering Focus |
-| :--- | :--- |
-| AI Agent Runtimes | Typed LangGraph execution plans, scoped human approval gates, and local Ollama / cloud model routing (`Python`, `FastAPI`) |
-| Desktop Systems | Native `Tauri 2` and `Rust` hosts bridged to sidecar workers over authenticated loopback IPC (`macOS`, `Linux`, `Windows`) |
-| Backend & Data | Explicit ACID accounting boundaries, organization-isolated RBAC, and relational audit trails (`Java 21`, `Go`, `Laravel`, `PostgreSQL`, `SQLite`) |
-| Web & Delivery | Type-safe product interfaces, Prometheus telemetry, and containerized CI/CD workflows (`React`, `Next.js`, `TypeScript`, `Docker`, `Terraform`) |
+[Portfolio](https://dandisetiawan.id) / [LinkedIn](https://www.linkedin.com/in/dandisetiawan-co/) / [Ngoprek Digital](https://ngoprekdigital.site) / [Email](mailto:dandisetiawan.co@gmail.com)
 
-## Selected Engineering Projects
+## Engineering Practice
 
-<!-- DYNAMIC:FEATURED_PROJECTS:START -->
-<div align="center">
-  <a href="https://github.com/dandisetiawanco/AgentOs"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/projects/agentos-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/projects/agentos-light.svg" /><img alt="AgentOS: Eliminates unchecked desktop side effects by compiling natural-language requests into typed LangGraph execution plans. Enforces explicit human approval gates, sandboxed tool runs, and persistent SQLite audit traces inside a Tauri 2 host." src="./assets/projects/agentos-dark.svg" width="920" height="268" /></picture></a>
-</div>
+**01 — Software Engineering**<br>
+I connect interfaces to APIs and databases, from live messaging to double-entry bookkeeping.
 
-<p>
-  <a href="https://github.com/dandisetiawanco/AgentOs"><strong>AgentOS</strong></a> · v0.1.0 Preview · Apache-2.0 · Local-First AI Runtime · Updated 2026-11-23<br />
-  Eliminates unchecked desktop side effects by compiling natural-language requests into typed LangGraph execution plans. Enforces explicit human approval gates, sandboxed tool runs, and persistent SQLite audit traces inside a Tauri 2 host.<br />
-  <code>Python</code> <code>TypeScript</code> <code>Rust</code> <code>FastAPI</code> <code>LangGraph</code> <code>React</code> <code>Tauri 2</code> <code>SQLite</code>
-</p>
+**02 — Artificial Intelligence**<br>
+I build agents that turn requests into reviewable plans, run tools and check the results.
 
-<table>
-  <tr>
-    <td valign="top" width="50%">
-      <a href="https://github.com/dandisetiawanco/Omnidesk"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/projects/omnidesk-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/projects/omnidesk-light.svg" /><img alt="OmniDesk: Unifies local Ollama and cloud LLM providers behind an authenticated loopback IPC bridge (127.0.0.1). Isolates desktop automation through a Rust/Tauri 2 host and Python operator engine with native adapters for macOS, Linux, and Windows." src="./assets/projects/omnidesk-dark.svg" width="448" height="276" /></picture></a>
-      <p>
-        <a href="https://github.com/dandisetiawanco/Omnidesk"><strong>OmniDesk</strong></a> · v0.1.0 Preview · Desktop AI Orchestration · Updated 2026-11-24<br />
-        Unifies local Ollama and cloud LLM providers behind an authenticated loopback IPC bridge (127.0.0.1). Isolates desktop automation through a Rust/Tauri 2 host and Python operator engine with native adapters for macOS, Linux, and Windows.<br />
-        <code>Python</code> <code>TypeScript</code> <code>Rust</code> <code>Tauri 2</code> <code>React 19</code> <code>Ollama</code> <code>Loopback IPC</code>
-      </p>
-    </td>
-    <td valign="top" width="50%">
-      <a href="https://github.com/dandisetiawanco/Ledger"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/projects/ledger-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/projects/ledger-light.svg" /><img alt="Ledger: Prevents balance drift in double-entry bookkeeping by wrapping journal postings, invoicing, and bank reconciliation inside explicit ACID transaction boundaries. Generates auditable trial balances via Spring Boot, PostgreSQL, and Next.js." src="./assets/projects/ledger-dark.svg" width="448" height="276" /></picture></a>
-      <p>
-        <a href="https://github.com/dandisetiawanco/Ledger"><strong>Ledger</strong></a> · Active · Financial Architecture · Updated 2026-11-26<br />
-        Prevents balance drift in double-entry bookkeeping by wrapping journal postings, invoicing, and bank reconciliation inside explicit ACID transaction boundaries. Generates auditable trial balances via Spring Boot, PostgreSQL, and Next.js.<br />
-        <code>Java 21</code> <code>TypeScript</code> <code>Spring Boot</code> <code>Next.js</code> <code>PostgreSQL</code> <code>Docker</code>
-      </p>
-    </td>
-  </tr>
-  <tr>
-    <td valign="top" width="50%">
-      <a href="https://github.com/dandisetiawanco/TalentOS"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/projects/talentos-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/projects/talentos-light.svg" /><img alt="TalentOS: Replaces opaque resume scoring with evidence-first extraction and traceable evaluation rubrics. Enforces organization-isolated hiring workspaces and human-led review stages across a Next.js and FastAPI stack." src="./assets/projects/talentos-dark.svg" width="448" height="276" /></picture></a>
-      <p>
-        <a href="https://github.com/dandisetiawanco/TalentOS"><strong>TalentOS</strong></a> · Active · Recruitment Systems · Updated 2026-11-25<br />
-        Replaces opaque resume scoring with evidence-first extraction and traceable evaluation rubrics. Enforces organization-isolated hiring workspaces and human-led review stages across a Next.js and FastAPI stack.<br />
-        <code>TypeScript</code> <code>Python</code> <code>Next.js</code> <code>FastAPI</code> <code>PostgreSQL</code> <code>Docker</code>
-      </p>
-    </td>
-    <td valign="top" width="50%">
-      <a href="https://github.com/dandisetiawanco/InfraOS"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/projects/infraos-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/projects/infraos-light.svg" /><img alt="InfraOS: Consolidates fleet telemetry and controlled release rollouts into one operational control plane. Pairs Go metric collectors and Prometheus monitoring with Terraform provisioning modules and PostgreSQL state tracking." src="./assets/projects/infraos-dark.svg" width="448" height="276" /></picture></a>
-      <p>
-        <a href="https://github.com/dandisetiawanco/InfraOS"><strong>InfraOS</strong></a> · Active · Infrastructure &amp; Observability · Updated 2026-11-25<br />
-        Consolidates fleet telemetry and controlled release rollouts into one operational control plane. Pairs Go metric collectors and Prometheus monitoring with Terraform provisioning modules and PostgreSQL state tracking.<br />
-        <code>Go</code> <code>TypeScript</code> <code>Next.js</code> <code>PostgreSQL</code> <code>Prometheus</code> <code>Terraform</code> <code>Docker</code>
-      </p>
-    </td>
-  </tr>
-</table>
+**03 — Product & Systems**<br>
+I design for the device in use, whether that means a one-handed player or a desktop workspace with room to inspect a task.
 
-<details>
-  <summary><strong>Additional Verified Public Repositories</strong></summary>
-  <ul>
-    <li><a href="https://github.com/dandisetiawanco/nexapos"><strong>NEXA POS</strong></a>: Point-of-sale register, barcode SKU lookup, and Sanctum role-gated inventory system. <code>PHP</code> <code>Laravel 12</code> <code>React</code> <code>MySQL</code></li>
-    <li><a href="https://github.com/dandisetiawanco/nimbus"><strong>NIMBUS CMS</strong></a>: Modular publishing platform with Trix rich-text workflows and Spatie RBAC governance. <code>PHP 8.4</code> <code>Laravel 12</code> <code>Blade</code> <code>MySQL</code></li>
-    <li><a href="https://github.com/dandisetiawanco/dandisetiawan_pk"><strong>Employee Management System</strong></a>: JWT-authenticated employee CRUD API with SQL audit triggers and automated PDF reporting. <code>PHP</code> <code>Laravel</code> <code>MySQL</code> <code>JWT</code></li>
-    <li><a href="https://github.com/dandisetiawanco/vegetables-fruits-interactive"><strong>Vegetables &amp; Fruits Interactive</strong></a> (<a href="https://vegetables-fruits-interactive.vercel.app">Live</a>): Problem-based interactive English learning web application built for elementary classrooms. <code>JavaScript</code> <code>React</code> <code>Vite</code></li>
-  </ul>
-</details>
-<!-- DYNAMIC:FEATURED_PROJECTS:END -->
+## Selected Work
 
-## AI Systems & Architecture
+Three projects that explore how people direct software, communicate and listen.
 
-Across [AgentOS](https://github.com/dandisetiawanco/AgentOs), [OmniDesk](https://github.com/dandisetiawanco/Omnidesk), and [TalentOS](https://github.com/dandisetiawanco/TalentOS), model outputs never trigger unverified side effects directly. Requests flow through five explicit invariants: schema-validated intent parsing, typed LangGraph DAG planning, human approval gates for privileged actions, authenticated loopback execution boundaries, and exit-verified audit logs written to relational storage.
+### 01 — [AgentOS](https://github.com/dandisetiawanco/AgentOs)
 
-<div align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/ecosystem/ai-pipeline-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="./assets/ecosystem/ai-pipeline-light.svg" />
-    <img alt="Deterministic AI execution architecture: Intent Parse, Typed Plan, Approval Gate, Sandboxed Run, and Audit Verify with verification feedback loop" src="./assets/ecosystem/ai-pipeline-dark.svg" width="920" height="204" />
-  </picture>
-</div>
+**Desktop AI · Developer preview**<br>
+A local-first assistant that turns a request into a sequence of desktop actions.
 
-## Recently Shipped
+[![AgentOS task inspector with a plan and execution history](assets/projects/agentos/interface.jpg)](https://github.com/dandisetiawanco/AgentOs/tree/HEAD/assets/screenshots)
 
-<!-- DYNAMIC:RECENTLY_SHIPPED:START -->
-<div align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/analytics/recent-pulse-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="./assets/analytics/recent-pulse-light.svg" />
-    <img alt="Live public repository activity timeline across recently updated repositories" src="./assets/analytics/recent-pulse-dark.svg" width="920" height="118" />
-  </picture>
-</div>
+The inspector above shows an offline test run. The Tauri desktop app connects to a Python service that uses LangGraph to plan tasks. You can trace each step back to the request.
 
-| Repository | Summary | Language | Latest Activity | Updated |
-| :--- | :--- | :--- | :--- | :--- |
-| [**zura**](https://github.com/dandisetiawanco/zura) | Zura: A modern music app designed around immersive listening, refined aesthetics. | `Kotlin · TypeScript` | [Release `v4.0.1`](https://github.com/dandisetiawanco/zura/releases/tag/v4.0.1) | `2026-12-26` |
-| [**velora-finance**](https://github.com/dandisetiawanco/velora-finance) | A premium financial management platform featuring interactive analytics, transaction management, budgeting. | `TypeScript` | [Release `v0.1.0`](https://github.com/dandisetiawanco/velora-finance/releases/tag/v0.1.0) | `2026-12-01` |
-| [**aurel-app**](https://github.com/dandisetiawanco/aurel-app) | Cross-platform social communication platform built with Flutter, FastAPI, WebSockets, and SQLite. | `Flutter · FastAPI` | [`40178d5`](https://github.com/dandisetiawanco/aurel-app/commit/40178d588b51f7dbb63ae1d371b853db6139895d) docs: add premium product showcase and application architecture | `2026-11-30` |
-| [**aurel-social**](https://github.com/dandisetiawanco/aurel-social) | Social super-app product architecture and design system built with FigCraft and Astryx. | `FigCraft · Astryx` | [`b825079`](https://github.com/dandisetiawanco/aurel-social/commit/b825079d117b53f905b5ad0794ab2109cc837f4f) docs: add product architecture and design system documentation | `2026-11-27` |
-| [**nexus-workflow-studio**](https://github.com/dandisetiawanco/nexus-workflow-studio) | Visual workflow studio architecture for AI agent orchestration built with FigCraft and Astryx. | `FigCraft · Astryx` | [`192be94`](https://github.com/dandisetiawanco/nexus-workflow-studio/commit/192be9480b6ce926a69036e8bd8753aca98b2221) feat: publish NEXUS workflow studio design and architecture | `2026-11-27` |
-| [**nova-finance**](https://github.com/dandisetiawanco/nova-finance) | Personal finance mobile product design system and interactive prototype in FigCraft. | `FigCraft · Astryx` | [`20762f1`](https://github.com/dandisetiawanco/nova-finance/commit/20762f119e2c276c3151e8995acd9d612e2ca428) feat: publish NOVA Finance product design and interactive prototype | `2026-11-27` |
+[Source](https://github.com/dandisetiawanco/AgentOs) · [Execution model](#engineering-intelligent-systems)
 
-Latest public releases: [**zura v4.0.1**](https://github.com/dandisetiawanco/zura/releases/tag/v4.0.1) (`2026-12-26`) · [**zura v4.0.0**](https://github.com/dandisetiawanco/zura/releases/tag/v4.0.0) (`2026-12-25`) · [**velora-finance v0.1.0**](https://github.com/dandisetiawanco/velora-finance/releases/tag/v0.1.0) (`2026-12-01`)
-<!-- DYNAMIC:RECENTLY_SHIPPED:END -->
+### 02 — [Aurel](https://github.com/dandisetiawanco/aurel-app)
 
-## Engineering Activity & Analytics
+**Communication · Early access**<br>
+Aurel brings private conversations and a social feed into one Flutter app.
 
-<table>
-  <tr>
-    <td valign="top" width="50%">
-      <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="./assets/analytics/overview-dark.svg" />
-        <source media="(prefers-color-scheme: light)" srcset="./assets/analytics/overview-light.svg" />
-        <img alt="Public GitHub engineering overview metrics and byte-weighted language distribution across owned repositories" src="./assets/analytics/overview-dark.svg" width="448" height="244" />
-      </picture>
-    </td>
-    <td valign="top" width="50%">
-      <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="./assets/analytics/velocity-dark.svg" />
-        <source media="(prefers-color-scheme: light)" srcset="./assets/analytics/velocity-light.svg" />
-        <img alt="Weekly public GitHub contribution velocity spline and commit share across public product repositories" src="./assets/analytics/velocity-dark.svg" width="448" height="244" />
-      </picture>
-    </td>
-  </tr>
-</table>
+[![Aurel’s chat list, dark conversation view and social feed](assets/projects/aurel/interface.jpg)](https://github.com/dandisetiawanco/aurel-app/tree/HEAD/assets/screenshots)
 
-<div align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/analytics/heatmap-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="./assets/analytics/heatmap-light.svg" />
-    <img alt="52-week public GitHub contribution heatmap for dandisetiawanco" src="./assets/analytics/heatmap-dark.svg" width="920" height="204" />
-  </picture>
-</div>
+The chat list and conversation view need to agree when a message arrives. A shared Flutter client listens for WebSocket events from FastAPI. SQLAlchemy stores messages in SQLite so a conversation can outlast its connection.
 
-<p align="center">
-<!-- DYNAMIC:ANALYTICS_FOOTER:START -->
-<sub>Scope: public GitHub data across 17 owned non-fork repositories (213 trailing 52-week public contributions, 118 public commits, 6 stars). Private repository data is excluded. Last verified sync: <code>2026-12-29 09:29 UTC</code>.</sub>
-<!-- DYNAMIC:ANALYTICS_FOOTER:END -->
-</p>
+[Source](https://github.com/dandisetiawanco/aurel-app) · [WebSocket handler](https://github.com/dandisetiawanco/aurel-app/blob/HEAD/backend/app/api/ws.py)
 
-## Contact & Links
+### 03 — [Zura](https://github.com/dandisetiawanco/zura)
 
-| Channel | Destination |
-| :--- | :--- |
-| Portfolio | [dandisetiawan.id](https://www.dandisetiawan.id/) |
-| GitHub | [github.com/dandisetiawanco](https://github.com/dandisetiawanco) |
-| Studio Context | [ngoprekdigital.site](https://www.ngoprekdigital.site/) |
-| LinkedIn | [linkedin.com/in/dandi-setiawan](https://linkedin.com/in/dandi-setiawan) |
-| Email | [dandisetiawan.co@gmail.com](mailto:dandisetiawan.co@gmail.com) |
+**Music & podcasts · [v4.0.1 for Android, macOS and Windows](https://github.com/dandisetiawanco/zura/releases/tag/v4.0.1)**
 
-<div align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/footer/signature-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="./assets/footer/signature-light.svg" />
-    <img alt="Dandi Setiawan: Full-Stack Engineering, AI Systems, Architecture" src="./assets/footer/signature-dark.svg" width="920" height="62" />
-  </picture>
-</div>
+[![Zura’s macOS queue alongside Now Playing on Android](assets/projects/zura/interface.jpg)](https://github.com/dandisetiawanco/zura/tree/HEAD/docs/screens)
+
+On desktop, the queue sits beside search results. On Android, Now Playing gives the artwork and controls the full screen. The Android player uses Kotlin, Compose and Media3. The desktop builds use React and Electron.
+
+Zura is Ngoprek Digital’s redesign and adaptation of [NepTune / OpenTune](https://github.com/justshivv/Opentune). The playback foundation comes from upstream. Zura Flow introduces the new interface across devices.
+
+[Source](https://github.com/dandisetiawanco/zura) · [GPL-3.0](https://github.com/dandisetiawanco/zura/blob/HEAD/LICENSE) · [Third-party notices](https://github.com/dandisetiawanco/zura/blob/HEAD/THIRD_PARTY_NOTICES.md)
+
+### Additional Engineering Projects
+
+- [OmniDesk](https://github.com/dandisetiawanco/Omnidesk) · Desktop automation — A Tauri and Python preview connects desktop tools to local and cloud models.
+- [Ledger](https://github.com/dandisetiawanco/Ledger) · Accounting — A Spring Boot and PostgreSQL implementation checks that journal entries balance.
+- [TalentOS](https://github.com/dandisetiawanco/TalentOS) · Hiring — A Next.js and FastAPI portfolio project tracks candidates through review.
+- [InfraOS](https://github.com/dandisetiawanco/InfraOS) · Observability — A Go implementation collects service metrics and includes a synthetic demo mode.
+- [Velora Finance](https://github.com/dandisetiawanco/velora-finance) · Finance — A Next.js and SQLite preview calculates cash flow from transactions.
+
+## Engineering Intelligent Systems
+
+In [AgentOS](https://github.com/dandisetiawanco/AgentOs/blob/HEAD/backend/agentos/agents/orchestrator.py), the model proposes a plan. Its suggestions can vary. Application code checks each tool and its arguments, then allows the step, blocks it or asks for approval.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/architecture/agentos-dark.svg">
+  <img width="100%" src="assets/architecture/agentos-light.svg" alt="Plan, check policy, request approval when required, run the tool and verify its output.">
+</picture>
+
+The runtime checks permissions again before calling the tool. A successful call still needs to pass a separate verification step. The audit log helps explain what happened when the result differs from the plan.
+
+## Technology Index
+
+**Languages** · TypeScript, Python, Rust, Kotlin, Dart, Java, Go<br>
+**Frontend** · React, Next.js<br>
+**Backend** · FastAPI, Spring Boot, WebSockets<br>
+**AI engineering** · LangGraph, Ollama, cloud model APIs<br>
+**Data** · PostgreSQL, SQLite, SQLAlchemy<br>
+**Mobile & desktop** · Flutter, Jetpack Compose, Tauri, Electron<br>
+**Infrastructure** · Docker, Prometheus, GitHub Actions
+
+## Engineering Journal
+
+<!-- live:start -->
+
+- 26 Dec 2026 · [Zura · Release v4.0.1](https://github.com/dandisetiawanco/zura/releases/tag/v4.0.1)
+- 25 Dec 2026 · [Zura · Release v4.0.0](https://github.com/dandisetiawanco/zura/releases/tag/v4.0.0)
+- 01 Dec 2026 · [Velora Finance · Pre-release v0.1.0](https://github.com/dandisetiawanco/velora-finance/releases/tag/v0.1.0)
+- 30 Nov 2026 · [Aurel · Early access messaging and social feed](https://github.com/dandisetiawanco/aurel-app/commit/e13f867e075fec785e9d02b6a64a6a1a451b1597)
+- 26 Nov 2026 · [Ledger · Accounting workspace](https://github.com/dandisetiawanco/Ledger/commit/515424362c994a501ee690fead4f796e361eb428)
+
+## Engineering Activity
+
+**17 public repositories** · 118 contributions · 118 public commits · 17 active days
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/analytics/activity-dark.svg">
+  <img width="100%" src="assets/analytics/activity-light.svg" alt="Weekly public contributions from oldest to newest. Peak of 58 in one week.">
+</picture>
+
+Most project commits · zura (28) · TalentOS (18) · AgentOs (11)
+
+Weekly totals from 2025-12-30 through 2026-12-28 UTC. GitHub counts qualifying public commits, issues, pull requests and reviews. Active days have at least one of these contributions. Repository count covers current owned public repositories excluding forks. Private activity and repository creation are excluded.
+
+[GitHub API snapshot](data/profile.json) · Refreshed 2026-12-29 13:04 UTC
+
+<!-- live:end -->
+
+## Let's build something useful.
+
+I’m open to Full-Stack Engineering and AI Engineering roles, technical collaborations and projects that solve practical problems.
+
+[Portfolio](https://dandisetiawan.id) / [LinkedIn](https://www.linkedin.com/in/dandisetiawan-co/) / [Ngoprek Digital](https://ngoprekdigital.site) / [dandisetiawan.co@gmail.com](mailto:dandisetiawan.co@gmail.com)
+
+---
+
+**Dandi Setiawan**<br>
+Software / Intelligence / Systems

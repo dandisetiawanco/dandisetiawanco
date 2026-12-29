@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 832 217" width="832" height="217" role="img" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica Neue,Arial,sans-serif" fill="#F0F6FC">
+<title>AgentOS execution path</title>
+<desc>Policy may block a step or require approval before execution. Results are verified.</desc>
+<rect width="832" height="217" fill="#0D1117"/>
+<path d="M48 103H758M304 103V175H402M460 91l14 12-14 12M660 91l14 12-14 12" fill="none" stroke="#5895FF" stroke-width="2"/><circle cx="48" cy="103" r="9" fill="#5895FF"/><text x="12" y="71" font-size="35" font-weight="600" letter-spacing="0" fill="#F0F6FC">Plan</text>
+<circle cx="304" cy="103" r="9" fill="#5895FF"/><text x="268" y="71" font-size="35" font-weight="600" letter-spacing="0" fill="#F0F6FC">Policy</text>
+<circle cx="551" cy="103" r="9" fill="#5895FF"/><text x="515" y="71" font-size="35" font-weight="600" letter-spacing="0" fill="#F0F6FC">Run</text>
+<circle cx="758" cy="103" r="9" fill="#5895FF"/><text x="722" y="71" font-size="35" font-weight="600" letter-spacing="0" fill="#F0F6FC">Verify</text>
+<text x="324" y="140" font-size="29" font-weight="400" letter-spacing="0" fill="#5895FF">If required</text>
+<text x="410" y="184" font-size="31" font-weight="600" letter-spacing="0" fill="#5895FF">Human approval</text>
+<path d="M668 174H698V143H551V116l-8 11m8-11 8 11" stroke="#5895FF" stroke-width="2" fill="none"/>
+</svg>

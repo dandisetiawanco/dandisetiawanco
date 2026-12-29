@@ -1,73 +1,50 @@
-name: Update GitHub Profile Portfolio
-
+name: Refresh engineering index
 on:
   schedule:
-    # Refresh every hour at minute 17 UTC to avoid top-of-hour runner congestion.
-    - cron: "17 * * * *"
+    - cron: "17 3 * * *"
   workflow_dispatch:
   repository_dispatch:
-    # Optional webhook trigger from other repositories for near-real-time profile updates.
     types: [profile-refresh]
   push:
-    branches:
-      - main
+    branches: [main]
     paths:
       - "scripts/**"
+      - "tests/**"
       - "config/profile.json"
       - ".github/workflows/update-profile.yml"
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: update-profile-portfolio
   cancel-in-progress: false
 
 jobs:
-  refresh-profile:
-    name: Refresh dynamic profile data, SVGs, and README
+  refresh:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    # Prevent automated refresh commits from triggering recursive runs.
-    if: github.actor != 'github-actions[bot]' || github.event_name != 'push'
-
+    timeout-minutes: 10
+    permissions:
+      contents: write
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Set up Python
-        uses: actions/setup-python@v5
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-
-      - name: Generate profile dataset, animated SVGs, and README sections
+      - name: Refresh public data
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          GITHUB_USERNAME: ${{ github.repository_owner }}
         run: python3 scripts/generate_profile.py --allow-fallback
-
-      - name: Validate generated SVGs and README integrity
+      - name: Verify profile and offline rebuild
+        run: python3 -m unittest discover -s tests -v
+      - name: Publish changed data
         run: |
-          python3 -c '
-          import pathlib, xml.etree.ElementTree as ET
-          svgs = sorted(pathlib.Path("assets").rglob("*.svg"))
-          assert svgs, "No SVG assets found"
-          for svg in svgs:
-              ET.parse(svg)
-          readme = pathlib.Path("README.md").read_text(encoding="utf-8")
-          for marker in ("FEATURED_PROJECTS", "RECENTLY_SHIPPED", "ANALYTICS_FOOTER"):
-              assert readme.count(f"<!-- DYNAMIC:{marker}:START -->") == 1, f"Invalid start marker {marker}"
-              assert readme.count(f"<!-- DYNAMIC:{marker}:END -->") == 1, f"Invalid end marker {marker}"
-          print(f"Validated {len(svgs)} SVGs and all README markers cleanly.")
-          '
-
-      - name: Commit and push updated profile artifacts
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/profile.json assets/ README.md
-          if git diff --cached --quiet; then
-            echo "Profile artifacts are already up to date."
-          else
-            git commit -m "chore(profile): refresh live GitHub activity and visuals"
+          git add data/profile.json assets/analytics/activity-*.svg README.md
+          git diff --cached --check
+          if ! git diff --cached --quiet; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "chore(profile): refresh public journal and activity"
             git push
           fi
