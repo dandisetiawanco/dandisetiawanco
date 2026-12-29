@@ -43,7 +43,7 @@ I build full-stack applications and AI systems in Bandar Lampung, Indonesia. I c
 
 <!-- languages:start -->
 
-Kotlin 55.9% · TypeScript 19.3% · Python 6.1% · JavaScript 3.6% · Other 15.2%
+Kotlin 55.8% · TypeScript 19.3% · Python 6.1% · JavaScript 3.6% · Other 15.2%
 
 <!-- languages:end -->
 
@@ -79,7 +79,7 @@ When I connect an AI agent to an application, I start with what the user can aut
 <!-- signal:start -->
 
 **Latest stable release** · [Zura v4.0.1](https://github.com/dandisetiawanco/zura/releases/tag/v4.0.1) · 2026-12-26<br>
-[GitHub snapshot](data/profile.json) saved 2026-12-29 14:15 UTC
+[GitHub snapshot](data/profile.json) saved 2026-12-29 23:35 UTC
 
 <!-- signal:end -->
 
