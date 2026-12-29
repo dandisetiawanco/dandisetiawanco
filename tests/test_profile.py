@@ -13,7 +13,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 import generate_profile as profile
 import github_api as api
-from update_readme import render, spotlight
+from update_readme import render
+from generate_visuals import height, distribution
 
 
 class ProfileTests(unittest.TestCase):
@@ -25,7 +26,7 @@ class ProfileTests(unittest.TestCase):
     def test_reproducible(self):
         for path, value in profile.build(self.data, True).items():
             self.assertEqual((ROOT / path).read_text(), value, path)
-        self.assertFalse(any("hero" in path for path in profile.build(self.data)))
+        self.assertFalse(any("systems" in path or "hero" in path for path in profile.build(self.data)))
 
     def test_fallback(self):
         with patch("sys.stderr"), patch.object(profile, "fetch_profile_dataset", side_effect=TimeoutError("offline")):
@@ -34,7 +35,7 @@ class ProfileTests(unittest.TestCase):
                 profile.snapshot(False, False)
 
     def test_invalid_snapshot(self):
-        for key, value in [("weeks", []), ("journal", []), ("active_days", 400)]:
+        for key, value in [("weeks", []), ("days", []), ("active_days", 400)]:
             with self.assertRaises(ValueError):
                 profile.validate(dict(self.data, **{key: value}))
         with self.assertRaises(ValueError):
@@ -91,10 +92,29 @@ class ProfileTests(unittest.TestCase):
             elif not link.startswith(("https://", "mailto:", "#")):
                 self.assertTrue((ROOT/link).is_file(), link)
 
-    def test_spotlight_override(self):
-        self.assertIn("/AgentOs/commit/", spotlight(self.data, dict(self.config, spotlight="AgentOs")))
+    def test_city(self):
+        self.assertEqual(height(0), 0)
+        self.assertEqual(height(4), 60)
+        for theme in ("light","dark"):
+            city = (ROOT/f"assets/analytics/city-{theme}.svg").read_text()
+            self.assertEqual(city.count("l21 10-21 10-21-10Z"), 364)
+            self.assertEqual(city.count('fill="url(#top)"'), self.data["active_days"])
+        broken = self.data["days"].copy()
+        broken[10] += 1
         with self.assertRaises(ValueError):
-            spotlight(self.data, dict(self.config, spotlight=self.config["username"]))
+            profile.validate(dict(self.data, days=broken))
+
+    def test_languages(self):
+        self.assertAlmostEqual(sum(v for _,v in distribution(self.data)), 1)
+        with self.assertRaises(ValueError):
+            profile.validate(dict(self.data, languages={}))
+
+    def test_connections(self):
+        links = re.findall(r'<a href="([^"]+)"><img width="\d+" src="assets/social/',self.readme)
+        self.assertEqual(len(links), 10)
+        self.assertEqual(len(set(links)), 5)
+        self.assertNotIn("assets/projects/", self.readme)
+        self.assertEqual(self.readme.count("prefers-reduced-motion: no-preference"), 4)
 
     def test_timestamp_only(self):
         changed = dict(self.data, refreshed="2027-01-01 10:00 UTC")
@@ -104,7 +124,7 @@ class ProfileTests(unittest.TestCase):
     def test_partial_release_failure(self):
         counts = {name: 0 for name in self.data["release_counts"]}
         with patch.object(profile, "fetch_profile_dataset", return_value=dict(self.data, release_counts=counts)):
-            with self.assertRaisesRegex(ValueError, "empty release"):
+            with self.assertRaisesRegex(ValueError, "Invalid release"):
                 profile.snapshot(False, False)
 
     def test_size_and_motion(self):
@@ -114,7 +134,7 @@ class ProfileTests(unittest.TestCase):
                 if path.parent.name == "hero":
                     self.assertNotIn("@keyframes", path.read_text())
                 if path.parent.name == "motion":
-                    self.assertIn("prefers-reduced-motion:no-preference", path.read_text())
+                    self.assertIn("@keyframes blink", path.read_text())
 
     def test_public_files(self):
         pattern = re.compile(rb"gh[pousr]_[A-Za-z0-9]{30}|github_pat_[\w]{35}|AKIA[A-Z0-9]{16}|"

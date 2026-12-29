@@ -120,7 +120,7 @@ def activity(owner, token, end):
                     name = repo["nameWithOwner"]
                     commits[name] = commits.get(name, 0) + count
     return dict(start=str(start), end=str(end), commits=commits,
-                active_days=sum(bool(n) for n in days),
+                days=days, active_days=sum(bool(n) for n in days),
                 weeks=[sum(days[i:i+7]) for i in range(0, 364, 7)])
 
 
@@ -139,32 +139,32 @@ def fetch_profile_dataset(config):
         raise ValueError("Incomplete public repository list")
     names = sorted(r["name"] for r in repos if r["private"] is False and not r["fork"]
                    and r["owner"]["login"] == owner)
-    journal = []
-    release_counts = {}
+    releases, languages, release_counts = [], {}, {}
     for name in names:
-        if name == owner:
-            continue
         if not re.fullmatch(r"[\w.-]+", name):
             raise ValueError("Unexpected repository name")
-        releases = get(f"/repos/{owner}/{name}/releases?per_page=5")
-        if not isinstance(releases, list):
-            raise ValueError("Malformed release list")
-        release_counts[name] = sum(r["draft"] is False for r in releases)
-        for release in releases:
-            if release["draft"] is not False:
-                continue
-            tag = release["tag_name"]
-            if re.fullmatch(r"[\w.-]+", tag):
-                kind = "Pre-release" if release["prerelease"] else "Release"
-                journal.append([release["published_at"][:10], f"{name} · {kind} {tag}",
-                                release["html_url"]])
-    for name, sha, label in config["milestones"]:
-        if name not in names:
-            raise ValueError("Milestone repository unavailable")
-        item = get(f"/repos/{owner}/{name}/commits/{sha}")
-        if item["sha"] != sha:
-            raise ValueError("Unexpected milestone commit")
-        journal.append([item["commit"]["committer"]["date"][:10], label, item["html_url"]])
-    return dict(data, repositories=names, journal=sorted(journal, reverse=True),
-                release_counts=release_counts,
+        repo = f"/repos/{owner}/{name}"
+        sizes = get(repo + "/languages")
+        if not isinstance(sizes, dict) or any(type(n) is not int or n <= 0 for n in sizes.values()):
+            raise ValueError(f"Invalid language data for {name}")
+        languages[name] = sizes
+        if name == owner:
+            continue
+        release_counts[name] = 0
+        for page in range(1, 11):
+            items = get(repo + f"/releases?per_page=100&page={page}")
+            if not isinstance(items, list):
+                raise ValueError("Malformed release feed")
+            for item in items:
+                if item["draft"] is not False or item["prerelease"] is not False:
+                    continue
+                dt.datetime.fromisoformat(item["published_at"].replace("Z", "+00:00"))
+                release_counts[name] += 1
+                releases.append([item["published_at"], name, item["tag_name"], item["html_url"]])
+            if len(items) < 100:
+                break
+        else:
+            raise ValueError("Release pagination limit reached")
+    return dict(data, repositories=names, languages=languages,
+                latest=max(releases), release_counts=release_counts,
                 refreshed=now.strftime("%Y-%m-%d %H:%M UTC"))

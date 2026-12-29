@@ -1,5 +1,5 @@
-"""Editorial sections, with remote values limited to validated data fields."""
-from datetime import date
+"""Only one managed strip and two data captions belong to the synchronizer."""
+from generate_visuals import distribution
 
 
 def replace(content, key, body):
@@ -11,46 +11,19 @@ def replace(content, key, body):
     return before + start + "\n\n" + body.strip() + "\n\n" + end + after
 
 
-def spotlight(data, config):
-    registry = config["projects"]
-    for day, title, url in data["journal"]:
-        name = url.split("/")[4]
-        if name not in registry or name == config["username"]:
-            continue
-        if config["spotlight"] and name != config["spotlight"]:
-            continue
-        project, category, intro = registry[name]
-        status = title.split(" · ", 1)[1]
-        return (f"> **[{project} · {status}]({url})** · {category} · {day}\n>\n"
-                f"> {intro}\n\nSnapshot saved {data['refreshed']} · [Public activity](#engineering-activity)")
-    raise ValueError("No verified spotlight milestone")
-
-
-def render(content, data, config=None):
-    if not config:
-        raise ValueError("Missing project registry")
-    content = replace(content, "signal", spotlight(data, config))
-    lines = []
-    for day, title, url in data["journal"][:5]:
-        name = url.split("/")[4]
-        project = config["projects"].get(name, [name])[0]
-        kind = "" if "/releases/" in url else "Source update · "
-        lines.append(f"- {date.fromisoformat(day):%d %b %Y} · [{project} · {kind}{title.split(' · ',1)[1]}]({url})")
-    content = replace(content, "journal", "\n".join(lines))
-    weeks = data["weeks"]
-    total = sum(weeks)
-    summary = f"""
-**{total} contributions** over {data['active_days']} active days · {sum(data['commits'].values())} public commits
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/analytics/activity-dark.svg">
-  <img width="100%" src="assets/analytics/activity-light.svg" alt="Cumulative contributions over 52 weeks, rising from zero to {total}.">
-</picture>
-
-Each step adds one week of public activity. The busiest week accounted for {max(weeks)} contributions.
-
-[GitHub API snapshot](data/profile.json) · {data['start']} to {data['end']} UTC · Saved {data['refreshed']}
-
-GitHub counts qualifying commits, issues, pull requests and reviews on public repositories. Active days include at least one such event. Private activity and repository creation are excluded.
-"""
-    return replace(content, "activity", summary)
+def render(content, data, config):
+    stamp, name, tag, url = data["latest"]
+    signal = (f"> Latest stable release · [{name} {tag}]({url}) · {stamp[:10]}\n"
+              f">\n> {data['weeks'][-1]} contributions in the week ending {data['end']}\n"
+              f">\n> [Public snapshot](data/profile.json) saved {data['refreshed']}")
+    content = replace(content,"signal",signal)
+    counts = (f"**{sum(data['days'])} public contributions** · {sum(data['commits'].values())} commit contributions · "
+              f"{data['active_days']} active days\n\n"
+              f"GitHub API · {data['start']} through {data['end']} UTC. "
+              "Each tile is one day. Tower height follows the square root of the count. "
+              "Includes public commits, issues, pull requests and reviews. Excludes private activity and repository creation.")
+    content = replace(content,"counts",counts)
+    languages = (f"{len(data['repositories'])} owned public repositories, excluding forks · "
+                 f"{sum(data['release_counts'].values())} stable releases · "
+                 f"Other languages {distribution(data)[-1][1]:.1%}")
+    return replace(content,"languages",languages)

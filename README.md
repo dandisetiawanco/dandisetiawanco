@@ -9,122 +9,103 @@
   <img width="100%" src="assets/hero/hero-light.svg" alt="Dandi Setiawan — Full-Stack Engineer & AI Engineer. Building software. Engineering AI.">
 </picture>
 
-I’m **Dandi Setiawan**, a Full-Stack Engineer and AI Engineer in Bandar Lampung, Indonesia. I build software for desktop, web and mobile. I like working on the details people notice when something changes, like a message arriving on another device or an assistant pausing to ask permission.
+<p align="center">
+  <a href="https://github.com/dandisetiawanco"><img width="42" src="assets/social/github.svg" alt="GitHub" title="GitHub"></a>
+  <a href="https://www.linkedin.com/in/dandisetiawan-co/"><img width="42" src="assets/social/linkedin.svg" alt="LinkedIn" title="LinkedIn"></a>
+  <a href="https://dandisetiawan.id"><img width="42" src="assets/social/portfolio.svg" alt="Portfolio" title="Portfolio"></a>
+  <a href="https://ngoprekdigital.site"><img width="42" src="assets/social/studio.svg" alt="Ngoprek Digital" title="Ngoprek Digital"></a>
+  <a href="mailto:dandisetiawan.co@gmail.com"><img width="42" src="assets/social/email.svg" alt="Email Dandi" title="Email Dandi"></a>
+</p>
 
-[Portfolio](https://dandisetiawan.id) · [LinkedIn](https://www.linkedin.com/in/dandisetiawan-co/) · [Ngoprek Digital](https://ngoprekdigital.site) · [Email](mailto:dandisetiawan.co@gmail.com)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/systems/passport-dark.svg">
+  <img width="510" src="assets/systems/passport-light.svg" alt="Dandi Setiawan · Ngoprek Digital · Bandar Lampung, Indonesia. ASCII portrait of Surveyor.">
+</picture>
+
+I’m **Dandi Setiawan**, a Full-Stack Engineer & AI Engineer in Bandar Lampung, Indonesia. I build applications and agents. I’m especially interested in what happens between a model proposing an action and a person trusting it to run.
+
+## The City I Build
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/analytics/city-dark.svg">
+  <img width="100%" src="assets/analytics/city-light.svg" alt="Isometric public contribution calendar over 52 weeks. Empty days stay flat.">
+</picture>
+
+<!-- counts:start -->
+
+**118 public contributions** · 118 commit contributions · 17 active days
+
+GitHub API · 2025-12-29 through 2026-12-27 UTC. Each tile is one day. Tower height follows the square root of the count. Includes public commits, issues, pull requests and reviews. Excludes private activity and repository creation.
+
+<!-- counts:end -->
 
 ### Engineering Signal
 
 <!-- signal:start -->
 
-> **[Zura · Release v4.0.1](https://github.com/dandisetiawanco/zura/releases/tag/v4.0.1)** · Music & podcasts · 2026-12-26
+> Latest stable release · [zura v4.0.1](https://github.com/dandisetiawanco/zura/releases/tag/v4.0.1) · 2026-12-26
 >
-> The same listening queue needs different controls on a phone and a desktop.
-
-Snapshot saved 2026-12-29 13:20 UTC · [Public activity](#engineering-activity)
+> 28 contributions in the week ending 2026-12-27
+>
+> [Public snapshot](data/profile.json) saved 2026-12-29 13:39 UTC
 
 <!-- signal:end -->
 
-## Selected Work
-
-### [AgentOS](https://github.com/dandisetiawanco/AgentOs) / From request to receipt
-
-**AI engineering · [Developer preview](https://github.com/dandisetiawanco/AgentOs/blob/HEAD/CHANGELOG.md)**
-
-“Create folder deliverables.” Even a short instruction leaves a desktop assistant with two questions. Where can it write, and how will it know the folder exists?
-
-[![AgentOS offline test conversation and the corresponding tool execution timeline](assets/projects/agentos/interface.jpg)](https://github.com/dandisetiawanco/AgentOs/tree/HEAD/assets/screenshots)
-
-AgentOS pairs a Tauri desktop client with a local Python service. A model can propose different plans for the same request. The [LangGraph orchestrator](https://github.com/dandisetiawanco/AgentOs/blob/HEAD/backend/agentos/agents/orchestrator.py) checks the proposed tools and arguments. It can block a step, allow it or pause for approval.
+## AI Engineering
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/architecture/agentos-dark.svg">
-  <img width="100%" src="assets/architecture/agentos-light.svg" alt="The runtime evaluates a plan, requests approval when needed, runs the permitted tool and verifies the result.">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/systems/agent-dark.svg">
+  <img width="100%" src="assets/systems/agent-light.svg" alt="Context and memory feed a LangGraph plan. Policy can block a tool or require approval. The runtime verifies results and records an audit trail.">
 </picture>
 
-Permissions are checked again at execution. A separate verifier evaluates the result, and an audit log records the steps. The screenshots show an offline test run.
+I use Ollama and cloud models for inference. In my [agent orchestration code](https://github.com/dandisetiawanco/AgentOs/blob/HEAD/backend/agentos/agents/orchestrator.py), LangGraph gathers context and builds a plan. Application code checks each tool’s permissions again before it runs. A successful call still needs a separate result check.
 
-### [Aurel](https://github.com/dandisetiawanco/aurel-app) / A conversation in two places
+**Exploring** · [Hermes Agent](https://github.com/NousResearch/hermes-agent) by Nous Research.
 
-**Full-stack engineering · Early access**
-
-A message appears in an open conversation and changes the preview in the inbox. Those two views have to agree, even after the connection drops.
-
-[![Aurel inbox, private conversation and social feed in the Flutter app](assets/projects/aurel/interface.jpg)](https://github.com/dandisetiawanco/aurel-app/tree/HEAD/assets/screenshots)
-
-Aurel’s Flutter client has web and macOS launch targets. FastAPI authenticates the [WebSocket connection](https://github.com/dandisetiawanco/aurel-app/blob/HEAD/backend/app/api/ws.py). The backend commits messages to SQLite through SQLAlchemy before notifying connected clients.
-
-The [two-user integration test](https://github.com/dandisetiawanco/aurel-app/blob/HEAD/backend/tests/test_api.py) follows messages and reactions across authenticated sessions.
-
-### [Zura](https://github.com/dandisetiawanco/zura) / One player, two scales
-
-**Product engineering · [v4.0.1 for Android, macOS and Windows](https://github.com/dandisetiawanco/zura/releases/tag/v4.0.1)**
-
-[![Zura Now Playing on Android and the desktop home library with playback controls](assets/projects/zura/interface.jpg)](https://github.com/dandisetiawanco/zura/tree/HEAD/docs/screens)
-
-Android gives the current track a full screen. On desktop, playback controls stay in reach while you browse. The phone player uses Kotlin, Compose and Media3. The desktop app uses React and Electron.
-
-Zura Flow is Ngoprek Digital’s interface redesign of [NepTune / OpenTune](https://github.com/justshivv/Opentune). The playback foundation comes from upstream. [GPL-3.0](https://github.com/dandisetiawanco/zura/blob/HEAD/LICENSE) · [Third-party notices](https://github.com/dandisetiawanco/zura/blob/HEAD/THIRD_PARTY_NOTICES.md)
-
-<details>
-<summary><strong>Five more engineering projects</strong></summary>
-
-- [OmniDesk](https://github.com/dandisetiawanco/Omnidesk) · Desktop automation preview connecting a Tauri shell to Python tools and local or cloud models.
-- [Ledger](https://github.com/dandisetiawanco/Ledger) · Accounting implementation that checks double-entry postings with Spring Boot and PostgreSQL.
-- [TalentOS](https://github.com/dandisetiawanco/TalentOS) · Hiring portfolio project with a Next.js candidate portal and FastAPI review workflows.
-- [InfraOS](https://github.com/dandisetiawanco/InfraOS) · Go observability implementation with service metrics and a separate synthetic demo mode.
-- [Velora Finance](https://github.com/dandisetiawanco/velora-finance) · Next.js finance preview that calculates cash flow from SQLite transactions.
-
-</details>
-
-## Technology Atlas
-
-**Languages** · TypeScript, Python, Kotlin, Rust, Dart, Java, Go<br>
-**Frontend** · React and Next.js<br>
-**Backend** · FastAPI, WebSockets and Spring Boot<br>
-**AI engineering** · LangGraph planning, Ollama and cloud model APIs<br>
-**Data systems** · SQLite, PostgreSQL and SQLAlchemy<br>
-**Mobile & desktop** · Flutter, Jetpack Compose, Tauri and Electron<br>
-**Infrastructure** · Docker, Prometheus and GitHub Actions
-
-## Engineering Journal
-
-<!-- journal:start -->
-
-- 26 Dec 2026 · [Zura · Release v4.0.1](https://github.com/dandisetiawanco/zura/releases/tag/v4.0.1)
-- 25 Dec 2026 · [Zura · Release v4.0.0](https://github.com/dandisetiawanco/zura/releases/tag/v4.0.0)
-- 01 Dec 2026 · [Velora Finance · Pre-release v0.1.0](https://github.com/dandisetiawanco/velora-finance/releases/tag/v0.1.0)
-- 30 Nov 2026 · [Aurel · Source update · Early access messaging and social feed](https://github.com/dandisetiawanco/aurel-app/commit/e13f867e075fec785e9d02b6a64a6a1a451b1597)
-- 26 Nov 2026 · [Ledger · Source update · Accounting workspace](https://github.com/dandisetiawanco/Ledger/commit/515424362c994a501ee690fead4f796e361eb428)
-
-<!-- journal:end -->
-
-## Engineering Activity
-
-<!-- activity:start -->
-
-**118 contributions** over 17 active days · 118 public commits
+## Full-Stack Engineering
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/analytics/activity-dark.svg">
-  <img width="100%" src="assets/analytics/activity-light.svg" alt="Cumulative contributions over 52 weeks, rising from zero to 118.">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/systems/stack-dark.svg">
+  <img width="580" src="assets/systems/stack-light.svg" alt="Flutter client, FastAPI service and SQLite persistence.">
 </picture>
 
-Each step adds one week of public activity. The busiest week accounted for 67 contributions.
+For live messaging, I use an authenticated WebSocket to deliver events. The service saves messages before notifying clients. A [two-user integration test](https://github.com/dandisetiawanco/aurel-app/blob/HEAD/backend/tests/test_api.py) checks both sides of the conversation.
 
-[GitHub API snapshot](data/profile.json) · 2025-12-29 to 2026-12-27 UTC · Saved 2026-12-29 13:20 UTC
+### Technology Constellation
 
-GitHub counts qualifying commits, issues, pull requests and reviews on public repositories. Active days include at least one such event. Private activity and repository creation are excluded.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/systems/constellation-dark.svg">
+  <img width="580" src="assets/systems/constellation-light.svg" alt="Interfaces — React, Next.js, TypeScript. Services — Python, Pydantic, Go, PostgreSQL. Devices — Kotlin, Dart, Rust, Tauri, Electron. Delivery — Git, Docker, GitHub Actions.">
+</picture>
 
-<!-- activity:end -->
+**Development tools** · I use Codex to implement changes, Git to review diffs and GitHub Actions to check the build.
+
+### Repository language distribution by bytes
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/analytics/languages-dark.svg">
+  <img width="680" src="assets/analytics/languages-light.svg" alt="GitHub language bytes across owned public non-fork repositories. Silver represents the remaining languages.">
+</picture>
+
+<!-- languages:start -->
+
+17 owned public repositories, excluding forks · 2 stable releases · Other languages 15.1%
+
+<!-- languages:end -->
 
 ---
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/identity/signature-dark.svg">
-  <img width="440" src="assets/identity/signature-light.svg" alt="Dandi Setiawan — Software. Intelligence. Systems.">
-</picture>
+<p align="center">
+  <img width="64" src="assets/robot/surveyor.svg" alt="Surveyor, the observatory robot"><br>
+  <strong>Dandi Setiawan</strong><br>
+  Full-Stack Engineer &amp; AI Engineer<br>
+  Building software. Engineering AI.
+</p>
 
-**Building software. Engineering AI.** I’m open to full-stack and AI engineering roles and technical collaborations.
-
-[Portfolio](https://dandisetiawan.id) · [LinkedIn](https://www.linkedin.com/in/dandisetiawan-co/) · [Ngoprek Digital](https://ngoprekdigital.site) · [dandisetiawan.co@gmail.com](mailto:dandisetiawan.co@gmail.com)
+<p align="center">
+  <a href="https://github.com/dandisetiawanco"><img width="36" src="assets/social/github.svg" alt="GitHub" title="GitHub"></a>
+  <a href="https://www.linkedin.com/in/dandisetiawan-co/"><img width="36" src="assets/social/linkedin.svg" alt="LinkedIn" title="LinkedIn"></a>
+  <a href="https://dandisetiawan.id"><img width="36" src="assets/social/portfolio.svg" alt="Portfolio" title="Portfolio"></a>
+  <a href="https://ngoprekdigital.site"><img width="36" src="assets/social/studio.svg" alt="Ngoprek Digital" title="Ngoprek Digital"></a>
+  <a href="mailto:dandisetiawan.co@gmail.com"><img width="36" src="assets/social/email.svg" alt="Email Dandi" title="Email Dandi"></a>
+</p>

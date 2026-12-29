@@ -24,27 +24,34 @@ def validate(data):
             any(type(n) is not int or n < 0 for n in weeks + list(commits.values())) or
             not 0 <= data["active_days"] <= min(sum(weeks), 364) or
             sum(commits.values()) > sum(weeks) or not data["repositories"] or
-            len(data["journal"]) < 5):
+            not sum(weeks)):
         raise ValueError("Invalid public snapshot")
     repos = data["repositories"]
     if repos != sorted(set(repos)) or any(not re.fullmatch(r"[\w.-]+", n) for n in repos):
         raise ValueError("Invalid repository list")
     counts = data["release_counts"]
     if set(counts) != set(repos) - {"dandisetiawanco"} or any(
-            type(n) is not int or not 0 <= n <= 5 for n in counts.values()):
+            type(n) is not int or n < 0 for n in counts.values()):
         raise ValueError("Invalid release sample")
-    if data["journal"] != sorted(data["journal"], reverse=True):
-        raise ValueError("Unsorted journal")
+    days = data["days"]
+    if (len(days) != 364 or any(type(n) is not int or n < 0 for n in days)
+            or sum(bool(n) for n in days) != data["active_days"]
+            or [sum(days[i:i+7]) for i in range(0,364,7)] != weeks):
+        raise ValueError("Invalid public calendar")
+    languages = data["languages"]
+    if set(languages) != set(repos) or not any(languages.values()):
+        raise ValueError("Missing language data")
+    for sizes in languages.values():
+        if not isinstance(sizes, dict) or any(type(n) is not int or n <= 0 for n in sizes.values()):
+            raise ValueError("Invalid language byte count")
+    stamp, repo, tag, url = data["latest"]
+    dt.datetime.fromisoformat(stamp.replace("Z","+00:00"))
+    if (not counts.get(repo) or not re.fullmatch(r"[\w.-]+", tag)
+            or url != f"https://github.com/dandisetiawanco/{repo}/releases/tag/{tag}"):
+        raise ValueError("Invalid release")
     for name in commits:
         if not re.fullmatch(r"[\w.-]+/[\w.-]+", name):
             raise ValueError("Invalid project name")
-    for day, title, url in data["journal"]:
-        dt.date.fromisoformat(day)
-        if " · " not in title or not re.fullmatch(r"[\w .·-]+", title) or not re.fullmatch(
-                r"https://github.com/dandisetiawanco/[\w.-]+/(commit/[a-f0-9]{40}|releases/tag/[\w.-]+)", url):
-            raise ValueError("Invalid journal entry")
-        if url.split("/")[4] not in counts:
-            raise ValueError("Non-project journal entry")
 
 
 def snapshot(offline, fallback):
@@ -53,6 +60,9 @@ def snapshot(offline, fallback):
             data = fetch_profile_dataset(json.loads((ROOT / "config/profile.json").read_text()))
             validate(data)
             old = json.loads((ROOT / "data/profile.json").read_text())
+            for name, sizes in old.get("languages", {}).items():
+                if sizes and name in data["repositories"] and not data["languages"][name]:
+                    raise ValueError(f"Missing language bytes for {name}")
             for name, n in old.get("release_counts", {}).items():
                 if n and name in data["repositories"] and not data["release_counts"].get(name):
                     raise ValueError(f"Unexpected empty release list for {name}")
@@ -82,7 +92,10 @@ def write(path, value):
 
 def build(data, static=False):
     validate(data)
-    files = dict(visuals(data, static))
+    previous = json.loads((ROOT / "data/profile.json").read_text())
+    changed = (len(previous["repositories"]), previous["active_days"]) != (
+        len(data["repositories"]), data["active_days"])
+    files = dict(visuals(data, static, changed))
     for content in files.values():
         ET.fromstring(content)
     files["README.md"] = render((ROOT / "README.md").read_text(), data, json.loads((ROOT / "config/profile.json").read_text()))
