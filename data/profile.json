@@ -17,7 +17,7 @@
     "dandisetiawanco/velora-finance": 2,
     "dandisetiawanco/zura": 28
   },
-  "end": "2026-12-28",
+  "end": "2026-12-27",
   "journal": [
     [
       "2026-12-26",
@@ -43,9 +43,37 @@
       "2026-11-26",
       "Ledger · Accounting workspace",
       "https://github.com/dandisetiawanco/Ledger/commit/515424362c994a501ee690fead4f796e361eb428"
+    ],
+    [
+      "2026-11-25",
+      "TalentOS · Candidate portal",
+      "https://github.com/dandisetiawanco/TalentOS/commit/1646dcd134c466ad2be171ecb7fad2ab39f3e041"
+    ],
+    [
+      "2026-11-23",
+      "AgentOS · Desktop interface redesign",
+      "https://github.com/dandisetiawanco/AgentOs/commit/0ea98939f61656f7dfd8f16dc11ed758519ad093"
     ]
   ],
-  "refreshed": "2026-12-29 13:04 UTC",
+  "refreshed": "2026-12-29 13:20 UTC",
+  "release_counts": {
+    "AgentOs": 0,
+    "InfraOS": 0,
+    "Ledger": 0,
+    "Omnidesk": 0,
+    "TalentOS": 0,
+    "aurel-app": 0,
+    "aurel-social": 0,
+    "dandisetiawan_pk": 0,
+    "nexapos": 0,
+    "nexus-workflow-studio": 0,
+    "nimbus": 0,
+    "nova-finance": 0,
+    "portdandisetiawan": 0,
+    "vegetables-fruits-interactive": 0,
+    "velora-finance": 1,
+    "zura": 2
+  },
   "repositories": [
     "AgentOs",
     "InfraOS",
@@ -65,7 +93,7 @@
     "velora-finance",
     "zura"
   ],
-  "start": "2025-12-30",
+  "start": "2025-12-29",
   "weeks": [
     0,
     0,
@@ -113,9 +141,9 @@
     0,
     0,
     0,
-    11,
-    58,
-    2,
+    0,
+    67,
+    4,
     1,
     0,
     28

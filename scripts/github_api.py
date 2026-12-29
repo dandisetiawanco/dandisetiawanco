@@ -128,7 +128,7 @@ def fetch_profile_dataset(config):
     token = os.environ.get("GITHUB_TOKEN", "")
     owner = config["username"]
     now = dt.datetime.now(dt.timezone.utc)
-    data = activity(owner, token, now.date() - dt.timedelta(days=1))
+    data = activity(owner, token, now.date() - dt.timedelta(days=now.weekday()+1))
     base = "https://api.github.com"
 
     def get(path):
@@ -140,12 +140,16 @@ def fetch_profile_dataset(config):
     names = sorted(r["name"] for r in repos if r["private"] is False and not r["fork"]
                    and r["owner"]["login"] == owner)
     journal = []
+    release_counts = {}
     for name in names:
+        if name == owner:
+            continue
         if not re.fullmatch(r"[\w.-]+", name):
             raise ValueError("Unexpected repository name")
         releases = get(f"/repos/{owner}/{name}/releases?per_page=5")
         if not isinstance(releases, list):
             raise ValueError("Malformed release list")
+        release_counts[name] = sum(r["draft"] is False for r in releases)
         for release in releases:
             if release["draft"] is not False:
                 continue
@@ -161,5 +165,6 @@ def fetch_profile_dataset(config):
         if item["sha"] != sha:
             raise ValueError("Unexpected milestone commit")
         journal.append([item["commit"]["committer"]["date"][:10], label, item["html_url"]])
-    return dict(data, repositories=names, journal=sorted(journal, reverse=True)[:5],
+    return dict(data, repositories=names, journal=sorted(journal, reverse=True),
+                release_counts=release_counts,
                 refreshed=now.strftime("%Y-%m-%d %H:%M UTC"))

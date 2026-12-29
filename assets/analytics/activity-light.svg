@@ -1,57 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 832 92" width="832" height="92" role="img" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica Neue,Arial,sans-serif" fill="#101828">
-<title>Weekly public contributions</title>
-<desc>Oldest to newest, peak 58 in one week.</desc>
-<rect width="832" height="92" fill="#FFFFFF"/>
-<rect x="2" y="86" width="12" height="2" rx="3" fill="#DCEAFF"/>
-<rect x="18" y="86" width="12" height="2" rx="3" fill="#DCEAFF"/>
-<rect x="34" y="86" width="12" height="2" rx="3" fill="#DCEAFF"/>
-<rect x="50" y="86" width="12" height="2" rx="3" fill="#DCEAFF"/>
-<rect x="66" y="86" width="12" height="2" rx="3" fill="#DCEAFF"/>
-<rect x="82" y="86" width="12" height="2" rx="3" fill="#DCEAFF"/>
-<rect x="98" y="86" width="12" height="2" rx="3" fill="#DCEAFF"/>
-<rect x="114" y="68" width="12" height="20" rx="3" fill="#0866FF"/>
-<rect x="130" y="86" width="12" height="2" rx="3" fill="#DCEAFF"/>
-<rect x="146" y="86" width="12" height="2" rx="3" fill="#DCEAFF"/>
-<rect x="162" y="86" width="12" height="2" rx="3" fill="#DCEAFF"/>
-<rect x="178" y="86" width="12" height="2" rx="3" fill="#DCEAFF"/>
-<rect x="194" y="86" width="12" height="2" rx="3" fill="#DCEAFF"/>
-<rect x="210" y="86" width="12" height="2" rx="3" fill="#DCEAFF"/>
-<rect x="226" y="86" width="12" height="2" rx="3" fill="#DCEAFF"/>
-<rect x="242" y="86" width="12" height="2" rx="3" fill="#DCEAFF"/>
-<rect x="258" y="86" width="12" height="2" rx="3" fill="#DCEAFF"/>
-<rect x="274" y="86" width="12" height="2" rx="3" fill="#DCEAFF"/>
-<rect x="290" y="86" width="12" height="2" rx="3" fill="#0866FF"/>
-<rect x="306" y="86" width="12" height="2" rx="3" fill="#DCEAFF"/>
-<rect x="322" y="86" width="12" height="2" rx="3" fill="#DCEAFF"/>
-<rect x="338" y="86" width="12" height="2" rx="3" fill="#DCEAFF"/>
-<rect x="354" y="86" width="12" height="2" rx="3" fill="#DCEAFF"/>
-<rect x="370" y="86" width="12" height="2" rx="3" fill="#DCEAFF"/>
-<rect x="386" y="86" width="12" height="2" rx="3" fill="#DCEAFF"/>
-<rect x="402" y="86" width="12" height="2" rx="3" fill="#DCEAFF"/>
-<rect x="418" y="86" width="12" height="2" rx="3" fill="#DCEAFF"/>
-<rect x="434" y="86" width="12" height="2" rx="3" fill="#DCEAFF"/>
-<rect x="450" y="86" width="12" height="2" rx="3" fill="#DCEAFF"/>
-<rect x="466" y="86" width="12" height="2" rx="3" fill="#DCEAFF"/>
-<rect x="482" y="86" width="12" height="2" rx="3" fill="#DCEAFF"/>
-<rect x="498" y="84" width="12" height="4" rx="3" fill="#0866FF"/>
-<rect x="514" y="86" width="12" height="2" rx="3" fill="#DCEAFF"/>
-<rect x="530" y="86" width="12" height="2" rx="3" fill="#DCEAFF"/>
-<rect x="546" y="86" width="12" height="2" rx="3" fill="#DCEAFF"/>
-<rect x="562" y="86" width="12" height="2" rx="3" fill="#DCEAFF"/>
-<rect x="578" y="86" width="12" height="2" rx="3" fill="#DCEAFF"/>
-<rect x="594" y="86" width="12" height="2" rx="3" fill="#DCEAFF"/>
-<rect x="610" y="86" width="12" height="2" rx="3" fill="#DCEAFF"/>
-<rect x="626" y="86" width="12" height="2" rx="3" fill="#DCEAFF"/>
-<rect x="642" y="86" width="12" height="2" rx="3" fill="#DCEAFF"/>
-<rect x="658" y="86" width="12" height="2" rx="3" fill="#DCEAFF"/>
-<rect x="674" y="86" width="12" height="2" rx="3" fill="#DCEAFF"/>
-<rect x="690" y="86" width="12" height="2" rx="3" fill="#DCEAFF"/>
-<rect x="706" y="86" width="12" height="2" rx="3" fill="#DCEAFF"/>
-<rect x="722" y="86" width="12" height="2" rx="3" fill="#DCEAFF"/>
-<rect x="738" y="72" width="12" height="16" rx="3" fill="#0866FF"/>
-<rect x="754" y="4" width="12" height="84" rx="3" fill="#0866FF"/>
-<rect x="770" y="85" width="12" height="3" rx="3" fill="#0866FF"/>
-<rect x="786" y="86" width="12" height="2" rx="3" fill="#0866FF"/>
-<rect x="802" y="86" width="12" height="2" rx="3" fill="#DCEAFF"/>
-<rect x="818" y="47" width="12" height="41" rx="3" fill="#0866FF"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="140" viewBox="0 0 760 140" role="img" font-family='"Helvetica Neue",Helvetica,Arial,sans-serif'>
+<title>Cumulative public contributions</title>
+<desc>Weekly steps from zero to 118.</desc>
+<defs><linearGradient id="wash" x2="0" y2="1"><stop stop-color="#0866FF" stop-opacity=".46"/><stop offset="1" stop-color="#0866FF" stop-opacity=".04"/></linearGradient></defs>
+<path d="M8 122H22V122H37V122H51V122H65V122H80V122H94V122H108V122H122V110H137V110H151V110H165V110H180V110H194V110H208V110H223V110H237V110H251V110H266V110H280V109H294V109H308V109H323V109H337V109H351V109H366V109H380V109H394V109H409V109H423V109H437V109H452V109H466V106H480V106H494V106H509V106H523V106H537V106H552V106H566V106H580V106H595V106H609V106H623V106H638V106H652V106H666V106H680V106H695V47H709V44H723V43H738V43H752V18V125H8Z" fill="url(#wash)"/>
+<path d="M8 122H22V122H37V122H51V122H65V122H80V122H94V122H108V122H122V110H137V110H151V110H165V110H180V110H194V110H208V110H223V110H237V110H251V110H266V110H280V109H294V109H308V109H323V109H337V109H351V109H366V109H380V109H394V109H409V109H423V109H437V109H452V109H466V106H480V106H494V106H509V106H523V106H537V106H552V106H566V106H580V106H595V106H609V106H623V106H638V106H652V106H666V106H680V106H695V47H709V44H723V43H738V43H752V18" fill="none" stroke="#0049C7" stroke-width="4" stroke-linejoin="round"/>
+<circle cx="752" cy="18" r="6" fill="#0049C7"/>
 </svg>

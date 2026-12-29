@@ -1,8 +1,58 @@
 {
   "username": "dandisetiawanco",
   "milestones": [
-    ["aurel-app", "e13f867e075fec785e9d02b6a64a6a1a451b1597", "Aurel · Early access messaging and social feed"],
-    ["Ledger", "515424362c994a501ee690fead4f796e361eb428", "Ledger · Accounting workspace"],
-    ["TalentOS", "1646dcd134c466ad2be171ecb7fad2ab39f3e041", "TalentOS · Candidate portal"]
-  ]
+    [
+      "aurel-app",
+      "e13f867e075fec785e9d02b6a64a6a1a451b1597",
+      "Aurel · Early access messaging and social feed"
+    ],
+    [
+      "Ledger",
+      "515424362c994a501ee690fead4f796e361eb428",
+      "Ledger · Accounting workspace"
+    ],
+    [
+      "TalentOS",
+      "1646dcd134c466ad2be171ecb7fad2ab39f3e041",
+      "TalentOS · Candidate portal"
+    ],
+    [
+      "AgentOs",
+      "0ea98939f61656f7dfd8f16dc11ed758519ad093",
+      "AgentOS · Desktop interface redesign"
+    ]
+  ],
+  "spotlight": null,
+  "projects": {
+    "zura": [
+      "Zura",
+      "Music & podcasts",
+      "The same listening queue needs different controls on a phone and a desktop."
+    ],
+    "aurel-app": [
+      "Aurel",
+      "Full-stack communication",
+      "A Flutter client and a FastAPI service keep private conversations in sync."
+    ],
+    "AgentOs": [
+      "AgentOS",
+      "Desktop AI",
+      "A local task runner checks tool permissions before acting on a model’s plan."
+    ],
+    "velora-finance": [
+      "Velora Finance",
+      "Finance",
+      "A Next.js workspace calculates cash flow from stored transactions."
+    ],
+    "Ledger": [
+      "Ledger",
+      "Accounting",
+      "Journal entries must balance before they can be posted."
+    ],
+    "TalentOS": [
+      "TalentOS",
+      "Hiring",
+      "A candidate portal connects applicants to a structured review process."
+    ]
+  }
 }

@@ -24,16 +24,27 @@ def validate(data):
             any(type(n) is not int or n < 0 for n in weeks + list(commits.values())) or
             not 0 <= data["active_days"] <= min(sum(weeks), 364) or
             sum(commits.values()) > sum(weeks) or not data["repositories"] or
-            len(data["journal"]) != 5):
+            len(data["journal"]) < 5):
         raise ValueError("Invalid public snapshot")
+    repos = data["repositories"]
+    if repos != sorted(set(repos)) or any(not re.fullmatch(r"[\w.-]+", n) for n in repos):
+        raise ValueError("Invalid repository list")
+    counts = data["release_counts"]
+    if set(counts) != set(repos) - {"dandisetiawanco"} or any(
+            type(n) is not int or not 0 <= n <= 5 for n in counts.values()):
+        raise ValueError("Invalid release sample")
+    if data["journal"] != sorted(data["journal"], reverse=True):
+        raise ValueError("Unsorted journal")
     for name in commits:
         if not re.fullmatch(r"[\w.-]+/[\w.-]+", name):
             raise ValueError("Invalid project name")
     for day, title, url in data["journal"]:
         dt.date.fromisoformat(day)
-        if not re.fullmatch(r"[\w .·-]+", title) or not re.fullmatch(
+        if " · " not in title or not re.fullmatch(r"[\w .·-]+", title) or not re.fullmatch(
                 r"https://github.com/dandisetiawanco/[\w.-]+/(commit/[a-f0-9]{40}|releases/tag/[\w.-]+)", url):
             raise ValueError("Invalid journal entry")
+        if url.split("/")[4] not in counts:
+            raise ValueError("Non-project journal entry")
 
 
 def snapshot(offline, fallback):
@@ -42,6 +53,9 @@ def snapshot(offline, fallback):
             data = fetch_profile_dataset(json.loads((ROOT / "config/profile.json").read_text()))
             validate(data)
             old = json.loads((ROOT / "data/profile.json").read_text())
+            for name, n in old.get("release_counts", {}).items():
+                if n and name in data["repositories"] and not data["release_counts"].get(name):
+                    raise ValueError(f"Unexpected empty release list for {name}")
             if sum(old["weeks"]) and not sum(data["weeks"]):
                 raise ValueError("Unexpected empty contribution series")
             if dict(old, refreshed=data["refreshed"]) == data:
@@ -71,7 +85,7 @@ def build(data, static=False):
     files = dict(visuals(data, static))
     for content in files.values():
         ET.fromstring(content)
-    files["README.md"] = render((ROOT / "README.md").read_text(), data)
+    files["README.md"] = render((ROOT / "README.md").read_text(), data, json.loads((ROOT / "config/profile.json").read_text()))
     files["data/profile.json"] = json.dumps(data, indent=2, sort_keys=True, ensure_ascii=False) + "\n"
     return files
 

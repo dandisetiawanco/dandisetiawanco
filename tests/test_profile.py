@@ -1,6 +1,8 @@
 import datetime as dt
 from pathlib import Path
 import re
+import subprocess
+import json
 import sys
 import unittest
 from unittest.mock import patch
@@ -11,11 +13,12 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 import generate_profile as profile
 import github_api as api
-from update_readme import render
+from update_readme import render, spotlight
 
 
 class ProfileTests(unittest.TestCase):
     def setUp(self):
+        self.config = json.loads((ROOT / "config/profile.json").read_text())
         self.data = profile.snapshot(True, False)
         self.readme = (ROOT / "README.md").read_text()
 
@@ -35,7 +38,7 @@ class ProfileTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 profile.validate(dict(self.data, **{key: value}))
         with self.assertRaises(ValueError):
-            render("missing markers", self.data)
+            render("missing markers", self.data, self.config)
 
     def test_private_activity_excluded(self):
         groups = {k+"ContributionsByRepository": [] for k in api.KINDS}
@@ -73,7 +76,7 @@ class ProfileTests(unittest.TestCase):
             self.assertEqual(root.get("viewBox"), f'0 0 {root.get("width")} {root.get("height")}')
             ids = [e.get("id") for e in root.iter() if e.get("id")]
             self.assertEqual(len(ids), len(set(ids)))
-            self.assertNotRegex(path.read_text(), r"script|href=|url\(|onload=")
+            self.assertNotRegex(path.read_text(), r"<script|href=|url\((?!#)|onload=")
             if "-light" in path.name:
                 peer = path.with_name(path.name.replace("-light", "-dark"))
                 self.assertEqual(root.get("viewBox"), ET.parse(peer).getroot().get("viewBox"))
@@ -87,3 +90,37 @@ class ProfileTests(unittest.TestCase):
                 self.assertIn(link.split("/")[4], self.data["repositories"])
             elif not link.startswith(("https://", "mailto:", "#")):
                 self.assertTrue((ROOT/link).is_file(), link)
+
+    def test_spotlight_override(self):
+        self.assertIn("/AgentOs/commit/", spotlight(self.data, dict(self.config, spotlight="AgentOs")))
+        with self.assertRaises(ValueError):
+            spotlight(self.data, dict(self.config, spotlight=self.config["username"]))
+
+    def test_timestamp_only(self):
+        changed = dict(self.data, refreshed="2027-01-01 10:00 UTC")
+        with patch.object(profile, "fetch_profile_dataset", return_value=changed):
+            self.assertEqual(profile.snapshot(False, False), self.data)
+
+    def test_partial_release_failure(self):
+        counts = {name: 0 for name in self.data["release_counts"]}
+        with patch.object(profile, "fetch_profile_dataset", return_value=dict(self.data, release_counts=counts)):
+            with self.assertRaisesRegex(ValueError, "empty release"):
+                profile.snapshot(False, False)
+
+    def test_size_and_motion(self):
+        for path in (ROOT/"assets").rglob("*"):
+            if path.is_file():
+                self.assertLess(path.stat().st_size, 500000 if path.suffix == ".jpg" else 300000)
+                if path.parent.name == "hero":
+                    self.assertNotIn("@keyframes", path.read_text())
+                if path.parent.name == "motion":
+                    self.assertIn("prefers-reduced-motion:no-preference", path.read_text())
+
+    def test_public_files(self):
+        pattern = re.compile(rb"gh[pousr]_[A-Za-z0-9]{30}|github_pat_[\w]{35}|AKIA[A-Z0-9]{16}|"
+                             rb"-----BEGIN (?:RSA |OPENSSH )?PRIVATE KEY|/Users/[\w.-]+/")
+        paths = subprocess.check_output(["git", "ls-files", "-z"], cwd=ROOT).decode().split("\0")
+        for name in filter(None, paths):
+            path = ROOT/name
+            if path.is_file():
+                self.assertIsNone(pattern.search(path.read_bytes()), name)

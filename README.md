@@ -1,128 +1,130 @@
 <picture>
+  <source media="(max-width: 600px) and (prefers-reduced-motion: no-preference) and (prefers-color-scheme: dark)" srcset="assets/motion/compact-dark.svg">
+  <source media="(max-width: 600px) and (prefers-reduced-motion: no-preference)" srcset="assets/motion/compact-light.svg">
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/hero/compact-dark.svg">
   <source media="(max-width: 600px)" srcset="assets/hero/compact-light.svg">
+  <source media="(prefers-reduced-motion: no-preference) and (prefers-color-scheme: dark)" srcset="assets/motion/hero-dark.svg">
+  <source media="(prefers-reduced-motion: no-preference)" srcset="assets/motion/hero-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/hero/hero-dark.svg">
-  <img width="100%" src="assets/hero/hero-light.svg" alt="Dandi Setiawan — Building software. Engineering AI.">
+  <img width="100%" src="assets/hero/hero-light.svg" alt="Dandi Setiawan — Full-Stack Engineer & AI Engineer. Building software. Engineering AI.">
 </picture>
 
-**Engineering Index / 2027**
+I’m **Dandi Setiawan**, a Full-Stack Engineer and AI Engineer in Bandar Lampung, Indonesia. I build software for desktop, web and mobile. I like working on the details people notice when something changes, like a message arriving on another device or an assistant pausing to ask permission.
 
-I’m Dandi Setiawan, a Full-Stack Engineer and AI Engineer based in Bandar Lampung, Indonesia. I build web, desktop and mobile applications. I’m especially interested in the moments when software needs to hand control back to a person, from approving an agent’s next step to changing what plays next.
+[Portfolio](https://dandisetiawan.id) · [LinkedIn](https://www.linkedin.com/in/dandisetiawan-co/) · [Ngoprek Digital](https://ngoprekdigital.site) · [Email](mailto:dandisetiawan.co@gmail.com)
 
-[Portfolio](https://dandisetiawan.id) / [LinkedIn](https://www.linkedin.com/in/dandisetiawan-co/) / [Ngoprek Digital](https://ngoprekdigital.site) / [Email](mailto:dandisetiawan.co@gmail.com)
+### Engineering Signal
 
-## Engineering Practice
+<!-- signal:start -->
 
-**01 — Software Engineering**<br>
-I connect interfaces to APIs and databases, from live messaging to double-entry bookkeeping.
+> **[Zura · Release v4.0.1](https://github.com/dandisetiawanco/zura/releases/tag/v4.0.1)** · Music & podcasts · 2026-12-26
+>
+> The same listening queue needs different controls on a phone and a desktop.
 
-**02 — Artificial Intelligence**<br>
-I build agents that turn requests into reviewable plans, run tools and check the results.
+Snapshot saved 2026-12-29 13:20 UTC · [Public activity](#engineering-activity)
 
-**03 — Product & Systems**<br>
-I design for the device in use, whether that means a one-handed player or a desktop workspace with room to inspect a task.
+<!-- signal:end -->
 
 ## Selected Work
 
-Three projects that explore how people direct software, communicate and listen.
+### [AgentOS](https://github.com/dandisetiawanco/AgentOs) / From request to receipt
 
-### 01 — [AgentOS](https://github.com/dandisetiawanco/AgentOs)
+**AI engineering · [Developer preview](https://github.com/dandisetiawanco/AgentOs/blob/HEAD/CHANGELOG.md)**
 
-**Desktop AI · Developer preview**<br>
-A local-first assistant that turns a request into a sequence of desktop actions.
+“Create folder deliverables.” Even a short instruction leaves a desktop assistant with two questions. Where can it write, and how will it know the folder exists?
 
-[![AgentOS task inspector with a plan and execution history](assets/projects/agentos/interface.jpg)](https://github.com/dandisetiawanco/AgentOs/tree/HEAD/assets/screenshots)
+[![AgentOS offline test conversation and the corresponding tool execution timeline](assets/projects/agentos/interface.jpg)](https://github.com/dandisetiawanco/AgentOs/tree/HEAD/assets/screenshots)
 
-The inspector above shows an offline test run. The Tauri desktop app connects to a Python service that uses LangGraph to plan tasks. You can trace each step back to the request.
-
-[Source](https://github.com/dandisetiawanco/AgentOs) · [Execution model](#engineering-intelligent-systems)
-
-### 02 — [Aurel](https://github.com/dandisetiawanco/aurel-app)
-
-**Communication · Early access**<br>
-Aurel brings private conversations and a social feed into one Flutter app.
-
-[![Aurel’s chat list, dark conversation view and social feed](assets/projects/aurel/interface.jpg)](https://github.com/dandisetiawanco/aurel-app/tree/HEAD/assets/screenshots)
-
-The chat list and conversation view need to agree when a message arrives. A shared Flutter client listens for WebSocket events from FastAPI. SQLAlchemy stores messages in SQLite so a conversation can outlast its connection.
-
-[Source](https://github.com/dandisetiawanco/aurel-app) · [WebSocket handler](https://github.com/dandisetiawanco/aurel-app/blob/HEAD/backend/app/api/ws.py)
-
-### 03 — [Zura](https://github.com/dandisetiawanco/zura)
-
-**Music & podcasts · [v4.0.1 for Android, macOS and Windows](https://github.com/dandisetiawanco/zura/releases/tag/v4.0.1)**
-
-[![Zura’s macOS queue alongside Now Playing on Android](assets/projects/zura/interface.jpg)](https://github.com/dandisetiawanco/zura/tree/HEAD/docs/screens)
-
-On desktop, the queue sits beside search results. On Android, Now Playing gives the artwork and controls the full screen. The Android player uses Kotlin, Compose and Media3. The desktop builds use React and Electron.
-
-Zura is Ngoprek Digital’s redesign and adaptation of [NepTune / OpenTune](https://github.com/justshivv/Opentune). The playback foundation comes from upstream. Zura Flow introduces the new interface across devices.
-
-[Source](https://github.com/dandisetiawanco/zura) · [GPL-3.0](https://github.com/dandisetiawanco/zura/blob/HEAD/LICENSE) · [Third-party notices](https://github.com/dandisetiawanco/zura/blob/HEAD/THIRD_PARTY_NOTICES.md)
-
-### Additional Engineering Projects
-
-- [OmniDesk](https://github.com/dandisetiawanco/Omnidesk) · Desktop automation — A Tauri and Python preview connects desktop tools to local and cloud models.
-- [Ledger](https://github.com/dandisetiawanco/Ledger) · Accounting — A Spring Boot and PostgreSQL implementation checks that journal entries balance.
-- [TalentOS](https://github.com/dandisetiawanco/TalentOS) · Hiring — A Next.js and FastAPI portfolio project tracks candidates through review.
-- [InfraOS](https://github.com/dandisetiawanco/InfraOS) · Observability — A Go implementation collects service metrics and includes a synthetic demo mode.
-- [Velora Finance](https://github.com/dandisetiawanco/velora-finance) · Finance — A Next.js and SQLite preview calculates cash flow from transactions.
-
-## Engineering Intelligent Systems
-
-In [AgentOS](https://github.com/dandisetiawanco/AgentOs/blob/HEAD/backend/agentos/agents/orchestrator.py), the model proposes a plan. Its suggestions can vary. Application code checks each tool and its arguments, then allows the step, blocks it or asks for approval.
+AgentOS pairs a Tauri desktop client with a local Python service. A model can propose different plans for the same request. The [LangGraph orchestrator](https://github.com/dandisetiawanco/AgentOs/blob/HEAD/backend/agentos/agents/orchestrator.py) checks the proposed tools and arguments. It can block a step, allow it or pause for approval.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/architecture/agentos-dark.svg">
-  <img width="100%" src="assets/architecture/agentos-light.svg" alt="Plan, check policy, request approval when required, run the tool and verify its output.">
+  <img width="100%" src="assets/architecture/agentos-light.svg" alt="The runtime evaluates a plan, requests approval when needed, runs the permitted tool and verifies the result.">
 </picture>
 
-The runtime checks permissions again before calling the tool. A successful call still needs to pass a separate verification step. The audit log helps explain what happened when the result differs from the plan.
+Permissions are checked again at execution. A separate verifier evaluates the result, and an audit log records the steps. The screenshots show an offline test run.
 
-## Technology Index
+### [Aurel](https://github.com/dandisetiawanco/aurel-app) / A conversation in two places
 
-**Languages** · TypeScript, Python, Rust, Kotlin, Dart, Java, Go<br>
-**Frontend** · React, Next.js<br>
-**Backend** · FastAPI, Spring Boot, WebSockets<br>
-**AI engineering** · LangGraph, Ollama, cloud model APIs<br>
-**Data** · PostgreSQL, SQLite, SQLAlchemy<br>
-**Mobile & desktop** · Flutter, Jetpack Compose, Tauri, Electron<br>
-**Infrastructure** · Docker, Prometheus, GitHub Actions
+**Full-stack engineering · Early access**
+
+A message appears in an open conversation and changes the preview in the inbox. Those two views have to agree, even after the connection drops.
+
+[![Aurel inbox, private conversation and social feed in the Flutter app](assets/projects/aurel/interface.jpg)](https://github.com/dandisetiawanco/aurel-app/tree/HEAD/assets/screenshots)
+
+Aurel’s Flutter client has web and macOS launch targets. FastAPI authenticates the [WebSocket connection](https://github.com/dandisetiawanco/aurel-app/blob/HEAD/backend/app/api/ws.py). The backend commits messages to SQLite through SQLAlchemy before notifying connected clients.
+
+The [two-user integration test](https://github.com/dandisetiawanco/aurel-app/blob/HEAD/backend/tests/test_api.py) follows messages and reactions across authenticated sessions.
+
+### [Zura](https://github.com/dandisetiawanco/zura) / One player, two scales
+
+**Product engineering · [v4.0.1 for Android, macOS and Windows](https://github.com/dandisetiawanco/zura/releases/tag/v4.0.1)**
+
+[![Zura Now Playing on Android and the desktop home library with playback controls](assets/projects/zura/interface.jpg)](https://github.com/dandisetiawanco/zura/tree/HEAD/docs/screens)
+
+Android gives the current track a full screen. On desktop, playback controls stay in reach while you browse. The phone player uses Kotlin, Compose and Media3. The desktop app uses React and Electron.
+
+Zura Flow is Ngoprek Digital’s interface redesign of [NepTune / OpenTune](https://github.com/justshivv/Opentune). The playback foundation comes from upstream. [GPL-3.0](https://github.com/dandisetiawanco/zura/blob/HEAD/LICENSE) · [Third-party notices](https://github.com/dandisetiawanco/zura/blob/HEAD/THIRD_PARTY_NOTICES.md)
+
+<details>
+<summary><strong>Five more engineering projects</strong></summary>
+
+- [OmniDesk](https://github.com/dandisetiawanco/Omnidesk) · Desktop automation preview connecting a Tauri shell to Python tools and local or cloud models.
+- [Ledger](https://github.com/dandisetiawanco/Ledger) · Accounting implementation that checks double-entry postings with Spring Boot and PostgreSQL.
+- [TalentOS](https://github.com/dandisetiawanco/TalentOS) · Hiring portfolio project with a Next.js candidate portal and FastAPI review workflows.
+- [InfraOS](https://github.com/dandisetiawanco/InfraOS) · Go observability implementation with service metrics and a separate synthetic demo mode.
+- [Velora Finance](https://github.com/dandisetiawanco/velora-finance) · Next.js finance preview that calculates cash flow from SQLite transactions.
+
+</details>
+
+## Technology Atlas
+
+**Languages** · TypeScript, Python, Kotlin, Rust, Dart, Java, Go<br>
+**Frontend** · React and Next.js<br>
+**Backend** · FastAPI, WebSockets and Spring Boot<br>
+**AI engineering** · LangGraph planning, Ollama and cloud model APIs<br>
+**Data systems** · SQLite, PostgreSQL and SQLAlchemy<br>
+**Mobile & desktop** · Flutter, Jetpack Compose, Tauri and Electron<br>
+**Infrastructure** · Docker, Prometheus and GitHub Actions
 
 ## Engineering Journal
 
-<!-- live:start -->
+<!-- journal:start -->
 
 - 26 Dec 2026 · [Zura · Release v4.0.1](https://github.com/dandisetiawanco/zura/releases/tag/v4.0.1)
 - 25 Dec 2026 · [Zura · Release v4.0.0](https://github.com/dandisetiawanco/zura/releases/tag/v4.0.0)
 - 01 Dec 2026 · [Velora Finance · Pre-release v0.1.0](https://github.com/dandisetiawanco/velora-finance/releases/tag/v0.1.0)
-- 30 Nov 2026 · [Aurel · Early access messaging and social feed](https://github.com/dandisetiawanco/aurel-app/commit/e13f867e075fec785e9d02b6a64a6a1a451b1597)
-- 26 Nov 2026 · [Ledger · Accounting workspace](https://github.com/dandisetiawanco/Ledger/commit/515424362c994a501ee690fead4f796e361eb428)
+- 30 Nov 2026 · [Aurel · Source update · Early access messaging and social feed](https://github.com/dandisetiawanco/aurel-app/commit/e13f867e075fec785e9d02b6a64a6a1a451b1597)
+- 26 Nov 2026 · [Ledger · Source update · Accounting workspace](https://github.com/dandisetiawanco/Ledger/commit/515424362c994a501ee690fead4f796e361eb428)
+
+<!-- journal:end -->
 
 ## Engineering Activity
 
-**17 public repositories** · 118 contributions · 118 public commits · 17 active days
+<!-- activity:start -->
+
+**118 contributions** over 17 active days · 118 public commits
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/analytics/activity-dark.svg">
-  <img width="100%" src="assets/analytics/activity-light.svg" alt="Weekly public contributions from oldest to newest. Peak of 58 in one week.">
+  <img width="100%" src="assets/analytics/activity-light.svg" alt="Cumulative contributions over 52 weeks, rising from zero to 118.">
 </picture>
 
-Most project commits · zura (28) · TalentOS (18) · AgentOs (11)
+Each step adds one week of public activity. The busiest week accounted for 67 contributions.
 
-Weekly totals from 2025-12-30 through 2026-12-28 UTC. GitHub counts qualifying public commits, issues, pull requests and reviews. Active days have at least one of these contributions. Repository count covers current owned public repositories excluding forks. Private activity and repository creation are excluded.
+[GitHub API snapshot](data/profile.json) · 2025-12-29 to 2026-12-27 UTC · Saved 2026-12-29 13:20 UTC
 
-[GitHub API snapshot](data/profile.json) · Refreshed 2026-12-29 13:04 UTC
+GitHub counts qualifying commits, issues, pull requests and reviews on public repositories. Active days include at least one such event. Private activity and repository creation are excluded.
 
-<!-- live:end -->
-
-## Let's build something useful.
-
-I’m open to Full-Stack Engineering and AI Engineering roles, technical collaborations and projects that solve practical problems.
-
-[Portfolio](https://dandisetiawan.id) / [LinkedIn](https://www.linkedin.com/in/dandisetiawan-co/) / [Ngoprek Digital](https://ngoprekdigital.site) / [dandisetiawan.co@gmail.com](mailto:dandisetiawan.co@gmail.com)
+<!-- activity:end -->
 
 ---
 
-**Dandi Setiawan**<br>
-Software / Intelligence / Systems
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/identity/signature-dark.svg">
+  <img width="440" src="assets/identity/signature-light.svg" alt="Dandi Setiawan — Software. Intelligence. Systems.">
+</picture>
+
+**Building software. Engineering AI.** I’m open to full-stack and AI engineering roles and technical collaborations.
+
+[Portfolio](https://dandisetiawan.id) · [LinkedIn](https://www.linkedin.com/in/dandisetiawan-co/) · [Ngoprek Digital](https://ngoprekdigital.site) · [dandisetiawan.co@gmail.com](mailto:dandisetiawan.co@gmail.com)
