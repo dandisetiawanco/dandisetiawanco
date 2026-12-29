@@ -104,6 +104,23 @@ class ProfileTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             profile.validate(dict(self.data, days=broken))
 
+    def test_city_motion_preserves_geometry(self):
+        for theme in ("light", "dark"):
+            paths = []
+            for variant in ("city", "reflection"):
+                asset = ROOT / f"assets/analytics/{variant}-{theme}.svg"
+                tree = ET.parse(asset)
+                paths.append([p.attrib for p in tree.iterfind(".//{*}path")])
+                self.assertEqual(bool(tree.findtext(".//{*}style")), variant == "reflection")
+            self.assertEqual(*paths)
+        self.assertIn(f"{sum(self.data['days'])} public contributions", self.readme)
+
+    def test_closing(self):
+        self.assertIn(self.data["latest"][3], self.readme)
+        self.assertIn(self.data["refreshed"], self.readme)
+        self.assertEqual(self.readme.count("## Engineering in Practice"), 1)
+        self.assertEqual(self.readme.count("## Engineering Ecosystem"), 1)
+
     def test_languages(self):
         self.assertAlmostEqual(sum(v for _,v in distribution(self.data)), 1)
         with self.assertRaises(ValueError):
@@ -114,7 +131,7 @@ class ProfileTests(unittest.TestCase):
         self.assertEqual(len(links), 5)
         self.assertEqual(len(set(links)), 5)
         self.assertNotIn("assets/projects/", self.readme)
-        self.assertEqual(self.readme.count("prefers-reduced-motion: no-preference"), 4)
+        self.assertEqual(self.readme.count("prefers-reduced-motion: no-preference"), 6)
 
     def test_single_identity(self):
         self.assertEqual(self.readme.count("Dandi Setiawan"), 1)

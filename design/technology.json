@@ -176,13 +176,13 @@
     "light": "06B6D4"
   },
   {
-    "name": "Compose",
+    "name": "Jetpack Compose",
     "category": "Frontend & mobile",
     "icon": "jetpackcompose",
     "source": "Simple Icons 16.42.0",
     "url": "https://developer.android.com/compose",
     "usage": "project",
-    "evidence": "Zura",
+    "evidence": "Zura for Android",
     "dark": null,
     "light": null
   },
@@ -286,6 +286,17 @@
     "light": "B82718"
   },
   {
+    "name": "Supabase",
+    "category": "Databases & services",
+    "icon": "supabase",
+    "source": "Simple Icons 11.15.0",
+    "url": "https://supabase.com",
+    "usage": "familiarity",
+    "evidence": "Portfolio technology registry",
+    "dark": "3ECF8E",
+    "light": "138A60"
+  },
+  {
     "name": "Tauri",
     "category": "Desktop & infrastructure",
     "icon": "tauri",
@@ -330,7 +341,7 @@
     "light": null
   },
   {
-    "name": "Actions",
+    "name": "GitHub Actions",
     "category": "Desktop & infrastructure",
     "icon": "githubactions",
     "source": "Simple Icons 16.42.0",

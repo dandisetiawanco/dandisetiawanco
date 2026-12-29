@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="438" height="454" viewBox="0 0 438 454" role="img" font-family='"Helvetica Neue",Helvetica,Arial,sans-serif'>
+<title>Engineering in Practice</title><desc>System Architecture. Separate responsibilities so services can change independently. Agentic Systems. Give models context and limit which tools they can call. Security &amp; Reliability. Limit access to sensitive data and verify what each action did. Engineering Delivery. Review changes in Git, automate tests and version each release.</desc>
+<linearGradient id="edge" x2=".65" y2="1"><stop offset="0.000" stop-color="#0866FF"/><stop offset="0.500" stop-color="#3FABF3"/><stop offset="1.000" stop-color="#0866FF"/></linearGradient>
+<path transform="translate(9 10)" d="M2 9l14-7 14 7-14 7ZM2 16l14 7 14-7M2 23l14 7 14-7" stroke="url(#edge)" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" fill="none"/><text x="57" y="34" font-size="24" fill="#09182D" font-weight="600" text-anchor="start" letter-spacing="-0.65">System Architecture</text>
+<text x="57" y="64" font-size="21" fill="#09182D" font-weight="400" text-anchor="start" letter-spacing="-0.25">Separate responsibilities so</text>
+<text x="57" y="90" font-size="21" fill="#09182D" font-weight="400" text-anchor="start" letter-spacing="-0.25">services can change independently.</text>
+<path transform="translate(9 124)" d="M4 3h9v9H4zM19 20h9v9h-9zM8 12v12h11M13 7h11v8m-5-5 5 5 5-5" stroke="url(#edge)" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" fill="none"/><text x="57" y="148" font-size="24" fill="#09182D" font-weight="600" text-anchor="start" letter-spacing="-0.65">Agentic Systems</text>
+<text x="57" y="178" font-size="21" fill="#09182D" font-weight="400" text-anchor="start" letter-spacing="-0.25">Give models context and limit</text>
+<text x="57" y="204" font-size="21" fill="#09182D" font-weight="400" text-anchor="start" letter-spacing="-0.25">which tools they can call.</text>
+<path transform="translate(9 238)" d="M16 2L4 7v8q0 9 12 15 12-6 12-15V7ZM10 15l4 4 8-9" stroke="url(#edge)" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" fill="none"/><text x="57" y="262" font-size="24" fill="#09182D" font-weight="600" text-anchor="start" letter-spacing="-0.65">Security &amp; Reliability</text>
+<text x="57" y="292" font-size="21" fill="#09182D" font-weight="400" text-anchor="start" letter-spacing="-0.25">Limit access to sensitive data</text>
+<text x="57" y="318" font-size="21" fill="#09182D" font-weight="400" text-anchor="start" letter-spacing="-0.25">and verify what each action did.</text>
+<path transform="translate(9 352)" d="M7 9v14m0-14a3 3 0 1 1 .1 0M7 23a3 3 0 1 0 .1 0M25 9a3 3 0 1 1 .1 0M25 9q0 10-9 10t-9 4" stroke="url(#edge)" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" fill="none"/><text x="57" y="376" font-size="24" fill="#09182D" font-weight="600" text-anchor="start" letter-spacing="-0.65">Engineering Delivery</text>
+<text x="57" y="406" font-size="21" fill="#09182D" font-weight="400" text-anchor="start" letter-spacing="-0.25">Review changes in Git, automate</text>
+<text x="57" y="432" font-size="21" fill="#09182D" font-weight="400" text-anchor="start" letter-spacing="-0.25">tests and version each release.</text>
+
+</svg>

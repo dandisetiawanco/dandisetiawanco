@@ -55,25 +55,22 @@ def mark(item,c,x,y,size):
             f'<g {attrs}>{body.removesuffix("</svg>")}</g></g>')
 
 
-def group(c,items,y,columns,labels=True):
-    width = 466
+def group(c,items,y,columns):
     out = text(0,y,23,items[0]["category"],c.ink,600,-.45)
     for i,item in enumerate(items):
         row,col = divmod(i,columns)
-        x = round((col+.5)*width/columns)
-        top = y+18+row*76
-        size = 34 if columns>6 else 36
+        x = round((col+.5)*466/columns)
+        top = y+16+row*76
+        size = 32 if columns>5 else 35
         out += mark(item,c,x,top,size)
-        if not labels and columns==10:
-            short = {"javascript":"JS","typescript":"TS","python":"Py","openjdk":"Java"}
-            out += text(x,top+54,15,short.get(item["icon"],item["name"]) if item["icon"]!="sql" else "",c.ink,450,-.4,anchor="middle")
-        elif not labels:
-            out += text(x,top+54,15,item["name"],c.ink,450,-.4,anchor="middle")
-        if labels:
-            name = item["name"]
-            out += text(x,top+58,18 if len(name)<10 or name=="Hermes Agent" else 16,name,c.ink,450,-.4,anchor="middle")
-        if item["usage"] in ("comparison","exploring"):
-            out += text(x,top+79,16,item["usage"].capitalize(),c.accent,500,anchor="middle")
+        wrap = {"GitHub Actions":("GitHub","Actions"), "Jetpack Compose":("Jetpack","Compose")}
+        name = item["name"]
+        labels = wrap.get(name,(name,)) if item["icon"]!="sql" else ()
+        for j,line in enumerate(labels):
+            font = 15 if columns==7 else 16 if columns==6 or len(line)>9 else 18
+            out += text(x,top+55+18*j,font,line,c.ink,450,-.35,anchor="middle")
+        if item["usage"] in ("comparison","exploring","familiarity"):
+            out += text(x,top+76,16,item["usage"].capitalize(),c.accent,500,anchor="middle")
     return out
 
 
@@ -94,18 +91,18 @@ def ecosystem(c,compact):
     rows = list(groups.values())
     left = text(0,36,32,"Full-Stack Engineering",c.accent,650,-1)
     right = text(0,36,32,"AI Engineering",c.accent,650,-1)
-    for i,(y,cols) in enumerate([(92,10),(213,7),(334,5),(455,4),(576,6)]):
-        left += group(c,rows[i],y,cols,labels=i>=2)
-    for i,y in enumerate([92,232,354]):
+    for i,(y,cols) in enumerate([(92,5),(284,7),(412,5),(525,5),(656,6)]):
+        left += group(c,rows[i],y,cols)
+    for i,y in enumerate([92,236,380]):
         right += group(c,rows[i+5],y,len(rows[i+5]))
-    right += capabilities(c,494,"Planning & execution",[
+    right += capabilities(c,524,"Planning & execution",[
         ("Context & memory","M2 6l10-5 10 5-10 5zM2 12l10 5 10-5M2 18l10 5 10-5"),
         ("Structured plans","M7 3H2v18h5M17 3h5v18h-5M10 9h4m-4 6h4"),
         ("Tool calls","M8 5L1 12l7 7M16 5l7 7-7 7"),
         ("Human approval","M3 3h18v18H3zM7 12l4 4 6-8")])
-    right += capabilities(c,618,"Verification & observability",[
+    right += capabilities(c,656,"Verification & observability",[
         ("Result checks","M2 12l7 7L22 4"),("Audit logs","M3 4h18M3 12h18M3 20h12")])
-    right_pos = "16 710" if compact else "552 8"
+    right_pos = "16 773" if compact else "552 8"
     body = f'<g transform="translate(16 8)">{left}</g><g transform="translate({right_pos})">{right}</g>'
-    return svg(500 if compact else 1036,1400 if compact else 698,"Engineering ecosystem",
+    return svg(500 if compact else 1036,1510 if compact else 768,"Engineering ecosystem",
                "Full-stack and AI technologies. Hermes Agent is under exploration.",body)

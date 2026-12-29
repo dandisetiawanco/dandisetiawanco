@@ -23,7 +23,7 @@ Each entry links to its documentation or project. Context identifies how it was 
 - [HTML5](https://html.spec.whatwg.org) · Project · Portfolio
 - [CSS](https://www.w3.org/Style/CSS/) · Project · Portfolio
 - [Tailwind](https://tailwindcss.com) · Project · AgentOS
-- [Compose](https://developer.android.com/compose) · Project · Zura
+- [Jetpack Compose](https://developer.android.com/compose) · Project · Zura for Android
 
 ## Backend
 
@@ -39,6 +39,7 @@ Each entry links to its documentation or project. Context identifies how it was 
 - [PostgreSQL](https://postgresql.org) · Project · Ledger
 - [SQLite](https://sqlite.org) · Project · Aurel
 - [SQLAlchemy](https://sqlalchemy.org) · Project · Aurel
+- [Supabase](https://supabase.com) · Familiarity · Portfolio technology registry
 
 ## Desktop & infrastructure
 
@@ -46,7 +47,7 @@ Each entry links to its documentation or project. Context identifies how it was 
 - [Electron](https://electronjs.org) · Project · Zura
 - [Docker](https://docker.com) · Project · TalentOS
 - [Git](https://git-scm.com) · Project · Profile
-- [Actions](https://github.com/features/actions) · Project · Profile
+- [GitHub Actions](https://github.com/features/actions) · Project · Profile
 - [Prometheus](https://prometheus.io) · Project · InfraOS
 
 ## Models & integration

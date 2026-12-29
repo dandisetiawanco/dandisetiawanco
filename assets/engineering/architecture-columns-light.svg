@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="870" height="308" viewBox="0 0 870 308" role="img" font-family='"Helvetica Neue",Helvetica,Arial,sans-serif'>
+<title>One application, two connected systems</title><desc>Clients use application services. Data and AI tools share execution controls and engineering foundations.</desc>
+<linearGradient id="facet" x2=".65" y2="1"><stop offset="0.000" stop-color="#FFFFFF"/><stop offset="0.250" stop-color="#BDECEB"/><stop offset="0.500" stop-color="#6EB9FF"/><stop offset="0.750" stop-color="#0866FF"/><stop offset="1.000" stop-color="#003FAD"/></linearGradient>
+<linearGradient id="window" x2="1" y2="0"><stop offset="0.000" stop-color="#FFFFFF"/><stop offset="0.500" stop-color="#C9E4FF"/><stop offset="1.000" stop-color="#FFFFFF"/></linearGradient>
+<text x="435" y="25" font-size="24" fill="#0049C7" font-weight="600" text-anchor="middle" letter-spacing="-0.4">Web, mobile and desktop clients</text>
+<rect x="6" y="42" width="858" height="40" rx="8" fill="url(#window)" opacity=".82"/><text x="435" y="69" font-size="22" fill="#09182D" font-weight="400" text-anchor="middle" letter-spacing="-0.4">APIs · Authentication · Business logic · Real-time events</text>
+<g fill="none" stroke="#0049C7" stroke-width="2">
+<path d="M435 31V42M435 82V98M230 111V106q0-8 8-8H632q8 0 8 8v5"/>
+<path d="M230 203v3q0 8 8 8H632q8 0 8-8v-3M435 214v15"/>
+<path d="M398 163h74m-66-7-8 7 8 7m58-14 8 7-8 7"/></g>
+<path d="M435 149l14 14-14 14-14-14Z" fill="url(#facet)" stroke="#FFFFFF"/>
+<path d="M426 163l9 4 9-4" stroke="white" fill="none"/><text x="230" y="139" font-size="25" fill="#0049C7" font-weight="600" text-anchor="middle" letter-spacing="-0.4">Software services</text>
+<text x="230" y="168" font-size="22" fill="#09182D" font-weight="400" text-anchor="middle" letter-spacing="-0.4">Data stores</text>
+<text x="230" y="194" font-size="22" fill="#09182D" font-weight="400" text-anchor="middle" letter-spacing="-0.4">Integrations</text>
+<text x="640" y="139" font-size="25" fill="#0049C7" font-weight="600" text-anchor="middle" letter-spacing="-0.4">AI orchestration</text>
+<text x="640" y="168" font-size="22" fill="#09182D" font-weight="400" text-anchor="middle" letter-spacing="-0.4">Models · Memory</text>
+<text x="640" y="194" font-size="22" fill="#09182D" font-weight="400" text-anchor="middle" letter-spacing="-0.4">MCP · Tools</text>
+<text x="435" y="253" font-size="22" fill="#0049C7" font-weight="600" text-anchor="middle" letter-spacing="-0.4">Permissions · Approval · Verification</text>
+<path stroke="#B4CDE9" stroke-width="2" d="M20 267H850"/><text x="435" y="294" font-size="21" fill="#09182D" font-weight="400" text-anchor="middle" letter-spacing="-0.4">Security · Tests · CI/CD · Observability</text>
+
+</svg>

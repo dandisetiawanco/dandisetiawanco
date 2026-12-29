@@ -1,4 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="860" height="17" viewBox="0 0 860 17" role="img" font-family='"Helvetica Neue",Helvetica,Arial,sans-serif'>
 <title>Repository language distribution by bytes</title><desc>Descending byte shares with other languages in silver.</desc>
-<rect x="0.00" y="2" width="478.57" height="13" fill="#A97BFF"/><rect x="478.57" y="2" width="165.19" height="13" fill="#3178C6"/><rect x="643.76" y="2" width="55.33" height="13" fill="#3572A5"/><rect x="699.09" y="2" width="30.63" height="13" fill="#F1E05A"/><rect x="729.72" y="2" width="130.28" height="13" fill="#97A8BD"/><path d="M0 4H860" stroke="white" stroke-width="2" opacity=".38"/>
+<linearGradient id="shine" x2="0" y2="1"><stop offset="0.000" stop-color="#FFFFFF"/><stop offset="0.500" stop-color="#BDECEB"/><stop offset="1.000" stop-color="#FFFFFF"/></linearGradient>
+<rect x="0.0000" y="2" width="478.5711" height="13" fill="#A97BFF"/><rect x="478.5711" y="2" width="165.1883" height="13" fill="#3178C6"/><rect x="643.7594" y="2" width="55.3281" height="13" fill="#3572A5"/><rect x="699.0875" y="2" width="30.6341" height="13" fill="#F1E05A"/><rect x="729.7216" y="2" width="130.2784" height="13" fill="#97A8BD"/><path d="M0 4H860" stroke="white" stroke-width="2" opacity=".44"/><rect y="3" width="860" height="6" fill="url(#shine)" opacity=".12"/>
 </svg>

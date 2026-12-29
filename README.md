@@ -22,15 +22,15 @@ I build full-stack applications and AI systems in Bandar Lampung, Indonesia. I c
 ## Engineering Activity
 
 <picture>
+  <source media="(prefers-reduced-motion: no-preference) and (prefers-color-scheme: dark)" srcset="assets/analytics/reflection-dark.svg">
+  <source media="(prefers-reduced-motion: no-preference)" srcset="assets/analytics/reflection-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/analytics/city-dark.svg">
-  <img width="100%" src="assets/analytics/city-light.svg" alt="Public contributions over 52 complete weeks. Each day has one tile, with height proportional to the square root of its contribution count.">
+  <img width="100%" src="assets/analytics/city-light.svg" alt="118 public contributions over 52 complete weeks, 17 active days, 17 owned public non-fork repositories and 2 stable releases.">
 </picture>
 
 <!-- counts:start -->
 
-17 public repositories · 2 stable releases · Flat tiles mark quiet days. Taller towers mean more contributions.
-
-<sub>[Public GitHub snapshot](data/profile.json) · 2025-12-29 to 2026-12-27 · Saved 2026-12-29 13:39 UTC</sub>
+<sub>Public GitHub contributions · 2025-12-29 to 2026-12-27 UTC · One tile per day. Taller towers represent more contributions.</sub>
 
 <!-- counts:end -->
 
@@ -49,6 +49,15 @@ Kotlin 55.6% · TypeScript 19.2% · Python 6.4% · JavaScript 3.6% · Other 15.1
 
 ## Engineering Ecosystem
 
+When I connect an AI agent to an application, I start with what the user can authorize. This model shows where the agent and application services share data, permissions and checks.
+
+<picture>
+  <source media="(max-width: 940px) and (prefers-color-scheme: dark)" srcset="assets/engineering/architecture-stacked-dark.svg">
+  <source media="(max-width: 940px)" srcset="assets/engineering/architecture-stacked-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/engineering/architecture-columns-dark.svg">
+  <img src="assets/engineering/architecture-columns-light.svg" alt="Conceptual model. Web, mobile and desktop clients reach software services and AI orchestration through authenticated APIs. Both share permission checks, approval, verification, testing and monitoring.">
+</picture>
+
 <picture>
   <source media="(max-width: 940px) and (prefers-color-scheme: dark)" srcset="assets/systems/stacked-dark.svg">
   <source media="(max-width: 940px)" srcset="assets/systems/stacked-light.svg">
@@ -58,10 +67,20 @@ Kotlin 55.6% · TypeScript 19.2% · Python 6.4% · JavaScript 3.6% · Other 15.1
 
 [Technology guide](design/README.md) · [Agent execution and permissions](https://github.com/dandisetiawanco/AgentOs/blob/HEAD/backend/agentos/agents/orchestrator.py)
 
-### Engineering Signal
+## Engineering in Practice
+
+<picture>
+  <source media="(max-width: 940px) and (prefers-color-scheme: dark)" srcset="assets/engineering/practice-stacked-dark.svg">
+  <source media="(max-width: 940px)" srcset="assets/engineering/practice-stacked-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/engineering/practice-columns-dark.svg">
+  <img src="assets/engineering/practice-columns-light.svg" alt="System architecture — modular services. Agentic systems — controlled tool calls. Security and reliability — protect data and check results. Engineering delivery — review, test and version changes.">
+</picture>
 
 <!-- signal:start -->
 
-Latest stable release · [Zura v4.0.1](https://github.com/dandisetiawanco/zura/releases/tag/v4.0.1) · 2026-12-26
+**Latest stable release** · [Zura v4.0.1](https://github.com/dandisetiawanco/zura/releases/tag/v4.0.1) · 2026-12-26<br>
+[GitHub snapshot](data/profile.json) saved 2026-12-29 13:39 UTC
 
 <!-- signal:end -->
+
+**Current focus** · Local-first AI agents, cross-platform applications and automation with human approval.
