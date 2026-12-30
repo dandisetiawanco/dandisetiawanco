@@ -38,7 +38,7 @@ jobs:
           python-version: "3.12"
       - name: Refresh public data
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.PROFILE_STATS_TOKEN || secrets.GITHUB_TOKEN }}
         run: python3 scripts/generate_profile.py --allow-fallback
       - name: Verify assets, credential patterns and offline rebuild
         run: python3 -m unittest discover -s tests -v
