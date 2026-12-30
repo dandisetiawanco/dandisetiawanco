@@ -1,5 +1,5 @@
 {
-  "active_days": 33,
+  "active_days": 34,
   "active_repositories": 15,
   "commits": {
     "dandisetiawanco/AgentOs": 11,
@@ -11,7 +11,7 @@
     "dandisetiawanco/aurel-social": 3,
     "dandisetiawanco/axiom": 2,
     "dandisetiawanco/dandisetiawan_pk": 1,
-    "dandisetiawanco/dandisetiawanco": 28,
+    "dandisetiawanco/dandisetiawanco": 29,
     "dandisetiawanco/nexapos": 2,
     "dandisetiawanco/nexus-workflow-studio": 1,
     "dandisetiawanco/nimbus": 2,
@@ -288,7 +288,6 @@
     0,
     1,
     0,
-    0,
     1,
     0,
     0,
@@ -341,22 +340,23 @@
     0,
     0,
     0,
+    0,
     1,
     0,
-    0,
-    2,
+    1,
+    1,
     1,
     0,
     12,
     16,
-    23,
-    16,
-    49,
-    4,
+    25,
+    14,
+    50,
+    3,
     4,
     3,
-    5,
-    2,
+    6,
+    1,
     6,
     0,
     4,
@@ -384,7 +384,7 @@
     0,
     0,
     5,
-    31
+    32
   ],
   "end": "2026-12-30",
   "excluded_language_repositories": [
@@ -518,7 +518,7 @@
     "https://github.com/dandisetiawanco/axiom/releases/tag/v1.0.0"
   ],
   "public_repositories": 19,
-  "refreshed": "2026-12-30 07:07 UTC",
+  "refreshed": "2026-12-30 07:29 UTC",
   "release_counts": {
     "AgentOs": 0,
     "InfraOS": 0,
@@ -619,7 +619,7 @@
       "archived": false,
       "disabled": false,
       "fork": false,
-      "pushed_at": "2026-12-30T06:21:54Z"
+      "pushed_at": "2026-12-30T07:29:30Z"
     },
     "nexapos": {
       "archived": false,
@@ -676,10 +676,10 @@
       "pushed_at": "2026-12-30T01:03:31Z"
     }
   },
-  "repository_scope": "accessible",
+  "repository_scope": "public",
   "start": "2026-01-01",
-  "total_contributions": 250,
-  "total_repositories": 66,
+  "total_contributions": 251,
+  "total_repositories": 19,
   "weeks": [
     0,
     0,
@@ -727,11 +727,11 @@
     0,
     0,
     1,
-    54,
-    83,
+    56,
+    81,
     13,
     0,
     1,
-    66
+    67
   ]
 }
