@@ -25,7 +25,7 @@ I build full-stack applications and AI systems in Bandar Lampung, Indonesia. I c
   <source media="(prefers-reduced-motion: no-preference) and (prefers-color-scheme: dark)" srcset="assets/analytics/reflection-dark.svg">
   <source media="(prefers-reduced-motion: no-preference)" srcset="assets/analytics/reflection-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/analytics/city-dark.svg">
-  <img width="100%" src="assets/analytics/city-light.svg" alt="118 public contributions over 52 complete weeks, 17 active days, 17 owned public non-fork repositories and 2 stable releases.">
+  <img width="100%" src="assets/analytics/city-light.svg" alt="118 public contributions over 52 complete weeks, 17 active days, 18 owned public non-fork repositories and 2 stable releases.">
 </picture>
 
 <!-- counts:start -->
@@ -43,7 +43,7 @@ I build full-stack applications and AI systems in Bandar Lampung, Indonesia. I c
 
 <!-- languages:start -->
 
-Kotlin 55.8% · TypeScript 19.3% · Python 6.1% · JavaScript 3.6% · Other 15.2%
+Kotlin 55.3% · TypeScript 19.1% · Python 6.0% · JavaScript 4.3% · Other 15.3%
 
 <!-- languages:end -->
 
@@ -79,7 +79,7 @@ When I connect an AI agent to an application, I start with what the user can aut
 <!-- signal:start -->
 
 **Latest stable release** · [Zura v4.0.1](https://github.com/dandisetiawanco/zura/releases/tag/v4.0.1) · 2026-12-26<br>
-[GitHub snapshot](data/profile.json) saved 2026-12-29 23:35 UTC
+[GitHub snapshot](data/profile.json) saved 2026-12-30 06:21 UTC
 
 <!-- signal:end -->
 

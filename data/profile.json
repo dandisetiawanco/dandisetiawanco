@@ -477,6 +477,10 @@
       "CSS": 28993,
       "TypeScript": 559230
     },
+    "vestra": {
+      "CSS": 64678,
+      "JavaScript": 155825
+    },
     "zura": {
       "C": 27267,
       "C++": 19955,
@@ -499,7 +503,7 @@
     "v4.0.1",
     "https://github.com/dandisetiawanco/zura/releases/tag/v4.0.1"
   ],
-  "refreshed": "2026-12-29 23:35 UTC",
+  "refreshed": "2026-12-30 06:21 UTC",
   "release_counts": {
     "AgentOs": 0,
     "InfraOS": 0,
@@ -516,6 +520,7 @@
     "portdandisetiawan": 0,
     "vegetables-fruits-interactive": 0,
     "velora-finance": 0,
+    "vestra": 0,
     "zura": 2
   },
   "repositories": [
@@ -535,6 +540,7 @@
     "portdandisetiawan",
     "vegetables-fruits-interactive",
     "velora-finance",
+    "vestra",
     "zura"
   ],
   "start": "2025-12-29",
