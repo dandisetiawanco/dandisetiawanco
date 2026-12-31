@@ -69,7 +69,6 @@
     0,
     0,
     0,
-    0,
     8,
     0,
     9,
@@ -384,9 +383,10 @@
     0,
     0,
     5,
-    32
+    32,
+    0
   ],
-  "end": "2026-12-30",
+  "end": "2026-12-31",
   "excluded_language_repositories": [
     "dandisetiawanco"
   ],
@@ -518,7 +518,7 @@
     "https://github.com/dandisetiawanco/axiom/releases/tag/v1.0.0"
   ],
   "public_repositories": 19,
-  "refreshed": "2026-12-30 19:29 UTC",
+  "refreshed": "2026-12-31 06:18 UTC",
   "release_counts": {
     "AgentOs": 0,
     "InfraOS": 0,
@@ -619,7 +619,7 @@
       "archived": false,
       "disabled": false,
       "fork": false,
-      "pushed_at": "2026-12-30T07:29:53Z"
+      "pushed_at": "2026-12-30T19:30:11Z"
     },
     "nexapos": {
       "archived": false,
@@ -677,7 +677,7 @@
     }
   },
   "repository_scope": "public",
-  "start": "2026-01-01",
+  "start": "2026-01-02",
   "total_contributions": 251,
   "total_repositories": 19,
   "weeks": [
@@ -687,8 +687,8 @@
     0,
     0,
     0,
-    0,
-    20,
+    8,
+    12,
     0,
     0,
     0,
@@ -698,7 +698,6 @@
     0,
     0,
     3,
-    0,
     2,
     0,
     0,
@@ -712,13 +711,14 @@
     0,
     0,
     0,
-    3,
-    0,
-    0,
-    0,
-    0,
     0,
     3,
+    0,
+    0,
+    0,
+    0,
+    1,
+    2,
     1,
     0,
     0,
@@ -726,12 +726,12 @@
     0,
     0,
     0,
-    1,
-    56,
-    81,
-    13,
+    2,
+    69,
+    73,
+    7,
     0,
-    1,
-    67
+    15,
+    53
   ]
 }

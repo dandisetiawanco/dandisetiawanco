@@ -25,12 +25,12 @@ I build full-stack applications and AI systems in Bandar Lampung, Indonesia. I c
   <source media="(prefers-reduced-motion: no-preference) and (prefers-color-scheme: dark)" srcset="assets/analytics/reflection-dark.svg">
   <source media="(prefers-reduced-motion: no-preference)" srcset="assets/analytics/reflection-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/analytics/city-dark.svg">
-  <img width="100%" src="assets/analytics/city-light.svg" alt="251 contributions over rolling 12 months (2026-01-01 to 2026-12-30 UTC), 34 active days, 19 total accessible repositories, 19 public repositories, 15 active repositories in the last 90 days, 3 stable releases, and 22 programming languages.">
+  <img width="100%" src="assets/analytics/city-light.svg" alt="251 contributions over rolling 12 months (2026-01-02 to 2026-12-31 UTC), 34 active days, 19 total accessible repositories, 19 public repositories, 15 active repositories in the last 90 days, 3 stable releases, and 22 programming languages.">
 </picture>
 
 <!-- counts:start -->
 
-<sub>Rolling 12 months · 2026-01-01 to 2026-12-30 UTC · One tile per day. Taller towers represent more contributions.<br>Repository scope: 19 public owned repositories (public-only token access, 15 active in the last 90 days). Updated 2026-12-30 19:29 UTC.</sub>
+<sub>Rolling 12 months · 2026-01-02 to 2026-12-31 UTC · One tile per day. Taller towers represent more contributions.<br>Repository scope: 19 public owned repositories (public-only token access, 15 active in the last 90 days). Updated 2026-12-31 06:18 UTC.</sub>
 
 <!-- counts:end -->
 
@@ -233,7 +233,7 @@ When I connect an AI agent to an application, I start with what the user can aut
 <!-- signal:start -->
 
 **Latest stable release** · [axiom v1.0.0](https://github.com/dandisetiawanco/axiom/releases/tag/v1.0.0) · 2026-12-30<br>
-[GitHub snapshot](data/profile.json) saved 2026-12-30 19:29 UTC
+[GitHub snapshot](data/profile.json) saved 2026-12-31 06:18 UTC
 
 <!-- signal:end -->
 
